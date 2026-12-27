@@ -26,6 +26,9 @@ import { arbolesDeLaRibera } from "./ribera";
 import { crearAlpacas } from "./alpacas";
 import { crearCoche } from "./conducir";
 import { crearCamino } from "./camino";
+import { crearCallejon } from "./callejon";
+import { TIPOS, type Tipo } from "./movimiento";
+import { apartar, rejillaSolidos, vehiculo, type Ocupante, type Solido } from "./colisiones";
 import { sinConexion } from "./sin-conexion";
 import { fabrica } from "./figuras";
 import { crearCementerioYCampo, enAmpliacion, SIN_ARBOLES_NORTE } from "./cementerio";
@@ -517,10 +520,13 @@ async function iniciar() {
   if (hitos) { const antes = alzaAceras, { presa, fuente } = hitos; alzaAceras = (x, z) => Math.max(antes(x, z), presa.alzaEn(x, z), fuente.alzaEn(x, z)); } // pasarela y aceras
   // ?t=segundos adelanta la simulación y ?pausa la congela: escenas repetibles.
   for (let t = Number(q.get("t")) || 0; t > 0; t -= 0.25) hitos?.vida.sim?.avanzar(Math.min(t, 0.25));
+  const ejeCallejon = ine === "06139" ? escena.ejes.find((e) => e.nombre === "Callejón del Pilar") : undefined;
+  const callejon = ejeCallejon ? crearCallejon(ejeCallejon.pts, escena.envolventes, suelo, mat, escena.ejes.filter((e) => e !== ejeCallejon).map((e) => e.pts)) : null;
+  if (callejon) { mundo.add(callejon.grupo); for (const obra of [nueva, anterior]) obra.paredes.push(...callejon.paredes); callejon.grupo.userData.portones = `${callejon.puestos}/${callejon.pedidos}`; callejon.grupo.name = "callejon"; }
   // Las calles en relieve ya traen sus balcones: ahí no se repiten.
   const yaVestida = ({ a, b }: Pared) => {
     const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2;
-    return (hitos?.castillo.vestidas ?? []).some(([p, q]) => {
+    return [...(hitos?.castillo.vestidas ?? []), ...(callejon?.vestidas ?? [])].some(([p, q]) => {
       const dx = q[0] - p[0], dz = q[1] - p[1], t = Math.min(1, Math.max(0, ((x - p[0]) * dx + (z - p[1]) * dz) / (dx * dx + dz * dz || 1)));
       return Math.hypot(x - p[0] - dx * t, z - p[1] - dz * t) < 0.4;
     });
@@ -724,6 +730,8 @@ async function iniciar() {
   const selectorGeometria = $<HTMLSelectElement>("geometria");
   selectorGeometria.value = cual;
   selectorGeometria.onchange = () => { geometria(selectorGeometria.value as keyof typeof obras); $("ficha").hidden = true; selectorGeometria.blur(); };
+  // --- Lo que no se atraviesa: se completa al final, cuando existen el coche y los árboles. ---
+  let chocarCuerpos = (x: number, z: number, _r: number): [number, number] => [x, z];
   const mover = (dx: number, dz: number) => {
     const pasos = Math.max(1, Math.ceil(Math.hypot(dx, dz) / (RADIO * 0.6))); // subpasos: no atravesar muros
     for (let s = 0; s < pasos; s++) {
@@ -737,6 +745,7 @@ async function iniciar() {
           if (d < RADIO && d > 1e-6) { x = cx + ((x - cx) / d) * RADIO; z = cz + ((z - cz) / d) * RADIO; }
         }
       if (alpacas) [x, z] = alpacas.empujar(x, z, RADIO);
+      [x, z] = chocarCuerpos(x, z, RADIO);
       if (cotaEn(x, z) === null) return;
       pie.x = x; pie.z = z;
     }
@@ -1106,7 +1115,7 @@ async function iniciar() {
   const miCoche = crearCoche({
     material: mat, modelos: modelos ?? fabrica(mat), suelo: alturaPisable, dentro: (x, z) => cotaEn(x, z) !== null,
     paredes: (x, z) => (rejilla.get(`${Math.floor(x / 10)},${Math.floor(z / 10)}`) ?? []).map((n) => paredes[n]),
-    empujar: alpacas?.empujar, ejes: escena.ejes,
+    empujar: (x, z, r) => chocarCuerpos(...(alpacas?.empujar(x, z, r) ?? [x, z]), r), ejes: escena.ejes,
   });
   mundo.add(miCoche.grupo);
   const botonCoche = document.createElement("button");
@@ -1157,6 +1166,32 @@ async function iniciar() {
   const cambiarMarcha = () => { miCoche.cambiarMarcha(); rotularMarcha(); };
   botonMarcha.onclick = () => { botonMarcha.blur(); cambiarMarcha(); };
   addEventListener("keydown", (e) => { if (e.code === "KeyR" && miCoche.activo && !vr.activo && !e.repeat) cambiarMarcha(); });
+  // Cuerpos de los demás: coches, camiones y personas donde estén en cada momento; muebles y troncos, fijos.
+  const cuerpo = (o: Ocupante["o"], tipo: Ocupante["tipo"]): Solido[] => {
+    const { x, z } = o.position, giro = o.rotation.y;
+    if (tipo === "persona") return [{ x, z, r: 0.3 }];
+    if (tipo === "cabeza") return vehiculo(x, z, giro, -1.1, 4.1, 2.45);
+    if (tipo === "remolque") return vehiculo(x, z, giro, -2.4, 7.2, 2.5);
+    const t = TIPOS[tipo], cola = (t.largo - t.batalla) / 2; // origen en el eje trasero
+    return vehiculo(x, z, giro, -cola, t.largo - cola, t.ancho);
+  };
+  const muebles = (ine === "06139" ? MUEBLES : []).map(([x, z, r]) => ({ x, z, r }));
+  let arbolesDe: unknown = null, fijosCerca = rejillaSolidos(muebles);
+  chocarCuerpos = (x, z, r) => {
+    if (arbolesDe !== arboles.visibles) { // cambia al elegir qué árboles se ven
+      arbolesDe = arboles.visibles;
+      fijosCerca = rejillaSolidos([...muebles, ...arboles.visibles.filter((a) => !a.id.includes("matorral")).map((a) => ({ x: a.x!, z: a.z!, r: 0.2 }))]);
+    }
+    const ocupantes: Ocupante[] = [...(hitos?.vida.solidos() ?? []), ...(gente?.solidos() ?? []), ...(trafico?.solidos() ?? [])];
+    const moviles = ocupantes
+      .filter(({ o }) => Math.abs(o.position.x - x) < 14 && Math.abs(o.position.z - z) < 14)
+      .flatMap(({ o, tipo }) => cuerpo(o, tipo));
+    if (!miCoche.activo && miCoche.grupo.visible) moviles.push(...cuerpo(miCoche.grupo, "turismo")); // aparcado
+    [x, z] = apartar(x, z, r, moviles);
+    return apartar(x, z, r, fijosCerca(x, z));
+  };
+  /** Lo que ocupa el coche del visitante, para que los demás se paren en vez de atravesarlo. */
+  const miHueco = (): [number, number][] => (miCoche.grupo.visible ? cuerpo(miCoche.grupo, "turismo").map((s): [number, number] => [s.x, s.z]) : []);
   alCambiarModo = () => { if (miCoche.activo && !vr.activo) { miCoche.bajar(); botonCoche.textContent = "🚗 Conducir"; document.body.classList.remove("conduciendo"); } };
   // Mientras se conduce, «Correr» no pinta nada.
   botonCoche.onclick = () => { botonCoche.blur(); if (miCoche.activo) bajarDelCoche(); else subirAlCoche(); };
@@ -1322,10 +1357,10 @@ async function iniciar() {
     obraCalle?.acercar(vista.position.x, vista.position.z);
     balcones.acercar(vista.position.x, vista.position.z);
     lotes?.acercar(vista.position.x, vista.position.z, enVR ? vr.alcance : 1e9);
-    hitos?.vida.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null);
+    hitos?.vida.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, miHueco());
     trafico?.encender(cielo.material.uniforms.noche.value);
-    trafico?.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, enVR ? vr.alcance : undefined);
-    gente?.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, enVR ? vr.alcance : undefined);
+    trafico?.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, enVR ? vr.alcance : undefined, miHueco());
+    gente?.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, enVR ? vr.alcance : undefined, miHueco());
     alpacas?.actualizar(dt);
     cielo.position.copy(vista.position);
     trigo?.acercar(vista.position);

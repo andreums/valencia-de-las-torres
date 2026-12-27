@@ -1,5 +1,6 @@
 /** Más vecinos INVENTADOS: paseantes por las aceras de la carretera y las calles, y gente esperando en las paradas.
  *  No representan a nadie. Van y vienen por un tramo y se paran si el visitante está justo delante. */
+import type { Ocupante } from "./colisiones.ts";
 import * as THREE from "three";
 import { fabrica } from "./figuras.ts";
 import { PARADAS } from "./parada.ts";
@@ -97,7 +98,7 @@ export function crearGente(
     f.detalle.visible = lejos < SIMPLE;
     f.simple.visible = !f.detalle.visible;
   };
-  const actualizar = (dt: number, camara: { x: number; z: number }, visitante: P | null, oculto = OCULTO) => {
+  const actualizar = (dt: number, camara: { x: number; z: number }, visitante: P | null, oculto = OCULTO, estorbos: P[] = []) => {
     reloj += dt;
     saludo.visible = false;
     for (const q of paseantes) {
@@ -106,7 +107,8 @@ export function crearGente(
       while (i < q.ruta.length - 1 && q.L[i] < q.s) i++;
       const a = q.ruta[i - 1], b = q.ruta[i], l = q.L[i] - q.L[i - 1], k = (q.s - q.L[i - 1]) / l;
       const x = a[0] + (b[0] - a[0]) * k, z = a[1] + (b[1] - a[1]) * k, ux = ((b[0] - a[0]) / l) * q.sentido, uz = ((b[1] - a[1]) / l) * q.sentido;
-      const estorba = !!visitante && Math.hypot(visitante[0] - x, visitante[1] - z) < 1.3 && (visitante[0] - x) * ux + (visitante[1] - z) * uz > 0;
+      const delante = (p: P, d: number) => Math.hypot(p[0] - x, p[1] - z) < d && (p[0] - x) * ux + (p[1] - z) * uz > 0;
+      const estorba = (!!visitante && delante(visitante, 1.3)) || estorbos.some((e) => delante(e, 1.6));
       const saluda = !!visitante && Math.hypot(visitante[0] - x, visitante[1] - z) < SALUDO;
       if (!estorba && !saluda) {
         q.s += q.v * dt * q.sentido;
@@ -130,5 +132,6 @@ export function crearGente(
   actualizar(0, { x: -3563, z: 4425 }, null);
   grupo.add(saludo);
   grupo.traverse((o) => (o.userData.hito = "gente"));
-  return { grupo, actualizar, paseantes, quietas, ficha: "Vecinos inventados: no representan a ninguna persona real" };
+  const solidos = (): Ocupante[] => [...paseantes.map((q) => q.f), ...quietas].map((f) => ({ o: f.grupo, tipo: "persona" as const }));
+  return { grupo, actualizar, solidos, paseantes, quietas, ficha: "Vecinos inventados: no representan a ninguna persona real" };
 }

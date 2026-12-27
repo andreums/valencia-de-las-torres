@@ -124,7 +124,7 @@ export function crearSimulacion(config: Config) {
   /** Un peatón no puede entrar si hay un coche dentro o tan cerca que no le da tiempo a parar. */
   const ocupado = (id: string) => coches.some((c) => hastaCruce(c, cruces.get(id)!, 20) <= (c.rapidez * c.rapidez) / (2 * FRENADA) + (c.rapidez > 0.1 ? 4 : 0.3));
 
-  function avanzarCoche(c: Coche, dt: number, jugador: P | null) {
+  function avanzarCoche(c: Coche, dt: number, jugador: P | null, estorbos: P[]) {
     if (c.espera > 0) { c.espera -= dt; c.rapidez = 0; return; }
     const { largo, batalla } = TIPOS[c.tipo], morro = batalla + (largo - batalla) / 2;
     let libre = Infinity; // metros que puede avanzar antes de un obstáculo
@@ -136,6 +136,8 @@ export function crearSimulacion(config: Config) {
     }
     if (jugador) for (let d = morro; d < morro + 12; d += 0.5)
       if (largoDe(resta(enTrazado(c.trazado, c.s + d), jugador)) < 1.4) { libre = Math.min(libre, d - morro - 1); break; }
+    for (const e of estorbos) for (let d = morro - 1; d < morro + 12; d += 0.5) // el coche del visitante
+      if (largoDe(resta(enTrazado(c.trazado, c.s + d), e)) < 2) { libre = Math.min(libre, d - morro - 0.5); break; }
     const i = Math.floor((((c.s % c.trazado.total) + c.trazado.total) % c.trazado.total) / c.trazado.paso) % c.v.length;
     let meta = Math.min(c.v[(i + 1) % c.v.length], Math.sqrt(2 * FRENADA * Math.max(0, libre)));
     const parada = c.paradas.findIndex((p) => {
@@ -151,7 +153,7 @@ export function crearSimulacion(config: Config) {
     c.s += paso; c.recorrido += paso;
   }
 
-  function avanzarPeaton(q: Peaton, dt: number, jugador: P | null) {
+  function avanzarPeaton(q: Peaton, dt: number, jugador: P | null, estorbos: P[]) {
     q.andando = false;
     if (q.ruta.length < 2) return;
     if (q.espera > 0) { q.espera -= dt; if (q.espera <= 0) q.accion = undefined; return; }
@@ -170,6 +172,10 @@ export function crearSimulacion(config: Config) {
       const u = resta(jugador, q.p);
       if (largoDe(u) < 0.8 && u[0] * d[0] + u[1] * d[1] > 0) return;
     }
+    if (L > 0.01) for (const e of estorbos) {
+      const u = resta(e, q.p);
+      if (largoDe(u) < 1.4 && u[0] * d[0] + u[1] * d[1] > 0) return;
+    }
     const paso = Math.min(L, q.velocidad * dt);
     if (L > 0.001) { q.p = mezcla(q.p, hasta.p, paso / L); q.rumbo = d; q.recorrido += paso; q.andando = true; }
     if (L - paso <= 0.001) {
@@ -180,11 +186,11 @@ export function crearSimulacion(config: Config) {
 
   return {
     coches, peatones, cruces, ocupado, hastaCruce,
-    avanzar(dt: number, jugador: P | null = null) {
+    avanzar(dt: number, jugador: P | null = null, estorbos: P[] = []) {
       for (let resto = Math.min(dt, 0.25); resto > 1e-6; resto -= 0.05) {
         const h = Math.min(0.05, resto);
-        for (const q of peatones) avanzarPeaton(q, h, jugador);
-        for (const c of coches) avanzarCoche(c, h, jugador);
+        for (const q of peatones) avanzarPeaton(q, h, jugador, estorbos);
+        for (const c of coches) avanzarCoche(c, h, jugador, estorbos);
       }
     },
   };

@@ -1,4 +1,5 @@
 // Lógica del recorrido en VR: destinos, arco, giro sobre la cabeza, giro por pasos y ajuste de calidad.
+import { apartar, vehiculo } from "../src/colisiones.ts";
 import { ajustarNivel, apuntar, gestos, formaMano, rodar, crearSalto, cabezaEn, grupoPara, pasoGiro, validarDestino, type Terreno } from "../src/vr-logica.ts";
 
 let fallos = 0;
@@ -75,6 +76,11 @@ comprobar(auto.v === 0, "el freno detiene y no mueve, ni yendo hacia atrás");
 for (let i = 0; i < 180; i++) rodar(auto, 1, 0, 1 / 60);
 for (let i = 0; i < 180; i++) rodar(auto, 1, 0, 1 / 60, 1);
 comprobar(auto.v === 0, "el freno manda sobre el acelerador");
+
+const persona = [{ x: 0, z: 0, r: 0.3 }];
+comprobar(Math.hypot(...apartar(0.1, 0, 0.35, persona)) >= 0.65 - 1e-9, "no se atraviesa a una persona");
+const turismo = vehiculo(0, 0, 0, -1.05, 3.35, 1.8);
+comprobar(turismo[0].x - 0.9 <= -1.05 + 1e-9 && turismo.at(-1)!.x + 0.9 >= 3.35 - 1e-9 && apartar(1, 0.2, 0.35, turismo)[1] > 0.9, "el coche ocupa todo su largo y no se atraviesa");
 
 if (fallos) process.exit(1);
 console.log("vr: todo correcto");

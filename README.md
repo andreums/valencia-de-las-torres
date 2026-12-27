@@ -475,6 +475,9 @@ Si la dirección lleva `?x=&z=&rumbo=`, la VR empieza en ese punto en lugar de l
 ## Camino a la presa
 `src/camino.ts`: verja de ladrillo, muro de piedra, aceras, farolas, el jardín de la carretera de Maguilla y la calle Barrio Nuevo (fachadas de ladrillo en `ajustes/06139.json`). APROXIMADO.
 
+## Callejón del Pilar
+`src/callejon.ts`: paredes encaladas con zócalo, 21 portones de cochera y tapias de los corrales, anotados mirando Street View (septiembre de 2025). Posiciones, medidas y colores A OJO.
+
 ## Conducir
 Botón «🚗 Conducir» (o «Coche» en el menú de las gafas): el coche aparece en la calle más cercana. El acelerador empuja según la marcha puesta (D adelante, R atrás); el freno solo detiene.
 
@@ -485,7 +488,9 @@ Botón «🚗 Conducir» (o «Coche» en el menú de las gafas): el coche aparec
 | Gafas, mandos | gatillo derecho | gatillo izquierdo | botón A o X | joystick, o los dos puños |
 | Gafas, manos | dos puños (despacio) o pellizco derecho | pellizco izquierdo | pulgar y corazón | dos puños como volante |
 
-C cambia entre vista interior y exterior. Choca con las paredes y las alpacas; no con el tráfico ni las personas.
+C cambia entre vista interior y exterior.
+
+**Colisiones** (a pie y en coche, `src/colisiones.ts`): paredes, personas, coches y camiones (en marcha o aparcados), tu coche cuando lo dejas, muebles de la plaza, troncos y alpacas. El tráfico y los peatones se paran ante tu coche. No chocan farolas, señales ni el resto del mobiliario.
 
 ## Manos, mandos y cosas
 Modelos en `public/modelos/xr`. Puño o botón lateral: coger una alpaca (tocándola o señalándola). Palma abierta a la cara: menú. Los vecinos saludan al acercarte.

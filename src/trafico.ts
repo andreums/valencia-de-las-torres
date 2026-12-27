@@ -1,5 +1,6 @@
 /** Tráfico INVENTADO de paso por la carretera: turismos, furgonetas y camiones articulados, en los dos sentidos.
  *  No representa vehículos reales. Frenan detrás de otro y si el visitante está delante en su carril. */
+import type { Ocupante } from "./colisiones.ts";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { fabrica } from "./figuras.ts";
@@ -91,7 +92,7 @@ export function crearTrafico(eje: P[], suelo: (x: number, z: number) => number, 
     o.position.set(a[0], ya + CALZADA, a[1]);
     o.rotation.set(0, Math.atan2(-(b[1] - a[1]), b[0] - a[0]), Math.atan2(yb - ya, batalla), "YZX");
   };
-  const actualizar = (dt: number, camara: { x: number; z: number }, visitante: P | null, oculto = OCULTO) => {
+  const actualizar = (dt: number, camara: { x: number; z: number }, visitante: P | null, oculto = OCULTO, estorbos: P[] = []) => {
     for (const v of vehiculos) {
       // Hueco hasta lo que tiene delante en su carril: otro vehículo o el visitante.
       let hueco = Infinity;
@@ -99,6 +100,10 @@ export function crearTrafico(eje: P[], suelo: (x: number, z: number) => number, 
       if (visitante) for (let d = 0; d < Math.min(30, hueco); d += 1.5) {
         const p = carril(v.s + d, v.sentido);
         if (Math.hypot(p[0] - visitante[0], p[1] - visitante[1]) < 2) { hueco = d - 3; break; }
+      }
+      for (const e of estorbos) for (let d = -1; d < Math.min(30, hueco); d += 1.5) { // el coche del visitante
+        const p = carril(v.s + d, v.sentido);
+        if (Math.hypot(p[0] - e[0], p[1] - e[1]) < 2.4) { hueco = d - 3; break; }
       }
       const quiere = Math.min(v.v, Math.max(0, hueco - 3) * 0.7);
       v.actual += THREE.MathUtils.clamp(quiere - v.actual, -9 * dt, 2.5 * dt);
@@ -131,5 +136,8 @@ export function crearTrafico(eje: P[], suelo: (x: number, z: number) => number, 
   };
   actualizar(0, { x: eje[0][0], z: eje[0][1] }, null);
   grupo.traverse((o) => (o.userData.hito = "trafico"));
-  return { grupo, actualizar, encender, vehiculos, ficha: "Tráfico inventado: coches y camiones no representan a ninguno real" };
+  const solidos = (): Ocupante[] => vehiculos.flatMap<Ocupante>((v) => v.camion
+    ? [{ o: v.camion.cabeza, tipo: "cabeza" as const }, { o: v.camion.remolque, tipo: "remolque" as const }]
+    : [{ o: v.coche!.grupo, tipo: v.tipo as Tipo }]);
+  return { grupo, actualizar, encender, vehiculos, solidos, ficha: "Tráfico inventado: coches y camiones no representan a ninguno real" };
 }
