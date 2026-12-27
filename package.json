@@ -1,0 +1,23 @@
+{
+  "name": "replica-valencia-de-las-torres",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preparar": "scripts/preparar.sh",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "movil": "npm run build && vite preview --host --port 4173 --strictPort",
+    "demo": "npm run preparar && npm run build && npm run preview",
+    "test": "node --experimental-strip-types pruebas/probar.ts && node --experimental-strip-types pruebas/probar-envolvente.ts && node --experimental-strip-types pruebas/probar-arboles.ts && node --experimental-strip-types pruebas/probar-agua.ts && node --experimental-strip-types pruebas/probar-calle.ts && node --experimental-strip-types pruebas/probar-movimiento.ts && node --experimental-strip-types pruebas/probar-aves.ts && node --experimental-strip-types pruebas/probar-vr.ts",
+    "exportar": "node --experimental-strip-types herramientas/exportar.ts"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

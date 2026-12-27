@@ -1,0 +1,367 @@
+{
+  "_nota": "Cambios manuales por ID. La preparación solo lee este archivo. Las entradas de abajo son EJEMPLOS, no datos verificados.",
+  "modelos": {
+    "1851401QC6515S": "iglesia"
+  },
+  "edificios": {
+    "2054201QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054202QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054203QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054204QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054205QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054206QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054207QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054208QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054209QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054210QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054211QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054212QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054213QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054214QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054215QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054216QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054217QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054218QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054219QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "2054220QC6525S": { "color": "#b9765a", "nota": "Barrio Nuevo: fachada de ladrillo visto (Street View, sep. 2025)" },
+    "1749701QC6514N_part1": {
+      "color": "#c8553d",
+      "nota": "EJEMPLO: fachada coloreada junto al ayuntamiento"
+    },
+    "1951313QC6515S_part2": {
+      "altura": 3.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "1951312QC6515S_part1": {
+      "altura": 3.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "1951311QC6515S_part3": {
+      "altura": 3.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "1950821QC6515S_part2": {
+      "altura": 4.5,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "1950220QC6515S_part1": {
+      "altura": 3.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "1950201QC6515S_part1": {
+      "altura": 3.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "1950204QC6515S_part4": {
+      "altura": 4.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "1950205QC6515S_part1": {
+      "altura": 4.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "1950207QC6515S_part3": {
+      "altura": 4.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "2051401QC6525S_part1": {
+      "altura": 3.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "2051408QC6525S_part1": {
+      "altura": 3.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "2051409QC6525S_part1": {
+      "altura": 3.0,
+      "nota": "A ojo (Street View, sep. 2025): el alero del LiDAR cortaba la puerta"
+    },
+    "1750504QC6515S_part1": {
+      "altura": 6.4,
+      "nota": "A ojo (Street View, ago. 2021): dos plantas; el alero del LiDAR dejaba una"
+    },
+    "1750504QC6515S_part2": {
+      "altura": 6.4,
+      "nota": "A ojo (Street View, ago. 2021): dos plantas; el alero del LiDAR dejaba una"
+    },
+    "1750505QC6515S_part2": {
+      "altura": 6.4,
+      "nota": "A ojo (Street View, ago. 2021): dos plantas; el alero del LiDAR dejaba una"
+    }
+  },
+  "lugares": {
+    "node/8428430698": {
+      "nombre": "Ayuntamiento"
+    }
+  },
+  "cruces": [
+    {
+      "via": "way/218697247",
+      "fraccion": 0.5,
+      "nota": "EJEMPLO: paso de peatones no presente en OSM"
+    }
+  ],
+  "mobiliario": [
+    {
+      "via": "way/218697247",
+      "fraccion": 0.3,
+      "lado": 1,
+      "tipo": "farola",
+      "nota": "EJEMPLO"
+    },
+    {
+      "via": "way/218697247",
+      "fraccion": 0.7,
+      "lado": -1,
+      "tipo": "banco",
+      "nota": "EJEMPLO"
+    }
+  ],
+  "retranqueos": [
+    {
+      "nota": "Calle Extremadura, lado sur: las huellas del Catastro entran 1-1,5 m en la calle respecto a los tejados del LiDAR PNOA 2023",
+      "poligono": [
+        [
+          -3367.88,
+          4336.46
+        ],
+        [
+          -3364.67,
+          4335.69
+        ],
+        [
+          -3363.98,
+          4335.58
+        ],
+        [
+          -3360.03,
+          4334.92
+        ],
+        [
+          -3356.09,
+          4334.26
+        ],
+        [
+          -3352.14,
+          4333.6
+        ],
+        [
+          -3348.2,
+          4332.94
+        ],
+        [
+          -3344.25,
+          4332.28
+        ],
+        [
+          -3340.31,
+          4331.62
+        ],
+        [
+          -3336.36,
+          4330.96
+        ],
+        [
+          -3332.42,
+          4330.31
+        ],
+        [
+          -3328.47,
+          4329.65
+        ],
+        [
+          -3327.58,
+          4329.5
+        ],
+        [
+          -3324.49,
+          4329.61
+        ],
+        [
+          -3320.49,
+          4329.76
+        ],
+        [
+          -3316.49,
+          4329.9
+        ],
+        [
+          -3312.49,
+          4330.04
+        ],
+        [
+          -3308.5,
+          4330.19
+        ],
+        [
+          -3304.5,
+          4330.33
+        ],
+        [
+          -3300.5,
+          4330.48
+        ],
+        [
+          -3296.5,
+          4330.62
+        ],
+        [
+          -3292.51,
+          4330.76
+        ],
+        [
+          -3288.51,
+          4330.91
+        ],
+        [
+          -3284.51,
+          4331.05
+        ],
+        [
+          -3280.51,
+          4331.2
+        ],
+        [
+          -3276.52,
+          4331.34
+        ],
+        [
+          -3272.52,
+          4331.48
+        ],
+        [
+          -3268.52,
+          4331.63
+        ],
+        [
+          -3266.52,
+          4331.7
+        ],
+        [
+          -3264.56,
+          4331.3
+        ],
+        [
+          -3263.96,
+          4334.24
+        ],
+        [
+          -3266.63,
+          4334.69
+        ],
+        [
+          -3268.63,
+          4334.6
+        ],
+        [
+          -3272.63,
+          4334.44
+        ],
+        [
+          -3276.62,
+          4334.27
+        ],
+        [
+          -3280.62,
+          4334.1
+        ],
+        [
+          -3284.61,
+          4333.82
+        ],
+        [
+          -3288.6,
+          4333.43
+        ],
+        [
+          -3292.59,
+          4333.16
+        ],
+        [
+          -3296.59,
+          4333.02
+        ],
+        [
+          -3300.59,
+          4332.87
+        ],
+        [
+          -3304.59,
+          4332.73
+        ],
+        [
+          -3308.58,
+          4332.59
+        ],
+        [
+          -3312.58,
+          4332.44
+        ],
+        [
+          -3316.58,
+          4332.38
+        ],
+        [
+          -3320.58,
+          4332.31
+        ],
+        [
+          -3324.58,
+          4332.25
+        ],
+        [
+          -3327.68,
+          4332.2
+        ],
+        [
+          -3328.02,
+          4332.33
+        ],
+        [
+          -3331.96,
+          4333.07
+        ],
+        [
+          -3335.9,
+          4333.72
+        ],
+        [
+          -3339.85,
+          4334.36
+        ],
+        [
+          -3343.8,
+          4335.01
+        ],
+        [
+          -3347.74,
+          4335.66
+        ],
+        [
+          -3351.69,
+          4336.31
+        ],
+        [
+          -3355.64,
+          4336.96
+        ],
+        [
+          -3359.59,
+          4337.61
+        ],
+        [
+          -3363.53,
+          4338.25
+        ],
+        [
+          -3364.22,
+          4338.37
+        ],
+        [
+          -3367.26,
+          4339.08
+        ]
+      ]
+    }
+  ]
+}

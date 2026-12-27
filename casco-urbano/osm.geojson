@@ -1,0 +1,4737 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.0063868,
+          38.3995341
+        ]
+      },
+      "properties": {
+        "osm_id": "node/3726403306",
+        "tags": {
+          "amenity": "restaurant",
+          "cuisine": "regional",
+          "name": "Campo Abierto"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.0057159,
+          38.4048595
+        ]
+      },
+      "properties": {
+        "osm_id": "node/4375946178",
+        "tags": {
+          "amenity": "bar",
+          "name": "Bar Lagartino"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.0047979,
+          38.4031336
+        ]
+      },
+      "properties": {
+        "osm_id": "node/5169461058",
+        "tags": {
+          "name": "zoodrive",
+          "tourism": "zoo",
+          "website": "https://www.woohands.com/en/provider-profile/zoodrive"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.0016025,
+          38.4047777
+        ]
+      },
+      "properties": {
+        "osm_id": "node/5217042339",
+        "tags": {
+          "amenity": "drinking_water",
+          "description": "Fuente de Los Moros"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.0035605,
+          38.4049617
+        ]
+      },
+      "properties": {
+        "osm_id": "node/5217048867",
+        "tags": {
+          "amenity": "drinking_water"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.0035524,
+          38.4057383
+        ]
+      },
+      "properties": {
+        "osm_id": "node/5217062043",
+        "tags": {
+          "amenity": "recycling",
+          "recycling_type": "centre"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -6.004483,
+          38.4031567
+        ]
+      },
+      "properties": {
+        "osm_id": "node/8428430698",
+        "tags": {
+          "amenity": "townhall",
+          "name": "Ayuntamiento de Valencia de las Torres"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0013995,
+            38.4074827
+          ],
+          [
+            -6.0015429,
+            38.4073914
+          ],
+          [
+            -6.0017614,
+            38.4072522
+          ],
+          [
+            -6.002209,
+            38.4069672
+          ],
+          [
+            -6.0024007,
+            38.4068444
+          ],
+          [
+            -6.0025368,
+            38.40676
+          ],
+          [
+            -6.0033586,
+            38.4062304
+          ],
+          [
+            -6.0036581,
+            38.4060326
+          ],
+          [
+            -6.0037539,
+            38.4059784
+          ],
+          [
+            -6.0040365,
+            38.4058023
+          ],
+          [
+            -6.0041033,
+            38.4057607
+          ],
+          [
+            -6.0047526,
+            38.4053561
+          ],
+          [
+            -6.0052619,
+            38.4050404
+          ],
+          [
+            -6.005316,
+            38.4050068
+          ],
+          [
+            -6.0058607,
+            38.4046766
+          ],
+          [
+            -6.0059167,
+            38.4046418
+          ],
+          [
+            -6.0059763,
+            38.404603
+          ],
+          [
+            -6.0062713,
+            38.4044109
+          ],
+          [
+            -6.006458,
+            38.4042936
+          ],
+          [
+            -6.0065793,
+            38.4041718
+          ],
+          [
+            -6.0066438,
+            38.4040756
+          ],
+          [
+            -6.0066994,
+            38.4039562
+          ],
+          [
+            -6.0067295,
+            38.4038632
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/31357980",
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "source": "Bing",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0013995,
+            38.4074827
+          ],
+          [
+            -6.0003953,
+            38.4081156
+          ],
+          [
+            -6.0002555,
+            38.4082037
+          ],
+          [
+            -6.0000741,
+            38.408318
+          ],
+          [
+            -5.998492456614438,
+            38.40931998492321
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/42651285",
+        "tags": {
+          "highway": "primary",
+          "lanes": "1",
+          "oneway": "no",
+          "ref": "EX-103",
+          "source": "Bing",
+          "surface": "asphalt"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.005316,
+            38.4050068
+          ],
+          [
+            -6.005382,
+            38.4050858
+          ],
+          [
+            -6.0055702,
+            38.4053247
+          ],
+          [
+            -6.0056626,
+            38.405428
+          ],
+          [
+            -6.0057626,
+            38.4055398
+          ],
+          [
+            -6.009698261565738,
+            38.40816448799243
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/42653262",
+        "tags": {
+          "fixme": "yes",
+          "highway": "tertiary",
+          "name": "Carretera de Los Santos de Maimona a Valencia de las Torres",
+          "ref": "BA-131",
+          "source": "Bing"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0000722,
+            38.4061369
+          ],
+          [
+            -6.00105,
+            38.4064837
+          ],
+          [
+            -6.0015844,
+            38.4066733
+          ],
+          [
+            -6.0018511,
+            38.4067924
+          ],
+          [
+            -6.002209,
+            38.4069672
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/151604984",
+        "tags": {
+          "highway": "residential"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0007623,
+            38.4034758
+          ],
+          [
+            -6.0008291,
+            38.4034128
+          ],
+          [
+            -6.0009169,
+            38.4033289
+          ],
+          [
+            -6.0011597,
+            38.4030756
+          ],
+          [
+            -6.0012924,
+            38.4029529
+          ],
+          [
+            -6.0014625,
+            38.4028138
+          ],
+          [
+            -6.0016395,
+            38.4027149
+          ],
+          [
+            -6.0021908,
+            38.4024089
+          ],
+          [
+            -6.0025755,
+            38.4022186
+          ],
+          [
+            -6.0028538,
+            38.4021018
+          ],
+          [
+            -6.0029688,
+            38.4020539
+          ],
+          [
+            -6.0033916,
+            38.4019026
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/151604989",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Loma del Castillo",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0000434,
+            38.4044189
+          ],
+          [
+            -6.000994,
+            38.4042405
+          ],
+          [
+            -6.0016942,
+            38.4042422
+          ],
+          [
+            -6.0021159,
+            38.4041759
+          ],
+          [
+            -6.0023067,
+            38.4041344
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/151604994",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Extremadura",
+          "name:etymology:wikidata": "Q5777"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0042937,
+            38.4001981
+          ],
+          [
+            -6.0043871,
+            38.4008039
+          ],
+          [
+            -6.0044013,
+            38.401191
+          ],
+          [
+            -6.00439,
+            38.4017811
+          ],
+          [
+            -6.0044026,
+            38.4018352
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/151605005",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle de La Higuera",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0067097,
+            38.4020297
+          ],
+          [
+            -6.0059958,
+            38.4014633
+          ],
+          [
+            -6.0055517,
+            38.4011239
+          ],
+          [
+            -6.0053675,
+            38.4010584
+          ],
+          [
+            -6.0050999,
+            38.4008667
+          ],
+          [
+            -6.0048208,
+            38.4005929
+          ],
+          [
+            -6.0046564,
+            38.4003741
+          ],
+          [
+            -6.0043918,
+            38.4001652
+          ],
+          [
+            -6.0042937,
+            38.4001981
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/151605038",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle de los Pozos",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0030126,
+            38.3993328
+          ],
+          [
+            -6.0032893,
+            38.3999659
+          ],
+          [
+            -6.0034322,
+            38.400517
+          ],
+          [
+            -6.0034395,
+            38.4006718
+          ],
+          [
+            -6.0033487,
+            38.4018238
+          ],
+          [
+            -6.0033916,
+            38.4019026
+          ],
+          [
+            -6.003477,
+            38.4020054
+          ],
+          [
+            -6.0037601,
+            38.4024584
+          ],
+          [
+            -6.0038303,
+            38.4026156
+          ],
+          [
+            -6.0038479,
+            38.4027199
+          ],
+          [
+            -6.0038561,
+            38.4030819
+          ],
+          [
+            -6.0038673,
+            38.4035766
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/151605046",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Grano de Oro",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0038479,
+            38.4027199
+          ],
+          [
+            -6.0034646,
+            38.4028667
+          ],
+          [
+            -6.0030457,
+            38.4030272
+          ],
+          [
+            -6.0026493,
+            38.4031796
+          ],
+          [
+            -6.0021452,
+            38.4033471
+          ],
+          [
+            -6.0018943,
+            38.4035724
+          ],
+          [
+            -6.001772,
+            38.4036412
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/151605051",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Cáceres",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0076936,
+            38.4011264
+          ],
+          [
+            -6.0077593,
+            38.4010962
+          ],
+          [
+            -6.0078376,
+            38.4010424
+          ],
+          [
+            -6.0079829,
+            38.400939
+          ],
+          [
+            -6.0081698,
+            38.4007881
+          ],
+          [
+            -6.0088661,
+            38.4001769
+          ],
+          [
+            -6.0093505,
+            38.3998025
+          ],
+          [
+            -6.009351199333985,
+            38.3998020747519
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/212397699",
+        "tags": {
+          "highway": "secondary",
+          "lanes": "2",
+          "name": "Carretera de Valencia de las Torres a Segura de León",
+          "ref": "EX-202"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0073004,
+            38.4012301
+          ],
+          [
+            -6.0073653,
+            38.4012416
+          ],
+          [
+            -6.0074386,
+            38.4012448
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/212397701",
+        "tags": {
+          "highway": "primary_link",
+          "oneway": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0075997,
+            38.4011464
+          ],
+          [
+            -6.0075055,
+            38.4011677
+          ],
+          [
+            -6.0073967,
+            38.4011759
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/212397703",
+        "tags": {
+          "highway": "primary_link",
+          "oneway": "yes",
+          "ref": "EX-202"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0075055,
+            38.4011677
+          ],
+          [
+            -6.0074407,
+            38.4011382
+          ],
+          [
+            -6.0073737,
+            38.4011005
+          ],
+          [
+            -6.0073297,
+            38.4010595
+          ],
+          [
+            -6.0073157,
+            38.4010378
+          ],
+          [
+            -6.0072727,
+            38.4009751
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/212397704",
+        "tags": {
+          "highway": "primary_link",
+          "oneway": "yes",
+          "ref": "EX-202"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0071982,
+            38.4013986
+          ],
+          [
+            -6.0072565,
+            38.4013498
+          ],
+          [
+            -6.007313,
+            38.4013055
+          ],
+          [
+            -6.0073674,
+            38.4012744
+          ],
+          [
+            -6.0074386,
+            38.4012448
+          ],
+          [
+            -6.0075133,
+            38.4012311
+          ],
+          [
+            -6.0075979,
+            38.4011981
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/212397706",
+        "tags": {
+          "highway": "primary_link",
+          "oneway": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0067295,
+            38.4038632
+          ],
+          [
+            -6.0067533,
+            38.403738
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218602978",
+        "tags": {
+          "bridge": "yes",
+          "fixme": "yes",
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "source": "Bing",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0036209,
+            38.4049861
+          ],
+          [
+            -6.0036161,
+            38.4051292
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218602991",
+        "tags": {
+          "bridge": "yes",
+          "highway": "residential"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0036161,
+            38.4051292
+          ],
+          [
+            -6.0036374,
+            38.4055508
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218602995",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle de La Fuente"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0036328,
+            38.4049091
+          ],
+          [
+            -6.0034142,
+            38.4048716
+          ],
+          [
+            -6.0032532,
+            38.4048001
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697229",
+        "tags": {
+          "highway": "residential",
+          "name": "Plaza del Pilar"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0054305,
+            38.4040228
+          ],
+          [
+            -6.0054552,
+            38.4040868
+          ],
+          [
+            -6.0058607,
+            38.4046766
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697230",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Francisco Pizarro"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0034646,
+            38.4028667
+          ],
+          [
+            -6.0029688,
+            38.4020539
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697231",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle María Montalvo Gómez",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0026493,
+            38.4031796
+          ],
+          [
+            -6.0021908,
+            38.4024089
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697232",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Hernán Cortés",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0043375,
+            38.4065561
+          ],
+          [
+            -6.0035989,
+            38.4069781
+          ],
+          [
+            -6.002947,
+            38.4072293
+          ],
+          [
+            -6.0025639,
+            38.4074024
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697233",
+        "tags": {
+          "highway": "residential"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0030457,
+            38.4030272
+          ],
+          [
+            -6.0025755,
+            38.4022186
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697234",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Carolina Coronado",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.005361,
+            38.4039148
+          ],
+          [
+            -6.0054305,
+            38.4040228
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697235",
+        "tags": {
+          "bridge": "yes",
+          "highway": "residential",
+          "name": "Calle Francisco Pizarro",
+          "source": "Bing"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0043781,
+            38.4031716
+          ],
+          [
+            -6.0038561,
+            38.4030819
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697236",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Cervantes",
+          "name:etymology:wikidata": "Q5682"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0037539,
+            38.4059784
+          ],
+          [
+            -6.0043375,
+            38.4065561
+          ],
+          [
+            -6.0045548,
+            38.406772
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697237",
+        "tags": {
+          "highway": "residential"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0049136,
+            38.4030169
+          ],
+          [
+            -6.0051395,
+            38.4034642
+          ],
+          [
+            -6.005361,
+            38.4039148
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697238",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Francisco Pizarro"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0017902,
+            38.4036812
+          ],
+          [
+            -6.0016929,
+            38.4037171
+          ],
+          [
+            -6.001354,
+            38.4038514
+          ],
+          [
+            -6.000957,
+            38.403986
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697239",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Badajoz",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0036374,
+            38.4055508
+          ],
+          [
+            -6.0037842,
+            38.405667
+          ],
+          [
+            -6.0039434,
+            38.4057487
+          ],
+          [
+            -6.0040365,
+            38.4058023
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697240",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle de La Fuente"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0044026,
+            38.4018352
+          ],
+          [
+            -6.0040728,
+            38.4019186
+          ],
+          [
+            -6.0039447,
+            38.4019468
+          ],
+          [
+            -6.003477,
+            38.4020054
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697241",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Zurbarán",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0012924,
+            38.4029529
+          ],
+          [
+            -6.001772,
+            38.4036412
+          ],
+          [
+            -6.0017902,
+            38.4036812
+          ],
+          [
+            -6.0021159,
+            38.4041759
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697242",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Segunda del Castillo"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0059958,
+            38.4014633
+          ],
+          [
+            -6.005365,
+            38.4015956
+          ],
+          [
+            -6.0048606,
+            38.4016959
+          ],
+          [
+            -6.00439,
+            38.4017811
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697243",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Luis Chamizo",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0045061,
+            38.40239
+          ],
+          [
+            -6.0046287,
+            38.4024879
+          ],
+          [
+            -6.0047513,
+            38.4026305
+          ],
+          [
+            -6.0049214,
+            38.4028327
+          ],
+          [
+            -6.005018,
+            38.4029612
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697244",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Luis Zapata"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0041099,
+            38.403925
+          ],
+          [
+            -6.0038745,
+            38.4038619
+          ],
+          [
+            -6.0036331,
+            38.4038554
+          ],
+          [
+            -6.0032764,
+            38.4038533
+          ],
+          [
+            -6.0031721,
+            38.4038658
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697245",
+        "tags": {
+          "highway": "residential",
+          "name": "Calleja de la Malena"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.000994,
+            38.4042405
+          ],
+          [
+            -6.000957,
+            38.403986
+          ],
+          [
+            -6.0009605,
+            38.403879
+          ],
+          [
+            -6.0009115,
+            38.4037343
+          ],
+          [
+            -6.0008271,
+            38.4035974
+          ],
+          [
+            -6.0007623,
+            38.4034758
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697246",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Rascona",
+          "source": "Bing"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0043013,
+            38.4034965
+          ],
+          [
+            -6.0045388,
+            38.4033189
+          ],
+          [
+            -6.0045911,
+            38.4032801
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697247",
+        "tags": {
+          "highway": "residential",
+          "name": "Plaza de España",
+          "name:etymology:wikidata": "Q29",
+          "surface": "sett"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0016395,
+            38.4027149
+          ],
+          [
+            -6.0019211,
+            38.4030599
+          ],
+          [
+            -6.0021452,
+            38.4033471
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697248",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Primera del Castillo",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0033402,
+            38.4041103
+          ],
+          [
+            -6.0034314,
+            38.4042547
+          ],
+          [
+            -6.0034896,
+            38.4043748
+          ],
+          [
+            -6.0035148,
+            38.4044478
+          ],
+          [
+            -6.0035614,
+            38.4046211
+          ],
+          [
+            -6.0036177,
+            38.4046439
+          ],
+          [
+            -6.0037215,
+            38.4046739
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697249",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle de los Serranos",
+          "oneway": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0049136,
+            38.4030169
+          ],
+          [
+            -6.005018,
+            38.4029612
+          ],
+          [
+            -6.0051017,
+            38.4029457
+          ],
+          [
+            -6.0056123,
+            38.4027779
+          ],
+          [
+            -6.0060142,
+            38.4025437
+          ],
+          [
+            -6.0062422,
+            38.4023944
+          ],
+          [
+            -6.0067097,
+            38.4020297
+          ],
+          [
+            -6.0068457,
+            38.4019086
+          ],
+          [
+            -6.0071073,
+            38.401878
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697250",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Cartuja",
+          "source": "Bing"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0069578,
+            38.4026636
+          ],
+          [
+            -6.0065718,
+            38.4028545
+          ],
+          [
+            -6.0062419,
+            38.4030278
+          ],
+          [
+            -6.0059082,
+            38.4031829
+          ],
+          [
+            -6.0056638,
+            38.4032924
+          ],
+          [
+            -6.0055513,
+            38.4033623
+          ],
+          [
+            -6.0053417,
+            38.403417
+          ],
+          [
+            -6.0051395,
+            38.4034642
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/218697251",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Espronceda",
+          "source": "Bing",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.00684111526678,
+            38.397213416990176
+          ],
+          [
+            -6.0068596,
+            38.3973178
+          ],
+          [
+            -6.0069717,
+            38.3979728
+          ],
+          [
+            -6.0070748,
+            38.3985526
+          ],
+          [
+            -6.0071562,
+            38.3989978
+          ],
+          [
+            -6.0071996,
+            38.39927
+          ],
+          [
+            -6.0072557,
+            38.3996556
+          ],
+          [
+            -6.007281,
+            38.3998356
+          ],
+          [
+            -6.0072901,
+            38.4001433
+          ],
+          [
+            -6.0072792,
+            38.4004169
+          ],
+          [
+            -6.0072702,
+            38.4005473
+          ],
+          [
+            -6.0072431,
+            38.4007982
+          ],
+          [
+            -6.0072177,
+            38.4009542
+          ],
+          [
+            -6.0071924,
+            38.401147
+          ],
+          [
+            -6.0071436,
+            38.4014064
+          ],
+          [
+            -6.0070712,
+            38.4017977
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/258104994",
+        "tags": {
+          "highway": "footway",
+          "lit": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0044026,
+            38.4018352
+          ],
+          [
+            -6.0045061,
+            38.40239
+          ],
+          [
+            -6.0043781,
+            38.4031716
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/258107551",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Sierpes",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0042937,
+            38.4001981
+          ],
+          [
+            -6.0040892,
+            38.4001463
+          ],
+          [
+            -6.0037298,
+            38.3998758
+          ],
+          [
+            -6.0033202,
+            38.3994775
+          ],
+          [
+            -6.0030126,
+            38.3993328
+          ],
+          [
+            -6.0026852,
+            38.3991541
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/258107552",
+        "tags": {
+          "highway": "residential",
+          "source": "Bing"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0021452,
+            38.4033471
+          ],
+          [
+            -6.00238,
+            38.4037
+          ],
+          [
+            -6.0025407,
+            38.4039263
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342761",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Primera del Castillo",
+          "surface": "concrete"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0009998,
+            38.4070499
+          ],
+          [
+            -6.0000722,
+            38.4061369
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342762",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Barrio Nuevo"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0031537,
+            38.4041454
+          ],
+          [
+            -6.0029754,
+            38.4041964
+          ],
+          [
+            -6.0029376,
+            38.4042169
+          ],
+          [
+            -6.0028628,
+            38.4042642
+          ],
+          [
+            -6.0027618,
+            38.4042777
+          ],
+          [
+            -6.0026132,
+            38.4042917
+          ],
+          [
+            -6.0024693,
+            38.4043042
+          ],
+          [
+            -6.0024205,
+            38.4042546
+          ],
+          [
+            -6.0023363,
+            38.4042383
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342763",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Colón",
+          "name:etymology:wikidata": "Q7322"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0042863,
+            38.4035265
+          ],
+          [
+            -6.0042164,
+            38.403746
+          ],
+          [
+            -6.0041099,
+            38.403925
+          ],
+          [
+            -6.0039106,
+            38.4042601
+          ],
+          [
+            -6.0037215,
+            38.4046739
+          ],
+          [
+            -6.0036328,
+            38.4049091
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342765",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle de La Fuente",
+          "surface": "sett"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0025407,
+            38.4039263
+          ],
+          [
+            -6.0027343,
+            38.4038378
+          ],
+          [
+            -6.0030154,
+            38.4037186
+          ],
+          [
+            -6.0031509,
+            38.4036902
+          ],
+          [
+            -6.0034037,
+            38.4036589
+          ],
+          [
+            -6.0037048,
+            38.4036144
+          ],
+          [
+            -6.0038673,
+            38.4035766
+          ],
+          [
+            -6.0040584,
+            38.4035323
+          ],
+          [
+            -6.0042602,
+            38.4035244
+          ],
+          [
+            -6.0042863,
+            38.4035265
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342766",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle de la Iglesia"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0028446,
+            38.4040346
+          ],
+          [
+            -6.0028876,
+            38.4041159
+          ],
+          [
+            -6.0029376,
+            38.4042169
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342767",
+        "tags": {
+          "highway": "residential",
+          "name": "Calleja del Perdón"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0033133,
+              38.40412
+            ],
+            [
+              -6.0031537,
+              38.4041454
+            ],
+            [
+              -6.003007,
+              38.4038706
+            ],
+            [
+              -6.0030761,
+              38.4038516
+            ],
+            [
+              -6.0031572,
+              38.4038503
+            ],
+            [
+              -6.0031721,
+              38.4038658
+            ],
+            [
+              -6.0031822,
+              38.4038921
+            ],
+            [
+              -6.0032032,
+              38.4040235
+            ],
+            [
+              -6.0032763,
+              38.4040695
+            ],
+            [
+              -6.0033506,
+              38.4040614
+            ],
+            [
+              -6.0033729,
+              38.4041047
+            ],
+            [
+              -6.0033402,
+              38.4041103
+            ],
+            [
+              -6.0033133,
+              38.40412
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342768",
+        "tags": {
+          "area": "yes",
+          "highway": "residential",
+          "name": "Plaza Constitución",
+          "name:etymology:wikidata": "Q847664"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0043781,
+            38.4031716
+          ],
+          [
+            -6.0043013,
+            38.4034965
+          ],
+          [
+            -6.0042863,
+            38.4035265
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342769",
+        "tags": {
+          "highway": "residential",
+          "name": "Plaza de España",
+          "name:etymology:wikidata": "Q29",
+          "surface": "sett"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0028446,
+              38.4040346
+            ],
+            [
+              -6.0025135,
+              38.4040668
+            ],
+            [
+              -6.002529,
+              38.4039866
+            ],
+            [
+              -6.0025407,
+              38.4039263
+            ],
+            [
+              -6.0027343,
+              38.4038378
+            ],
+            [
+              -6.0028446,
+              38.4040346
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342770",
+        "tags": {
+          "area": "yes",
+          "highway": "residential",
+          "name": "Plaza del Alto"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0036328,
+            38.4049091
+          ],
+          [
+            -6.0036209,
+            38.4049861
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342771",
+        "tags": {
+          "highway": "residential",
+          "name": "Plaza del Pilar"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0032532,
+            38.4048001
+          ],
+          [
+            -6.003067,
+            38.4047271
+          ],
+          [
+            -6.0028651,
+            38.4046693
+          ],
+          [
+            -6.0026905,
+            38.4046268
+          ],
+          [
+            -6.0024403,
+            38.4045903
+          ],
+          [
+            -6.0022269,
+            38.4045554
+          ],
+          [
+            -6.002126,
+            38.4045493
+          ],
+          [
+            -6.0018544,
+            38.4045782
+          ],
+          [
+            -6.0016623,
+            38.4046086
+          ],
+          [
+            -6.0015051,
+            38.4046086
+          ],
+          [
+            -6.0013441,
+            38.404566
+          ],
+          [
+            -6.0011772,
+            38.4045219
+          ],
+          [
+            -6.0007562,
+            38.40449
+          ],
+          [
+            -6.0003682,
+            38.4044565
+          ],
+          [
+            -6.0000434,
+            38.4044189
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342772",
+        "tags": {
+          "highway": "residential",
+          "name": "Callejón del Pilar",
+          "source": "Bing"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0023067,
+            38.4041344
+          ],
+          [
+            -6.0023363,
+            38.4042383
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342773",
+        "tags": {
+          "highway": "residential"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0025135,
+            38.4040668
+          ],
+          [
+            -6.0023067,
+            38.4041344
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342775",
+        "tags": {
+          "highway": "residential"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0036374,
+            38.4055508
+          ],
+          [
+            -6.0036463,
+            38.4057287
+          ],
+          [
+            -6.0036581,
+            38.4060326
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342776",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle de La Fuente"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0023363,
+            38.4042383
+          ],
+          [
+            -6.002284,
+            38.4043487
+          ],
+          [
+            -6.0022269,
+            38.4045554
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342778",
+        "tags": {
+          "highway": "residential",
+          "name": "Prolongación Colón"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0045911,
+            38.4032801
+          ],
+          [
+            -6.004723,
+            38.4031988
+          ],
+          [
+            -6.004874,
+            38.403105
+          ],
+          [
+            -6.0049136,
+            38.4030169
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/259342779",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Núñez de Bálboa",
+          "source": "Bing"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.003334168998093,
+            38.39730334733224
+          ],
+          [
+            -6.0033109,
+            38.3976391
+          ],
+          [
+            -6.0032746,
+            38.3978233
+          ],
+          [
+            -6.0032524,
+            38.3978883
+          ],
+          [
+            -6.0032325,
+            38.3980523
+          ],
+          [
+            -6.0032374,
+            38.3981704
+          ],
+          [
+            -6.0032384,
+            38.3981934
+          ],
+          [
+            -6.0031682,
+            38.3983235
+          ],
+          [
+            -6.0031133,
+            38.3984248
+          ],
+          [
+            -6.0030759,
+            38.3985494
+          ],
+          [
+            -6.0029286,
+            38.3987968
+          ],
+          [
+            -6.0027719,
+            38.3990203
+          ],
+          [
+            -6.0026852,
+            38.3991541
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/366704360",
+        "tags": {
+          "highway": "track",
+          "name": "Camino de Higuera de Llerena a Valencia de las Torres",
+          "smoothness": "bad",
+          "surface": "compacted",
+          "tracktype": "grade2"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0026852,
+            38.3991541
+          ],
+          [
+            -6.0025809,
+            38.3990678
+          ],
+          [
+            -6.0023448,
+            38.3989811
+          ],
+          [
+            -6.0021296,
+            38.3988968
+          ],
+          [
+            -6.0019473,
+            38.3987984
+          ],
+          [
+            -6.001777,
+            38.3986438
+          ],
+          [
+            -6.0015588,
+            38.3983979
+          ],
+          [
+            -6.0014213,
+            38.3982878
+          ],
+          [
+            -6.0012899,
+            38.3982105
+          ],
+          [
+            -6.0010418,
+            38.3980911
+          ],
+          [
+            -6.0004889,
+            38.3978873
+          ],
+          [
+            -5.9999599,
+            38.3977023
+          ],
+          [
+            -5.9995893,
+            38.3976156
+          ],
+          [
+            -5.9993712,
+            38.397536
+          ],
+          [
+            -5.999153,
+            38.3974516
+          ],
+          [
+            -5.999087188152838,
+            38.39741225474367
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/368980082",
+        "tags": {
+          "highway": "track",
+          "name": "Camino de Pie de Burro",
+          "smoothness": "bad",
+          "surface": "compacted",
+          "tracktype": "grade3"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.009501822509289,
+            38.40343131792576
+          ],
+          [
+            -6.009403,
+            38.403199
+          ],
+          [
+            -6.0092954,
+            38.4029835
+          ],
+          [
+            -6.0091998,
+            38.4028313
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/368980136",
+        "tags": {
+          "highway": "track",
+          "smoothness": "intermediate",
+          "surface": "ground",
+          "tracktype": "grade3"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0071544,
+            38.4016215
+          ],
+          [
+            -6.0071982,
+            38.4013986
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330545",
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0072147,
+            38.4013088
+          ],
+          [
+            -6.007236,
+            38.4011996
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330546",
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0072499,
+            38.4011098
+          ],
+          [
+            -6.0072727,
+            38.4009751
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330547",
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0071982,
+            38.4013986
+          ],
+          [
+            -6.0072147,
+            38.4013088
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330548",
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0072727,
+            38.4009751
+          ],
+          [
+            -6.0073023,
+            38.4007938
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330549",
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.007236,
+            38.4011996
+          ],
+          [
+            -6.0072499,
+            38.4011098
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330550",
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0067533,
+            38.403738
+          ],
+          [
+            -6.0067709,
+            38.4036455
+          ],
+          [
+            -6.0069578,
+            38.4026636
+          ],
+          [
+            -6.0070542,
+            38.4021571
+          ],
+          [
+            -6.0071073,
+            38.401878
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330551",
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0076936,
+            38.4011264
+          ],
+          [
+            -6.0075997,
+            38.4011464
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330552",
+        "tags": {
+          "highway": "primary_link",
+          "oneway": "yes",
+          "ref": "EX-202"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0073967,
+            38.4011759
+          ],
+          [
+            -6.0072816,
+            38.4011825
+          ],
+          [
+            -6.007236,
+            38.4011996
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330553",
+        "tags": {
+          "highway": "primary_link",
+          "oneway": "yes",
+          "ref": "EX-202"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.007236,
+            38.4011996
+          ],
+          [
+            -6.0073004,
+            38.4012301
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330554",
+        "tags": {
+          "highway": "primary_link",
+          "oneway": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0075979,
+            38.4011981
+          ],
+          [
+            -6.0076374,
+            38.4011677
+          ],
+          [
+            -6.0076936,
+            38.4011264
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393330555",
+        "tags": {
+          "highway": "primary_link",
+          "oneway": "yes"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0073023,
+            38.4007938
+          ],
+          [
+            -6.0073321,
+            38.4005244
+          ],
+          [
+            -6.0073454,
+            38.4001794
+          ],
+          [
+            -6.007334,
+            38.399843
+          ],
+          [
+            -6.006888826337959,
+            38.39721219351179
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/393331036",
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0035989,
+            38.4069781
+          ],
+          [
+            -6.0034171,
+            38.4063413
+          ],
+          [
+            -6.0033586,
+            38.4062304
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/419698078",
+        "tags": {
+          "highway": "residential"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0026346,
+              38.3991269
+            ],
+            [
+              -6.0025667,
+              38.399073
+            ],
+            [
+              -6.0023307,
+              38.3989952
+            ],
+            [
+              -6.0022744,
+              38.3990877
+            ],
+            [
+              -6.0026017,
+              38.3991666
+            ],
+            [
+              -6.0026346,
+              38.3991269
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/539101321",
+        "tags": {
+          "leisure": "park",
+          "name": "Parque de Los Regajillos"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0032118,
+              38.405402
+            ],
+            [
+              -6.0032373,
+              38.4052948
+            ],
+            [
+              -6.002961,
+              38.4052517
+            ],
+            [
+              -6.0029355,
+              38.4053663
+            ],
+            [
+              -6.0032118,
+              38.405402
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/539102272",
+        "tags": {
+          "description": "Piscina Municipal",
+          "leisure": "swimming_pool"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0028658,
+              38.4053232
+            ],
+            [
+              -6.0028725,
+              38.4052706
+            ],
+            [
+              -6.0028108,
+              38.4052591
+            ],
+            [
+              -6.0028014,
+              38.4053137
+            ],
+            [
+              -6.0028658,
+              38.4053232
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/539102411",
+        "tags": {
+          "description": "Piscina infantil",
+          "leisure": "swimming_pool"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0034585,
+              38.4068067
+            ],
+            [
+              -6.0033752,
+              38.4068577
+            ],
+            [
+              -6.0033559,
+              38.4068371
+            ],
+            [
+              -6.0033582,
+              38.4068266
+            ],
+            [
+              -6.0031518,
+              38.40663
+            ],
+            [
+              -6.0031057,
+              38.4066579
+            ],
+            [
+              -6.0033294,
+              38.4068854
+            ],
+            [
+              -6.0032966,
+              38.4069069
+            ],
+            [
+              -6.0032512,
+              38.4069374
+            ],
+            [
+              -6.002959,
+              38.4066407
+            ],
+            [
+              -6.0031588,
+              38.4065166
+            ],
+            [
+              -6.0034585,
+              38.4068067
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/539103430",
+        "tags": {
+          "addr:city": "valencia de las torres",
+          "addr:housenumber": "4",
+          "addr:postcode": "06444",
+          "addr:street": "avenida José Campillo",
+          "amenity": "police",
+          "building": "yes",
+          "building:levels": "1",
+          "description": "Cuartel de la Guardia Civil",
+          "name": "Cuartel de la Guardia Civil"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.004172,
+              38.4064214
+            ],
+            [
+              -6.0036544,
+              38.4067209
+            ],
+            [
+              -6.00359,
+              38.4066484
+            ],
+            [
+              -6.0040889,
+              38.4063426
+            ],
+            [
+              -6.004172,
+              38.4064214
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/539103431",
+        "tags": {
+          "addr:city": "valencia de las torres",
+          "addr:postcode": "06444",
+          "building": "commercial",
+          "building:levels": "1",
+          "name": "Masther Benítez",
+          "shop": "bakery"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.005372021373013,
+              38.40914352300026
+            ],
+            [
+              -6.0052261,
+              38.4090066
+            ],
+            [
+              -6.0052664,
+              38.4089814
+            ],
+            [
+              -6.005453050469461,
+              38.409141444591135
+            ],
+            [
+              -6.005372021373013,
+              38.40914352300026
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/539103433",
+        "tags": {
+          "access": "yes",
+          "addr:city": "Valencia de las Torres",
+          "addr:postcode": "06444",
+          "amenity": "parking",
+          "operator": "Público",
+          "parking": "surface",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0017228,
+              38.4065615
+            ],
+            [
+              -6.0015834,
+              38.4064165
+            ],
+            [
+              -6.0014935,
+              38.4064722
+            ],
+            [
+              -6.0016357,
+              38.4066151
+            ],
+            [
+              -6.0017228,
+              38.4065615
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/540494770",
+        "tags": {
+          "leisure": "pitch",
+          "sport": "tennis"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0024835,
+              38.4062904
+            ],
+            [
+              -6.0022975,
+              38.4060992
+            ],
+            [
+              -6.0021494,
+              38.4061441
+            ],
+            [
+              -6.0022585,
+              38.4063688
+            ],
+            [
+              -6.0024155,
+              38.406329
+            ],
+            [
+              -6.0024835,
+              38.4062904
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/540495231",
+        "tags": {
+          "leisure": "pitch",
+          "sport": "basketball"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0022223,
+              38.4063282
+            ],
+            [
+              -6.0021266,
+              38.4061446
+            ],
+            [
+              -6.0016796,
+              38.406287
+            ],
+            [
+              -6.0017859,
+              38.4064764
+            ],
+            [
+              -6.0022223,
+              38.4063282
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/540495693",
+        "tags": {
+          "leisure": "pitch",
+          "sport": "soccer"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0014716,
+              38.4064703
+            ],
+            [
+              -6.0015097,
+              38.4064173
+            ],
+            [
+              -6.0015056,
+              38.4064097
+            ],
+            [
+              -6.0015262,
+              38.4063729
+            ],
+            [
+              -6.0014779,
+              38.4063542
+            ],
+            [
+              -6.001459,
+              38.4063872
+            ],
+            [
+              -6.0013317,
+              38.4063362
+            ],
+            [
+              -6.0012965,
+              38.4063977
+            ],
+            [
+              -6.0014716,
+              38.4064703
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/540496103",
+        "tags": {
+          "building": "yes",
+          "leisure": "fitness_centre"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0035989,
+            38.4069781
+          ],
+          [
+            -6.0040773,
+            38.4079021
+          ],
+          [
+            -6.005221771435245,
+            38.409147376934904
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/587901440",
+        "tags": {
+          "highway": "track",
+          "smoothness": "very_bad",
+          "surface": "ground",
+          "tracktype": "grade4"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0056626,
+            38.405428
+          ],
+          [
+            -6.0049511,
+            38.4056401
+          ],
+          [
+            -6.0041033,
+            38.4057607
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/658421305",
+        "tags": {
+          "highway": "track"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.002947,
+            38.4072293
+          ],
+          [
+            -6.0025368,
+            38.40676
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/658421307",
+        "tags": {
+          "highway": "residential"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0009998,
+            38.4070499
+          ],
+          [
+            -6.0015844,
+            38.4066733
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/658421315",
+        "tags": {
+          "highway": "service"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0028538,
+            38.4021018
+          ],
+          [
+            -6.0029019,
+            38.4019996
+          ],
+          [
+            -6.0028321,
+            38.4001919
+          ],
+          [
+            -6.0026283,
+            38.3993385
+          ],
+          [
+            -6.0026852,
+            38.3991541
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/658421318",
+        "tags": {
+          "highway": "track"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0018511,
+            38.4067924
+          ],
+          [
+            -6.0018413,
+            38.4069295
+          ],
+          [
+            -6.0017992,
+            38.4070255
+          ],
+          [
+            -6.0017002,
+            38.4071366
+          ],
+          [
+            -6.0014996,
+            38.4072313
+          ],
+          [
+            -6.0013692,
+            38.4072718
+          ],
+          [
+            -6.0012711,
+            38.4072811
+          ],
+          [
+            -6.0009998,
+            38.4070499
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/658421332",
+        "tags": {
+          "highway": "service"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.009477835211233,
+            38.4028533475201
+          ],
+          [
+            -6.0091998,
+            38.4028313
+          ],
+          [
+            -6.0085609,
+            38.4028149
+          ],
+          [
+            -6.0084964,
+            38.4028133
+          ],
+          [
+            -6.0082775,
+            38.4027751
+          ],
+          [
+            -6.0075796,
+            38.4023023
+          ],
+          [
+            -6.0073836,
+            38.4022147
+          ],
+          [
+            -6.0071643,
+            38.4021618
+          ],
+          [
+            -6.0070542,
+            38.4021571
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/658421333",
+        "tags": {
+          "highway": "track",
+          "name": "Camino del Reventón",
+          "smoothness": "bad",
+          "surface": "compacted",
+          "tracktype": "grade2"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -5.9991586,
+            38.4045539
+          ],
+          [
+            -5.999165,
+            38.4046589
+          ],
+          [
+            -5.9991827,
+            38.4047725
+          ],
+          [
+            -5.9992165,
+            38.4051987
+          ],
+          [
+            -5.9995838,
+            38.405491
+          ],
+          [
+            -5.9999085,
+            38.4057494
+          ],
+          [
+            -6.0000722,
+            38.4061369
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/658421336",
+        "tags": {
+          "highway": "track"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0024007,
+            38.4068444
+          ],
+          [
+            -6.0024239,
+            38.407031
+          ],
+          [
+            -6.0024148,
+            38.407066
+          ],
+          [
+            -6.0023649,
+            38.4071198
+          ],
+          [
+            -6.0022145,
+            38.4072158
+          ],
+          [
+            -6.0020275,
+            38.4072964
+          ],
+          [
+            -6.0017614,
+            38.4072522
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/658421338",
+        "tags": {
+          "highway": "service"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.002313250234669,
+            38.40922198096321
+          ],
+          [
+            -6.0023528,
+            38.408997
+          ],
+          [
+            -6.0024114,
+            38.4087595
+          ],
+          [
+            -6.0024318,
+            38.4086477
+          ],
+          [
+            -6.0024386,
+            38.4084929
+          ],
+          [
+            -6.0024506,
+            38.408383
+          ],
+          [
+            -6.002506,
+            38.4080654
+          ],
+          [
+            -6.0025099,
+            38.4080148
+          ],
+          [
+            -6.0024894,
+            38.4079091
+          ],
+          [
+            -6.0024438,
+            38.4075415
+          ],
+          [
+            -6.0024803,
+            38.407485
+          ],
+          [
+            -6.0025639,
+            38.4074024
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1274691059",
+        "tags": {
+          "highway": "track",
+          "smoothness": "bad",
+          "surface": "compacted",
+          "tracktype": "grade3"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0091998,
+            38.4028313
+          ],
+          [
+            -6.0094088,
+            38.403179
+          ],
+          [
+            -6.009499365363439,
+            38.403372113359204
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1309458287",
+        "tags": {
+          "highway": "track",
+          "smoothness": "very_bad",
+          "surface": "ground",
+          "tracktype": "grade3"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0024318,
+            38.4086477
+          ],
+          [
+            -6.0020148,
+            38.4086106
+          ],
+          [
+            -6.0017656,
+            38.4085445
+          ],
+          [
+            -6.0014742,
+            38.4084334
+          ],
+          [
+            -6.0012442,
+            38.4083282
+          ],
+          [
+            -6.0010486,
+            38.4082501
+          ],
+          [
+            -6.0008378,
+            38.4082291
+          ],
+          [
+            -6.0006077,
+            38.408202
+          ],
+          [
+            -6.0004659,
+            38.408172
+          ],
+          [
+            -6.0003953,
+            38.4081156
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1311364329",
+        "tags": {
+          "highway": "track",
+          "smoothness": "bad",
+          "surface": "ground",
+          "tracktype": "grade3"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0007623,
+            38.4034758
+          ],
+          [
+            -6.0005847,
+            38.4032719
+          ],
+          [
+            -6.0003394,
+            38.4029654
+          ],
+          [
+            -6.0001132,
+            38.402671
+          ],
+          [
+            -5.9997681,
+            38.4021392
+          ],
+          [
+            -5.9994077,
+            38.4016314
+          ],
+          [
+            -5.9992084,
+            38.4014121
+          ],
+          [
+            -5.9990052,
+            38.4012168
+          ],
+          [
+            -5.9987828,
+            38.4010606
+          ],
+          [
+            -5.9985183,
+            38.4009134
+          ],
+          [
+            -5.9980544,
+            38.400682
+          ],
+          [
+            -5.997648,
+            38.4005168
+          ],
+          [
+            -5.9971649,
+            38.4003906
+          ],
+          [
+            -5.997124954528408,
+            38.400379447642884
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1311364331",
+        "tags": {
+          "highway": "track",
+          "smoothness": "bad",
+          "surface": "ground",
+          "tracktype": "grade3"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -5.9996148,
+            38.4045021
+          ],
+          [
+            -5.9991586,
+            38.4045539
+          ],
+          [
+            -5.997300832836875,
+            38.40463449620131
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1323603563",
+        "tags": {
+          "highway": "track",
+          "name": "Camino de la carretera de Usagre y Campillo",
+          "smoothness": "intermediate",
+          "surface": "compacted",
+          "tracktype": "grade2"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0071073,
+            38.401878
+          ],
+          [
+            -6.0071544,
+            38.4016215
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1323603564",
+        "tags": {
+          "highway": "primary",
+          "lanes": "2",
+          "name": "Carretera de Puebla de Alcocer a EX-201 por Llerena",
+          "oneway": "no",
+          "ref": "EX-103",
+          "surface": "paved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -5.9996148,
+            38.4045021
+          ],
+          [
+            -6.0000434,
+            38.4044189
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1323603566",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Extremadura",
+          "name:etymology:wikidata": "Q5777"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -5.99735207793165,
+            38.40587427595894
+          ],
+          [
+            -6.0000722,
+            38.4061369
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1323603567",
+        "tags": {
+          "highway": "track",
+          "name": "Camino de Valencia de las Torres a Maguilla",
+          "smoothness": "intermediate",
+          "surface": "compacted",
+          "tracktype": "grade2"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0031721,
+            38.4038658
+          ],
+          [
+            -6.0031279,
+            38.403865
+          ],
+          [
+            -6.0032041,
+            38.4040976
+          ],
+          [
+            -6.0033402,
+            38.4041103
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345756",
+        "tags": {
+          "highway": "residential",
+          "name": "Plaza Constitución",
+          "name:etymology:wikidata": "Q847664"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0031279,
+            38.403865
+          ],
+          [
+            -6.0030761,
+            38.4038516
+          ],
+          [
+            -6.0030154,
+            38.4037186
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345757",
+        "tags": {
+          "highway": "residential",
+          "name": "Plaza Constitución",
+          "name:etymology:wikidata": "Q847664"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0032041,
+            38.4040976
+          ],
+          [
+            -6.0031537,
+            38.4041454
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345758",
+        "tags": {
+          "highway": "residential",
+          "name": "Plaza Constitución",
+          "name:etymology:wikidata": "Q847664"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0025407,
+            38.4039263
+          ],
+          [
+            -6.002529,
+            38.4039866
+          ],
+          [
+            -6.0025135,
+            38.4040668
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345759",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle de la Iglesia"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0028418,
+              38.4042561
+            ],
+            [
+              -6.0028335,
+              38.4042033
+            ],
+            [
+              -6.0028787,
+              38.4041967
+            ],
+            [
+              -6.0028667,
+              38.4041063
+            ],
+            [
+              -6.0028187,
+              38.4041121
+            ],
+            [
+              -6.0028159,
+              38.404099
+            ],
+            [
+              -6.0025684,
+              38.4041251
+            ],
+            [
+              -6.0025591,
+              38.4040853
+            ],
+            [
+              -6.0024779,
+              38.4040918
+            ],
+            [
+              -6.0024825,
+              38.4041113
+            ],
+            [
+              -6.0024141,
+              38.4041193
+            ],
+            [
+              -6.0024132,
+              38.4041772
+            ],
+            [
+              -6.0024335,
+              38.4041844
+            ],
+            [
+              -6.0024123,
+              38.4042076
+            ],
+            [
+              -6.0024187,
+              38.4042402
+            ],
+            [
+              -6.0024455,
+              38.4042641
+            ],
+            [
+              -6.0025065,
+              38.404259
+            ],
+            [
+              -6.0025148,
+              38.4042916
+            ],
+            [
+              -6.0028418,
+              38.4042561
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345760",
+        "tags": {
+          "amenity": "place_of_worship",
+          "building": "yes",
+          "name": "Nuestra Señora de la Asunción",
+          "religion": "christian"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0038221,
+              38.4057619
+            ],
+            [
+              -6.0038098,
+              38.405751
+            ],
+            [
+              -6.0037727,
+              38.405774
+            ],
+            [
+              -6.0037367,
+              38.4057963
+            ],
+            [
+              -6.0037021,
+              38.4058177
+            ],
+            [
+              -6.0037171,
+              38.4058323
+            ],
+            [
+              -6.0037601,
+              38.4058724
+            ],
+            [
+              -6.0037664,
+              38.4058802
+            ],
+            [
+              -6.003874,
+              38.405811
+            ],
+            [
+              -6.0038663,
+              38.4058044
+            ],
+            [
+              -6.0038221,
+              38.4057619
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345762",
+        "tags": {
+          "amenity": "doctors",
+          "building": "yes",
+          "healthcare": "doctor",
+          "healthcare:speciality": "general",
+          "name": "Consultorio Médico"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0036374,
+            38.4055508
+          ],
+          [
+            -6.0035291,
+            38.4056918
+          ],
+          [
+            -6.0031694,
+            38.4061598
+          ],
+          [
+            -6.0030867,
+            38.4061905
+          ],
+          [
+            -6.0030039,
+            38.4061549
+          ],
+          [
+            -6.0027654,
+            38.406084
+          ],
+          [
+            -6.0027309,
+            38.4060737
+          ],
+          [
+            -6.0023282,
+            38.4060145
+          ],
+          [
+            -6.002208,
+            38.4060306
+          ],
+          [
+            -6.0015118,
+            38.406191
+          ],
+          [
+            -6.00105,
+            38.4064837
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345765",
+        "tags": {
+          "highway": "service"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0027654,
+            38.406084
+          ],
+          [
+            -6.0025081,
+            38.4062261
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345766",
+        "tags": {
+          "highway": "service",
+          "service": "parking_aisle"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0052619,
+            38.4050404
+          ],
+          [
+            -6.0049201,
+            38.4045417
+          ],
+          [
+            -6.0047665,
+            38.4045224
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345767",
+        "tags": {
+          "highway": "service"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0059763,
+            38.404603
+          ],
+          [
+            -6.0055841,
+            38.4040466
+          ],
+          [
+            -6.0054305,
+            38.4040228
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345768",
+        "tags": {
+          "highway": "residential",
+          "name": "Calle Francisco Pizarro"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0035291,
+            38.4056918
+          ],
+          [
+            -6.0026263,
+            38.405536
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1540345769",
+        "tags": {
+          "highway": "track"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.005361,
+            38.4039148
+          ],
+          [
+            -6.0051691,
+            38.4039989
+          ],
+          [
+            -6.0049321,
+            38.4041784
+          ],
+          [
+            -6.0048589,
+            38.4042494
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1571661477",
+        "tags": {
+          "highway": "residential",
+          "name": "Travesía Francisco Pizarro"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0067709,
+            38.4036455
+          ],
+          [
+            -6.0064144,
+            38.4037957
+          ],
+          [
+            -6.0062077,
+            38.4038655
+          ],
+          [
+            -6.0059357,
+            38.403873
+          ],
+          [
+            -6.005643,
+            38.4038643
+          ],
+          [
+            -6.005361,
+            38.4039148
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1571661478",
+        "tags": {
+          "highway": "residential",
+          "name": "Travesía Francisco Pizarro",
+          "surface": "unpaved"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0043918,
+            38.4001652
+          ],
+          [
+            -6.0040361,
+            38.3996018
+          ],
+          [
+            -6.0037614,
+            38.399131
+          ],
+          [
+            -6.0036413,
+            38.398872
+          ],
+          [
+            -6.0034138,
+            38.3985962
+          ],
+          [
+            -6.0033816,
+            38.3985037
+          ],
+          [
+            -6.0033087,
+            38.3983524
+          ],
+          [
+            -6.0032374,
+            38.3981704
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1571661479",
+        "tags": {
+          "highway": "track"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0024196,
+              38.4071754
+            ],
+            [
+              -6.0023649,
+              38.4071198
+            ],
+            [
+              -6.002335,
+              38.4070894
+            ],
+            [
+              -6.0021842,
+              38.4071845
+            ],
+            [
+              -6.0022145,
+              38.4072158
+            ],
+            [
+              -6.0022903,
+              38.4072943
+            ],
+            [
+              -6.0023389,
+              38.4072675
+            ],
+            [
+              -6.0024192,
+              38.4072167
+            ],
+            [
+              -6.0023962,
+              38.4071909
+            ],
+            [
+              -6.0024196,
+              38.4071754
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1571661480",
+        "tags": {
+          "amenity": "fuel",
+          "brand": "Repsol",
+          "brand:wikidata": "Q174747",
+          "building": "roof",
+          "name": "Repsol"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0009998,
+            38.4070499
+          ],
+          [
+            -6.0009037,
+            38.4071411
+          ],
+          [
+            -6.0008114,
+            38.4071614
+          ],
+          [
+            -6.0007375,
+            38.4071527
+          ],
+          [
+            -5.999956,
+            38.4063666
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1571661483",
+        "tags": {
+          "highway": "service"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0000722,
+            38.4061369
+          ],
+          [
+            -5.999956,
+            38.4063666
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1571661484",
+        "tags": {
+          "highway": "track"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6.0035958,
+              38.4058984
+            ],
+            [
+              -6.0034466,
+              38.4058292
+            ],
+            [
+              -6.0030711,
+              38.4063327
+            ],
+            [
+              -6.0035867,
+              38.4060233
+            ],
+            [
+              -6.0035958,
+              38.4058984
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1571661493",
+        "tags": {
+          "leisure": "park"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -6.0015429,
+            38.4073914
+          ],
+          [
+            -6.0014996,
+            38.4072313
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1571661494",
+        "tags": {
+          "highway": "service"
+        }
+      }
+    }
+  ]
+}

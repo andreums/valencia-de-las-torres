@@ -1,0 +1,8 @@
+{
+  "meta-quest-touch-plus": { "path": "meta-quest-touch-plus/profile.json" },
+  "meta-quest-touch-pro": { "path": "meta-quest-touch-plus/profile.json" },
+  "oculus-touch-v3": { "path": "meta-quest-touch-plus/profile.json" },
+  "oculus-touch-v2": { "path": "meta-quest-touch-plus/profile.json" },
+  "oculus-touch": { "path": "meta-quest-touch-plus/profile.json" },
+  "generic-trigger": { "path": "meta-quest-touch-plus/profile.json" }
+}

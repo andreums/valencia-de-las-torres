@@ -1,0 +1,87 @@
+{
+  "codigo_ine": "06139",
+  "nombre": "Valencia de las Torres",
+  "ejecutado_utc": "2026-12-26T10:46:57.821619+00:00",
+  "limite": {
+    "nombre": "Valencia de las Torres",
+    "relacion": 344407,
+    "url": "https://overpass.openstreetmap.fr/api/interpreter",
+    "atribucion": "© colaboradores de OpenStreetMap · ODbL",
+    "fecha_datos": "2026-12-26T10:45:00Z"
+  },
+  "proyecto": {
+    "epsg": 25830,
+    "marco_m": [
+      231080,
+      4249710,
+      251345,
+      4268820
+    ],
+    "origen_local_m": [
+      241212.5,
+      4259265.0
+    ],
+    "orden_origen": [
+      "este",
+      "norte"
+    ]
+  },
+  "capas": {
+    "osm": {
+      "url": "https://overpass.openstreetmap.fr/api/interpreter",
+      "atribucion": "© colaboradores de OpenStreetMap · ODbL",
+      "licencia": "https://www.openstreetmap.org/copyright",
+      "elementos": 505,
+      "elementos_sin_conversion": 0,
+      "fecha_datos": "2026-12-26T10:45:00Z",
+      "archivos_generados": [
+        "capas/osm.geojson"
+      ],
+      "tramos_residenciales": 60,
+      "caminos_track": 376
+    },
+    "terreno": {
+      "url": "https://servicios.idee.es/wcs-inspire/mdt",
+      "cobertura": "Elevacion25830_5",
+      "malla_salida_m": 5,
+      "elevacion_min_m": 346.0,
+      "elevacion_max_m": 725.0,
+      "porcentaje_marco_datos_validos": 100.0,
+      "atribucion": "Obra derivada de MDT05-cob1 2008-2015 CC-BY 4.0 scne.es",
+      "archivos_generados": [
+        "capas/terreno.tif"
+      ]
+    }
+  },
+  "edificios_descarga_oficial": {
+    "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/06/06139-VALENCIA%20DE%20LAS%20TORRES/A.ES.SDGC.BU.06139.zip",
+    "fecha_publicacion": "2026-08-21T00:00:00Z",
+    "capas": {
+      "building": {
+        "elementos": 827,
+        "con_plantas": 0
+      },
+      "buildingpart": {
+        "elementos": 1928,
+        "con_plantas": 1918
+      }
+    },
+    "metros_por_planta": 3.2,
+    "atribucion": "Dirección General del Catastro",
+    "condiciones": "https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf"
+  },
+  "casco_urbano": {
+    "marco_m": [
+      237200,
+      4254170,
+      238270,
+      4255490
+    ],
+    "margen_m": 200,
+    "osm_elementos": 129,
+    "archivos": [
+      "casco-urbano/osm.geojson",
+      "casco-urbano/terreno.tif"
+    ]
+  }
+}

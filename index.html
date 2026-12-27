@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Réplica 3D · Valencia de las Torres</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./iconos/icono-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="./iconos/icono-180.png">
+<meta name="theme-color" content="#2b2f4a">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Valencia 3D">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif}
+  canvas{display:block;touch-action:none}
+  .panel{position:fixed;background:rgba(255,255,255,.9);border-radius:10px;padding:8px 12px;color:#1f2937}
+  #cabecera{top:10px;left:10px;max-width:calc(100% - 44px)} #cabecera h1{font-size:16px;margin:0 0 4px}
+  #ir,#geometria,#arboles,#agua{font:inherit;font-size:16px;padding:5px 8px;border-radius:8px;border:1px solid #94a3b8;background:#fff;max-width:170px;margin-top:4px}
+  #cabecera button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #94a3b8;background:#fff}
+  #streetview{display:none;margin-left:6px;padding:6px 12px;border-radius:8px;border:1px solid #1d4ed8;background:#1d4ed8;color:#fff;text-decoration:none}
+  body.a-pie #streetview{display:inline-block}
+  #ficha{font-size:12px;margin-top:6px;padding:6px 8px;border-radius:8px;background:#fef3c7;max-width:300px}
+  #estado,#ayuda{font-size:12px;margin-top:4px}
+  #creditos{bottom:calc(6px + env(safe-area-inset-bottom));left:6px;right:6px;font-size:11px;padding:4px 8px;text-align:center}
+  #creditos a{color:inherit}
+  #calle{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--pie-creditos,40px) + env(safe-area-inset-bottom));max-width:calc(100% - 40px);box-sizing:border-box;background:#1e293b;color:#fff;border:3px solid #fff;border-radius:10px;padding:8px 18px;font-size:18px;font-weight:600;text-align:center;pointer-events:none;display:none}
+  body.a-pie #calle:not(:empty),body.volando #calle:not(:empty){display:block}
+  body.volando #ayuda,body.libre #ayuda{display:none}
+  body.libre #joystick{display:grid}
+  body.libre #correr{display:block}
+  body.libre #calle:not(:empty){display:block}
+  #subir,#bajar{position:fixed;right:28px;width:52px;height:52px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.75);color:#1e293b;font:600 20px system-ui,sans-serif;display:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #bajar{bottom:calc(var(--pie-creditos,40px) + 176px + env(safe-area-inset-bottom))}
+  #subir{bottom:calc(var(--pie-creditos,40px) + 238px + env(safe-area-inset-bottom))}
+  body.libre #subir,body.libre #bajar{display:block}
+  #joystick{position:fixed;left:18px;bottom:calc(var(--pie-creditos,40px) + 60px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.4);border:2px solid rgba(255,255,255,.9);display:none;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #mando{width:58px;height:58px;border-radius:50%;background:#1e293b;border:3px solid #fff;box-sizing:border-box;pointer-events:none}
+  @media (pointer:coarse){#ayuda span{font-size:0} #ayuda .aire::after{content:"Toca una calle para bajar · un dedo gira";font-size:12px} #ayuda .pie::after{content:"Toca el suelo para avanzar · arrastra para mirar";font-size:12px}}
+  body.a-pie #joystick{display:grid}
+  #conducir{position:fixed;right:18px;bottom:calc(var(--pie-creditos,40px) + 180px + env(safe-area-inset-bottom));padding:10px 14px;border-radius:999px;border:2px solid rgba(255,255,255,.9);background:rgba(255,255,255,.85);color:#1e293b;font:600 14px system-ui;cursor:pointer}
+  body.en-vr #conducir{display:none}
+  body.conduciendo #correr{display:none !important}
+  #correr{position:fixed;right:18px;bottom:calc(var(--pie-creditos,40px) + 92px + env(safe-area-inset-bottom));width:72px;height:72px;border-radius:50%;border:2px solid #fff;background:rgba(255,255,255,.75);color:#1e293b;font:600 15px system-ui,sans-serif;display:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  #correr[aria-pressed="true"]{background:#1d4ed8;color:#fff}
+  body.a-pie #correr{display:block}
+  #barra{display:flex;gap:10px;align-items:center;justify-content:space-between} #barra h1{margin:0;flex:1}
+  #cabecera{padding-bottom:8px} #cabecera button{margin-top:4px}
+  #cabecera.plegada > button:not(#modo), #cabecera.plegada > select, #cabecera.plegada > label, #cabecera.plegada > a, #cabecera.plegada > #ayuda, #cabecera.plegada > #estado{display:none}
+  #reloj{display:inline-flex;gap:6px;align-items:center;margin-top:4px;vertical-align:middle} #hora{width:120px} #hora-texto{min-width:3.2em}
+  #minimapa{position:fixed;top:var(--mapa-arriba,10px);right:calc(10px + env(safe-area-inset-right));width:clamp(96px,26vmin,160px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:none}
+  #minimapa.grande,body.libre #minimapa.grande{width:min(90vw,78vh);top:50%;right:50%;transform:translate(50%,-50%);z-index:5}
+  body.a-pie #minimapa,body.libre #minimapa,body.volando #minimapa{display:block}
+  @media (max-height:480px){body.libre #minimapa{right:calc(96px + env(safe-area-inset-right))}}
+  .solo-vr{display:none;font-size:12px;margin-right:6px} body.con-vr .solo-vr{display:inline-block} #cabecera.plegada > .solo-vr{display:none}
+  #giro-vr{font:inherit;font-size:14px}
+  /* El botón de VRButton, arriba de la placa de calle y de los créditos. */
+  #vr{position:fixed!important;left:50%!important;transform:translateX(-50%);bottom:calc(var(--pie-creditos,40px) + 56px + env(safe-area-inset-bottom))!important;width:auto!important;padding:10px 22px!important;border:2px solid #fff!important;border-radius:10px!important;background:#1d4ed8!important;color:#fff!important;font:600 16px system-ui,sans-serif!important;opacity:1!important;z-index:6!important}
+  #ocultar{margin-left:4px} #mostrar{position:fixed;top:10px;left:10px;width:40px;height:40px;font-size:20px;border:0;border-radius:10px;background:#ffffffb3;z-index:5}
+  body.sin-menu #cabecera, body:not(.sin-menu) #mostrar{display:none}
+  body:not(.a-pie) #ayuda .pie, body.a-pie #ayuda .aire{display:none}
+  #cargando{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#2b2f4a,#5a4a6a 60%,#c98a7a);color:#fff;text-align:center;padding:20px;transition:opacity .5s}
+  #cargando.listo{opacity:0;pointer-events:none}
+  #cargando img{width:120px;height:120px;border-radius:26px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  #cargando h2{margin:0;font-size:22px} #cargando p{margin:0;font-size:14px;opacity:.85}
+  #cargando .barra{width:220px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+  #cargando .barra i{display:block;width:40%;height:100%;border-radius:3px;background:#f6c98a;animation:carga 1.2s ease-in-out infinite}
+  @keyframes carga{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+  #cargando button{display:none;font:inherit;padding:8px 18px;border-radius:999px;border:0;background:#fff;color:#1e293b;cursor:pointer}
+  #cargando.fallo .barra{display:none} #cargando.fallo button{display:inline-block}
+</style>
+</head>
+<body>
+<div id="cargando" role="status">
+  <img src="./iconos/icono-192.png" alt="">
+  <h2>Valencia de las Torres</h2>
+  <div class="barra"><i></i></div>
+  <p id="carga-texto">Cargando el pueblo…</p>
+  <button type="button" onclick="location.reload()">Reintentar</button>
+</div>
+<button id="mostrar" type="button" aria-label="Mostrar el menú">☰</button>
+<div id="cabecera" class="panel">
+  <div id="barra"><h1 id="titulo">Cargando…</h1><button id="sonido" type="button" aria-label="Silenciar o activar el sonido" aria-pressed="false">🔊</button><button id="menu" type="button" aria-expanded="true">Menú</button><button id="ocultar" type="button" aria-label="Ocultar el menú entero">✕ Ocultar</button></div>
+  <button id="modo" type="button">Recorrer a pie</button>
+  <button id="foto" type="button" hidden>Ver maqueta</button>
+  <button id="libre" type="button">Volar</button>
+  <button id="vuelo" type="button">Vuelo virtual</button>
+  <select id="geometria" aria-label="Geometría de los edificios (depuración)"><option value="envolvente">Por niveles</option><option value="anterior">Anterior</option></select>
+  <select id="arboles" aria-label="Árboles y origen de sus posiciones (depuración)" hidden><option value="cartografiados">Árboles: OSM</option><option value="todos">+ inferidos</option><option value="origen">Ver origen</option><option value="no">Sin árboles</option></select>
+  <select id="agua" aria-label="Patrimonio del agua" hidden><option value="">Agua…</option></select>
+  <label class="solo-vr">Giro VR <select id="giro-vr"><option value="30">30°</option><option value="45">45°</option><option value="15">15°</option></select></label>
+  <label class="solo-vr"><input id="marcha-vr" type="checkbox"> Marcha continua en VR</label>
+  <label id="reloj">🌓 <input id="hora" type="range" min="0" max="24" step="0.25" value="13.5" aria-label="Hora del día"><output id="hora-texto">13:30</output></label>
+  <select id="ir" aria-label="Ir a una calle"><option value="">Ir a calle…</option></select>
+  <a id="streetview" target="_blank" rel="noopener noreferrer">Ver foto real ↗</a>
+  <button id="offline" type="button" hidden>📥 Usar sin conexión</button>
+  <div id="estado"></div>
+  <div id="ficha" hidden></div>
+  <div id="ayuda"><span class="aire">Toca una calle para bajar · arrastra para girar</span><span class="pie">WASD o flechas · arrastra para mirar · Mayús corre</span></div>
+</div>
+<div id="joystick" aria-label="Joystick para andar"><div id="mando"></div></div>
+<button id="correr" type="button" aria-pressed="false">Correr</button>
+<button id="subir" type="button" aria-label="Subir">▲</button>
+<button id="bajar" type="button" aria-label="Bajar">▼</button>
+<canvas id="minimapa" role="button" aria-pressed="false" aria-label="Minimapa: tu posición en el pueblo, con el norte arriba. Tocar para ampliar o reducir"></canvas>
+<div id="calle" role="status"></div>
+<div id="creditos" class="panel"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

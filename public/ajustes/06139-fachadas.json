@@ -1,0 +1,4631 @@
+{
+ "nota": "Fachadas de las calles de la Fuente y 2ª del Castillo, medidas a ojo sobre Street View (septiembre de 2025). s = metros por el eje de la calle (desde el puente en la Fuente; desde el extremo sur en 2ª del Castillo); bajo/alto = metros sobre la acera; rumbo = hacia dónde mira la cara. No son medidas exactas.",
+ "fachadas": [
+  {
+   "edificio": "1751503QC6515S",
+   "rumbo": 115,
+   "numero": "19-21",
+   "muro": "#f4f3ee",
+   "reja": "#2a2d30",
+   "puerta": "#6a4636",
+   "persiana": "#8fa58c",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 33.2,
+     "ancho": 1.0,
+     "bajo": 0.9,
+     "alto": 1.3,
+     "bajada": 0.6
+    },
+    {
+     "tipo": "porton",
+     "s": 36.8,
+     "ancho": 2.3,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 42.3,
+     "ancho": 1.0,
+     "bajo": 0.8,
+     "alto": 1.5,
+     "bajada": 1
+    },
+    {
+     "tipo": "ventana",
+     "s": 46.9,
+     "ancho": 1.0,
+     "bajo": 0.8,
+     "alto": 1.5,
+     "bajada": 0.7
+    },
+    {
+     "tipo": "ventana",
+     "s": 33.2,
+     "ancho": 0.9,
+     "bajo": 3.1,
+     "alto": 1.3,
+     "bajada": 0.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 36.8,
+     "ancho": 0.9,
+     "bajo": 3.1,
+     "alto": 1.5,
+     "bajada": 0.8
+    },
+    {
+     "tipo": "balcon",
+     "s": 46.6,
+     "ancho": 1.5,
+     "bajo": 2.95,
+     "alto": 1.9
+    }
+   ],
+   "cables": 3.0
+  },
+  {
+   "edificio": "1751504QC6515S",
+   "rumbo": 115,
+   "numero": "17",
+   "muro": "#f6f5f0",
+   "zocalo": {
+    "color": "#cfcdc4",
+    "alto": 0.9,
+    "acabado": "ladrillo"
+   },
+   "marco": {
+    "color": "#cfcdc4",
+    "acabado": "ladrillo",
+    "ancho": 0.2
+   },
+   "reja": "#2a2d30",
+   "puerta": "#6b3f28",
+   "persiana": "#8a5a3c",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 51.5,
+     "ancho": 0.8,
+     "bajo": 0.35,
+     "alto": 1.9,
+     "bajada": 0.4
+    },
+    {
+     "tipo": "puerta",
+     "s": 53.8,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.2
+    },
+    {
+     "tipo": "ventana",
+     "s": 57.1,
+     "ancho": 0.8,
+     "bajo": 0.45,
+     "alto": 1.65,
+     "bajada": 0.55
+    },
+    {
+     "tipo": "puerta",
+     "s": 58.1,
+     "ancho": 0.7,
+     "bajo": 0,
+     "alto": 2.15,
+     "liso": true
+    },
+    {
+     "tipo": "balcon",
+     "s": 52.2,
+     "ancho": 1.7,
+     "bajo": 2.85,
+     "alto": 1.9
+    },
+    {
+     "tipo": "balcon",
+     "s": 56.3,
+     "ancho": 1.9,
+     "bajo": 2.85,
+     "alto": 1.9
+    },
+    {
+     "tipo": "contador",
+     "s": 55.3,
+     "ancho": 0.4,
+     "bajo": 1.3,
+     "alto": 0.5
+    }
+   ],
+   "cables": 2.72
+  },
+  {
+   "edificio": "1751505QC6515S",
+   "rumbo": 115,
+   "numero": "15",
+   "muro": "#f4f3ef",
+   "zocalo": {
+    "color": "#85878c",
+    "alto": 1.0,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#85878c",
+    "acabado": "piedra",
+    "ancho": 0.22
+   },
+   "reja": "#202225",
+   "puerta": "#8a3f22",
+   "persiana": "#d8d5cc",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 60.2,
+     "ancho": 0.9,
+     "bajo": 0.4,
+     "alto": 1.9,
+     "bajada": 0.35
+    },
+    {
+     "tipo": "puerta",
+     "s": 62.5,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.3
+    },
+    {
+     "tipo": "ventana",
+     "s": 65.6,
+     "ancho": 0.9,
+     "bajo": 0.4,
+     "alto": 1.9,
+     "bajada": 0.8
+    },
+    {
+     "tipo": "balcon",
+     "s": 60.2,
+     "ancho": 1.7,
+     "bajo": 2.85,
+     "alto": 1.9
+    },
+    {
+     "tipo": "balcon",
+     "s": 65.6,
+     "ancho": 1.6,
+     "bajo": 2.85,
+     "alto": 1.9
+    }
+   ],
+   "cables": 2.7
+  },
+  {
+   "edificio": "1751506QC6515S",
+   "rumbo": 115,
+   "numero": "13",
+   "muro": "#f7f6f1",
+   "zocalo": {
+    "color": "#cdc3ae",
+    "alto": 1.08,
+    "acabado": "piedra"
+   },
+   "reja": "#dedfdb",
+   "puerta": "#5c4234",
+   "persiana": "#d9d6cd",
+   "cornisa": true,
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 70.45,
+     "ancho": 1.25,
+     "bajo": 0.12,
+     "alto": 2.15,
+     "bajada": 1
+    },
+    {
+     "tipo": "puerta",
+     "s": 73.75,
+     "ancho": 1.15,
+     "bajo": 0,
+     "alto": 2.15
+    },
+    {
+     "tipo": "ventana",
+     "s": 80.65,
+     "ancho": 1.2,
+     "bajo": 0.4,
+     "alto": 1.9,
+     "bajada": 0.9
+    },
+    {
+     "tipo": "ventana",
+     "s": 84.7,
+     "ancho": 1.2,
+     "bajo": 0.4,
+     "alto": 1.9,
+     "bajada": 0.6
+    },
+    {
+     "tipo": "balcon",
+     "s": 70.45,
+     "ancho": 1.9,
+     "bajo": 3.2,
+     "alto": 1.9
+    },
+    {
+     "tipo": "balcon",
+     "s": 73.8,
+     "ancho": 1.7,
+     "bajo": 3.2,
+     "alto": 1.9
+    },
+    {
+     "tipo": "balcon",
+     "s": 80.6,
+     "ancho": 1.3,
+     "bajo": 3.1,
+     "alto": 1.9
+    },
+    {
+     "tipo": "balcon",
+     "s": 84.7,
+     "ancho": 1.3,
+     "bajo": 3.1,
+     "alto": 1.9
+    },
+    {
+     "tipo": "contador",
+     "s": 72.15,
+     "ancho": 0.55,
+     "bajo": 1.05,
+     "alto": 0.45
+    },
+    {
+     "tipo": "buzon",
+     "s": 74.55,
+     "ancho": 0.34,
+     "bajo": 1.25,
+     "alto": 0.28
+    }
+   ],
+   "cables": 2.95,
+   "mensulas": false,
+   "altura": 5.5
+  },
+  {
+   "edificio": "1851805QC6515S",
+   "rumbo": 295,
+   "numero": "16",
+   "muro": "#efeeea",
+   "zocalo": {
+    "color": "#eae9e4",
+    "alto": 0.9,
+    "acabado": "cal"
+   },
+   "reja": "#222528",
+   "puerta": "#4a2e24",
+   "persiana": "#dcd9d0",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 37.9,
+     "ancho": 0.85,
+     "bajo": 0.55,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 42.5,
+     "ancho": 0.85,
+     "bajo": 0.55,
+     "alto": 1.75,
+     "bajada": 0.4
+    },
+    {
+     "tipo": "ventana",
+     "s": 47.5,
+     "ancho": 0.95,
+     "bajo": 0.55,
+     "alto": 1.75,
+     "bajada": 0.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 52.6,
+     "ancho": 0.85,
+     "bajo": 0.55,
+     "alto": 1.75,
+     "bajada": 0.3
+    },
+    {
+     "tipo": "ventana",
+     "s": 37.9,
+     "ancho": 0.85,
+     "bajo": 3.1,
+     "alto": 1.3
+    },
+    {
+     "tipo": "ventana",
+     "s": 50.2,
+     "ancho": 0.85,
+     "bajo": 3.1,
+     "alto": 1.3,
+     "bajada": 0.6
+    }
+   ],
+   "cables": 2.85
+  },
+  {
+   "edificio": "1851804QC6515S",
+   "rumbo": 295,
+   "numero": "14",
+   "muro": "#d9c3a0",
+   "acabado": "enfoscado",
+   "zocalo": {
+    "color": "#cfc7b5",
+    "alto": 0.9,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#a8916f",
+    "acabado": "enfoscado",
+    "ancho": 0.24
+   },
+   "reja": "#1c1e20",
+   "puerta": "#3e241c",
+   "persiana": "#e4e1d8",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 66.6,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 68.85,
+     "ancho": 0.95,
+     "bajo": 0.9,
+     "alto": 1.55,
+     "bajada": 0.9
+    },
+    {
+     "tipo": "ventana",
+     "s": 73.8,
+     "ancho": 0.95,
+     "bajo": 0.9,
+     "alto": 1.55,
+     "bajada": 1
+    },
+    {
+     "tipo": "porton",
+     "s": 79.2,
+     "ancho": 2.3,
+     "bajo": 0,
+     "alto": 2.3
+    },
+    {
+     "tipo": "ventana",
+     "s": 71.6,
+     "ancho": 0.75,
+     "bajo": 3.15,
+     "alto": 1.05,
+     "reja": true
+    },
+    {
+     "tipo": "ventana",
+     "s": 77.1,
+     "ancho": 0.75,
+     "bajo": 3.15,
+     "alto": 1.05,
+     "reja": true
+    }
+   ],
+   "cables": 2.95
+  },
+  {
+   "edificio": "1851803QC6515S",
+   "rumbo": 295,
+   "numero": "12",
+   "muro": "#f4f3ee",
+   "zocalo": {
+    "color": "#c4ab86",
+    "alto": 1.22,
+    "acabado": "piedra"
+   },
+   "reja": "#1d1f22",
+   "puerta": "#4e2a20",
+   "persiana": "#e1ded5",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 83.6,
+     "ancho": 1.25,
+     "bajo": 1.3,
+     "alto": 0.95,
+     "color": "#2f5a3c",
+     "bajada": 1
+    },
+    {
+     "tipo": "puerta",
+     "s": 87.1,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.7
+    },
+    {
+     "tipo": "ventana",
+     "s": 83.0,
+     "ancho": 1.2,
+     "bajo": 3.2,
+     "alto": 1.15,
+     "bajada": 0.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 85.4,
+     "ancho": 0.7,
+     "bajo": 3.0,
+     "alto": 1.9,
+     "sinReja": true
+    },
+    {
+     "tipo": "balcon",
+     "s": 85.4,
+     "ancho": 1.8,
+     "bajo": 3.0,
+     "alto": 1.9
+    },
+    {
+     "tipo": "ventana",
+     "s": 87.6,
+     "ancho": 1.1,
+     "bajo": 3.2,
+     "alto": 1.15,
+     "bajada": 0.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 91.5,
+     "ancho": 1.0,
+     "bajo": 1.0,
+     "alto": 1.4,
+     "bajada": 0.6
+    },
+    {
+     "tipo": "puerta",
+     "s": 94.6,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.4
+    },
+    {
+     "tipo": "contador",
+     "s": 89.2,
+     "ancho": 0.55,
+     "bajo": 1.3,
+     "alto": 0.45
+    }
+   ],
+   "cables": 2.75
+  },
+  {
+   "edificio": "2050611QC6525S",
+   "calle": "castillo2",
+   "numero": "31",
+   "muro": "#f6f5f0",
+   "reja": "#8fae9c",
+   "puerta": "#9dbfa8",
+   "persiana": "#a9c6b0",
+   "cables": 2.9,
+   "rumbo": 243,
+   "zocalo": {
+    "color": "#c4c3bd",
+    "alto": 0.9,
+    "acabado": "enfoscado"
+   },
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 27.4,
+     "ancho": 0.8,
+     "bajo": 0.85,
+     "alto": 1.2,
+     "bajada": 1
+    },
+    {
+     "tipo": "puerta",
+     "s": 25.85,
+     "ancho": 0.9,
+     "bajo": 0,
+     "alto": 2.1
+    },
+    {
+     "tipo": "ventana",
+     "s": 24.1,
+     "ancho": 0.8,
+     "bajo": 0.85,
+     "alto": 1.2,
+     "bajada": 1
+    }
+   ]
+  },
+  {
+   "edificio": "2050612QC6525S",
+   "calle": "castillo2",
+   "numero": "29",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#5c3a22",
+   "persiana": "#d9d6cd",
+   "cables": 2.6,
+   "rumbo": 243,
+   "zocalo": {
+    "color": "#e4ddca",
+    "alto": 0.85,
+    "acabado": "piedra",
+    "raya": "#7a3328"
+   },
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 30.1,
+     "ancho": 1.05,
+     "bajo": 0.7,
+     "alto": 1.25,
+     "bajada": 0.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 32.3,
+     "ancho": 1.05,
+     "bajo": 0.7,
+     "alto": 1.25,
+     "bajada": 0.5
+    },
+    {
+     "tipo": "puerta",
+     "s": 34.3,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.25
+    },
+    {
+     "tipo": "ventana",
+     "s": 37,
+     "ancho": 1.25,
+     "bajo": 0.7,
+     "alto": 1.25,
+     "bajada": 0.5
+    },
+    {
+     "tipo": "contador",
+     "s": 35.6,
+     "ancho": 0.55,
+     "bajo": 1.2,
+     "alto": 0.4
+    },
+    {
+     "tipo": "buzon",
+     "s": 35.0,
+     "ancho": 0.3,
+     "bajo": 1.45,
+     "alto": 0.25
+    },
+    {
+     "tipo": "balcon",
+     "s": 34.7,
+     "ancho": 5.6,
+     "bajo": 2.9,
+     "alto": 1.2
+    },
+    {
+     "tipo": "ventana",
+     "s": 30.1,
+     "ancho": 0.9,
+     "bajo": 3.1,
+     "alto": 1.15,
+     "bajada": 0.85
+    },
+    {
+     "tipo": "ventana",
+     "s": 32.2,
+     "ancho": 0.9,
+     "bajo": 3.1,
+     "alto": 1.15,
+     "bajada": 1
+    }
+   ]
+  },
+  {
+   "edificio": "2050613QC6525S",
+   "calle": "castillo2",
+   "numero": "27",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#4a2a1e",
+   "persiana": "#d9d6cd",
+   "cables": 2.9,
+   "rumbo": 243,
+   "zocalo": {
+    "color": "#b0553a",
+    "alto": 1.0,
+    "acabado": "ladrillo"
+   },
+   "marco": {
+    "color": "#b0553a",
+    "acabado": "ladrillo",
+    "ancho": 0.22
+   },
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 44,
+     "ancho": 0.9,
+     "bajo": 0,
+     "alto": 2.2
+    },
+    {
+     "tipo": "ventana",
+     "s": 41.6,
+     "ancho": 0.85,
+     "bajo": 0.95,
+     "alto": 1.15,
+     "bajada": 0.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 43.8,
+     "ancho": 0.85,
+     "bajo": 3.2,
+     "alto": 1.2,
+     "bajada": 0.5,
+     "reja": true
+    },
+    {
+     "tipo": "ventana",
+     "s": 41.6,
+     "ancho": 0.85,
+     "bajo": 3.2,
+     "alto": 1.2,
+     "bajada": 0.7,
+     "reja": true
+    }
+   ]
+  },
+  {
+   "edificio": "2050614QC6525S",
+   "calle": "castillo2",
+   "numero": "25",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#e9e8e2",
+   "persiana": "#d9d6cd",
+   "cables": 2.9,
+   "rumbo": 243,
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 47.6,
+     "ancho": 2.1,
+     "bajo": 0,
+     "alto": 2.5
+    },
+    {
+     "tipo": "contador",
+     "s": 50,
+     "ancho": 0.5,
+     "bajo": 1.2,
+     "alto": 0.4
+    }
+   ]
+  },
+  {
+   "edificio": "2050615QC6525S",
+   "calle": "castillo2",
+   "numero": "23",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#8a4b28",
+   "persiana": "#d9d6cd",
+   "cables": 2.9,
+   "rumbo": 243,
+   "zocalo": {
+    "color": "#d8d0bd",
+    "alto": 0.75,
+    "acabado": "piedra",
+    "raya": "#7a3328"
+   },
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 52.4,
+     "ancho": 1.0,
+     "bajo": 0.45,
+     "alto": 1.35,
+     "bajada": 0.7
+    },
+    {
+     "tipo": "puerta",
+     "s": 54.2,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.15
+    },
+    {
+     "tipo": "contador",
+     "s": 53.2,
+     "ancho": 0.5,
+     "bajo": 1.2,
+     "alto": 0.4
+    }
+   ]
+  },
+  {
+   "edificio": "2050616QC6525S",
+   "calle": "castillo2",
+   "numero": "21",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#9c4a32",
+   "persiana": "#d9d6cd",
+   "cables": 2.9,
+   "rumbo": 243,
+   "zocalo": {
+    "color": "#b0844c",
+    "alto": 1.0,
+    "acabado": "ladrillo"
+   },
+   "marco": {
+    "color": "#8a4b2e",
+    "acabado": "ladrillo",
+    "ancho": 0.18
+   },
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 63.6,
+     "ancho": 0.75,
+     "bajo": 0.9,
+     "alto": 1.2,
+     "bajada": 0.3
+    },
+    {
+     "tipo": "puerta",
+     "s": 66.6,
+     "ancho": 0.9,
+     "bajo": 0,
+     "alto": 2.25
+    },
+    {
+     "tipo": "ventana",
+     "s": 69,
+     "ancho": 0.8,
+     "bajo": 0.9,
+     "alto": 1.2,
+     "bajada": 0.2
+    },
+    {
+     "tipo": "contador",
+     "s": 68,
+     "ancho": 0.3,
+     "bajo": 1.3,
+     "alto": 0.4
+    }
+   ]
+  },
+  {
+   "edificio": "2050617QC6525S",
+   "calle": "castillo2",
+   "numero": "19",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#26221f",
+   "persiana": "#d9d6cd",
+   "cables": 2.9,
+   "rumbo": 243,
+   "zocalo": {
+    "color": "#cbc8c0",
+    "alto": 1.0,
+    "acabado": "piedra",
+    "raya": "#a5452f"
+   },
+   "marco": {
+    "color": "#a5452f",
+    "acabado": "ladrillo",
+    "ancho": 0.18
+   },
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 72.9,
+     "ancho": 0.95,
+     "bajo": 0.85,
+     "alto": 1.2,
+     "bajada": 0.7
+    },
+    {
+     "tipo": "puerta",
+     "s": 75.6,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.3
+    },
+    {
+     "tipo": "contador",
+     "s": 76.9,
+     "ancho": 0.45,
+     "bajo": 1.35,
+     "alto": 0.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 78.8,
+     "ancho": 0.95,
+     "bajo": 0.85,
+     "alto": 1.2,
+     "bajada": 0.6
+    }
+   ]
+  },
+  {
+   "edificio": "1949211QC6514N",
+   "calle": "castillo2",
+   "numero": "40",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#3a281c",
+   "persiana": "#d9d6cd",
+   "cables": 2.7,
+   "rumbo": 63,
+   "zocalo": {
+    "color": "#d9a02c",
+    "alto": 1.3,
+    "acabado": "cal"
+   },
+   "marco": {
+    "color": "#d9a02c",
+    "acabado": "cal",
+    "ancho": 0.24
+   },
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 17.5,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 20.3,
+     "ancho": 0.8,
+     "bajo": 0.9,
+     "alto": 1.5,
+     "bajada": 0.4
+    },
+    {
+     "tipo": "ventana",
+     "s": 22.6,
+     "ancho": 1.1,
+     "bajo": 1.3,
+     "alto": 1.3,
+     "bajada": 0.5
+    }
+   ]
+  },
+  {
+   "edificio": "1949210QC6514N",
+   "calle": "castillo2",
+   "numero": "38",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#6a2a36",
+   "persiana": "#d9d6cd",
+   "cables": 2.8,
+   "rumbo": 63,
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 26.6,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.15
+    }
+   ]
+  },
+  {
+   "edificio": "1949209QC6514N",
+   "calle": "castillo2",
+   "numero": "36",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#5a3424",
+   "persiana": "#d9d6cd",
+   "cables": 2.8,
+   "rumbo": 63,
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 31.8,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.2
+    },
+    {
+     "tipo": "contador",
+     "s": 33.5,
+     "ancho": 0.6,
+     "bajo": 1.05,
+     "alto": 0.45
+    },
+    {
+     "tipo": "ventana",
+     "s": 34.8,
+     "ancho": 0.95,
+     "bajo": 0.95,
+     "alto": 1.25,
+     "bajada": 0.4
+    }
+   ]
+  },
+  {
+   "edificio": "1949206QC6514N",
+   "calle": "castillo2",
+   "numero": "30",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#c8873a",
+   "persiana": "#d9d6cd",
+   "cables": 2.75,
+   "rumbo": 63,
+   "zocalo": {
+    "color": "#d2c8ba",
+    "alto": 1.05,
+    "acabado": "piedra"
+   },
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 47.6,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "contador",
+     "s": 46.95,
+     "ancho": 0.4,
+     "bajo": 1.3,
+     "alto": 0.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 49.9,
+     "ancho": 1.3,
+     "bajo": 0.8,
+     "alto": 1.4,
+     "bajada": 0.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 47.8,
+     "ancho": 1.3,
+     "bajo": 3.25,
+     "alto": 1.3,
+     "reja": true,
+     "bajada": 0.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 50.3,
+     "ancho": 1.3,
+     "bajo": 3.25,
+     "alto": 1.3,
+     "reja": true,
+     "bajada": 0.6
+    }
+   ],
+   "altura": 5.6
+  },
+  {
+   "edificio": "1949205QC6514N",
+   "calle": "castillo2",
+   "numero": "28",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#1e2228",
+   "persiana": "#d9d6cd",
+   "cables": 2.7,
+   "rumbo": 63,
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 54.4,
+     "ancho": 3.0,
+     "bajo": 0,
+     "alto": 2.45,
+     "liso": false
+    }
+   ]
+  },
+  {
+   "edificio": "1949204QC6514N",
+   "calle": "castillo2",
+   "numero": "26",
+   "muro": "#f6f5f0",
+   "reja": "#25282b",
+   "puerta": "#4a3020",
+   "persiana": "#d9d6cd",
+   "cables": 2.9,
+   "rumbo": 63,
+   "zocalo": {
+    "color": "#b89a72",
+    "alto": 1.4,
+    "acabado": "mamposteria"
+   },
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 61.5,
+     "ancho": 0.85,
+     "bajo": 1.0,
+     "alto": 1.45,
+     "bajada": 0.3
+    },
+    {
+     "tipo": "ventana",
+     "s": 65.4,
+     "ancho": 0.85,
+     "bajo": 1.0,
+     "alto": 1.45,
+     "bajada": 0.5
+    }
+   ]
+  },
+  {
+   "edificio": "1949203QC6514N",
+   "calle": "castillo2",
+   "numero": "24",
+   "muro": "#f6f5f0",
+   "reja": "#2a2d30",
+   "puerta": "#4a2c1a",
+   "persiana": "#3f7a5a",
+   "cables": 2.75,
+   "rumbo": 63,
+   "zocalo": {
+    "color": "#c09a70",
+    "alto": 1.0,
+    "acabado": "lajas"
+   },
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 68.3,
+     "ancho": 0.85,
+     "bajo": 0.85,
+     "alto": 1.25,
+     "bajada": 1
+    },
+    {
+     "tipo": "puerta",
+     "s": 70.7,
+     "ancho": 1.25,
+     "bajo": 0,
+     "alto": 2.3
+    },
+    {
+     "tipo": "contador",
+     "s": 69.5,
+     "ancho": 0.45,
+     "bajo": 0.35,
+     "alto": 0.3
+    }
+   ]
+  },
+  {
+   "edificio": "1949202QC6514N",
+   "calle": "castillo2",
+   "numero": "22",
+   "muro": "#f6f5f0",
+   "reja": "#202225",
+   "puerta": "#59617a",
+   "persiana": "#d9d6cd",
+   "cables": 2.7,
+   "rumbo": 63,
+   "zocalo": {
+    "color": "#e2c6ba",
+    "alto": 1.15,
+    "acabado": "piedra"
+   },
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 72.8,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.15,
+     "liso": true
+    },
+    {
+     "tipo": "ventana",
+     "s": 75.6,
+     "ancho": 1.6,
+     "bajo": 0.85,
+     "alto": 1.35,
+     "bajada": 0.4
+    },
+    {
+     "tipo": "contador",
+     "s": 73.8,
+     "ancho": 0.3,
+     "bajo": 1.25,
+     "alto": 0.4
+    },
+    {
+     "tipo": "balcon",
+     "s": 74.5,
+     "ancho": 3.8,
+     "bajo": 2.85,
+     "alto": 1.1
+    },
+    {
+     "tipo": "macetas",
+     "s": 74.5,
+     "ancho": 3.4,
+     "bajo": 2.9,
+     "alto": 0.6
+    }
+   ]
+  },
+  {
+   "edificio": "1950216QC6515S",
+   "calle": "castillo2",
+   "numero": "9",
+   "rumbo": 243,
+   "altura": 5.9,
+   "muro": "#f8f7f2",
+   "reja": "#23252a",
+   "puerta": "#7a4a2c",
+   "persiana": "#e6e3da",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 123.15,
+     "ancho": 1.12,
+     "bajo": 0,
+     "alto": 2.35,
+     "liso": false
+    },
+    {
+     "tipo": "postigo",
+     "s": 123.15,
+     "ancho": 1.12,
+     "bajo": 0,
+     "alto": 1.1
+    },
+    {
+     "tipo": "numero",
+     "s": 123.2,
+     "ancho": 0.19,
+     "bajo": 2.52,
+     "alto": 0.25
+    },
+    {
+     "tipo": "ventana",
+     "s": 120.05,
+     "ancho": 1.08,
+     "bajo": 0.8,
+     "alto": 1.25,
+     "bajada": 1,
+     "color": "#9a7650"
+    },
+    {
+     "tipo": "ventana",
+     "s": 123.15,
+     "ancho": 1.02,
+     "bajo": 4.0,
+     "alto": 1.3,
+     "bajada": 0.85,
+     "sinReja": true
+    },
+    {
+     "tipo": "ventana",
+     "s": 120.2,
+     "ancho": 1.06,
+     "bajo": 4.0,
+     "alto": 1.3,
+     "bajada": 0.85,
+     "sinReja": true
+    },
+    {
+     "tipo": "contador",
+     "s": 124.0,
+     "ancho": 0.28,
+     "bajo": 0.9,
+     "alto": 0.55
+    },
+    {
+     "tipo": "contador",
+     "s": 124.0,
+     "ancho": 0.28,
+     "bajo": 0.25,
+     "alto": 0.28
+    }
+   ]
+  },
+  {
+   "edificio": "1950819QC6515S",
+   "calle": "castillo1",
+   "numero": "5",
+   "rumbo": 244,
+   "altura": 6.0,
+   "muro": "#dccdb0",
+   "zocalo": {
+    "color": "#b39a7c",
+    "alto": 1.0,
+    "acabado": "enfoscado"
+   },
+   "marco": {
+    "color": "#f4f3ee",
+    "acabado": "cal",
+    "ancho": 0.16
+   },
+   "reja": "#1e2022",
+   "puerta": "#eeeeea",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 144.0,
+     "ancho": 0.9,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 146.6,
+     "ancho": 1.15,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "mirador",
+     "s": 146.2,
+     "ancho": 2.6,
+     "bajo": 3.55,
+     "alto": 1.45
+    }
+   ]
+  },
+  {
+   "edificio": "1950818QC6515S",
+   "calle": "castillo1",
+   "numero": "7",
+   "rumbo": 244,
+   "muro": "#dcbd96",
+   "zocalo": {
+    "color": "#ab5038",
+    "alto": 1.0,
+    "acabado": "ladrillo"
+   },
+   "reja": "#1e2022",
+   "puerta": "#5a3a28",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 141.0,
+     "ancho": 0.95,
+     "bajo": 0.95,
+     "alto": 1.35,
+     "bajada": 0.6
+    },
+    {
+     "tipo": "puerta",
+     "s": 138.2,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.3
+    },
+    {
+     "tipo": "ventana",
+     "s": 135.9,
+     "ancho": 0.95,
+     "bajo": 0.95,
+     "alto": 1.35,
+     "bajada": 0.6
+    },
+    {
+     "tipo": "balcon",
+     "s": 138.2,
+     "ancho": 2.1,
+     "bajo": 2.9,
+     "alto": 1.7
+    }
+   ]
+  },
+  {
+   "edificio": "1851101QC6515S",
+   "calle": "iglesia",
+   "numero": "21",
+   "rumbo": 165,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#5a3424",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 28.01,
+     "ancho": 1.0,
+     "bajo": 0.9,
+     "alto": 1.7
+    },
+    {
+     "tipo": "puerta",
+     "s": 25.35,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 22.5,
+     "ancho": 1.0,
+     "bajo": 0.9,
+     "alto": 1.7
+    },
+    {
+     "tipo": "balcon",
+     "s": 25.35,
+     "ancho": 1.7,
+     "bajo": 3.1,
+     "alto": 1.6
+    }
+   ],
+   "zocalo": {
+    "color": "#d8cdb8",
+    "alto": 1.3,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#d8cdb8",
+    "acabado": "piedra",
+    "ancho": 0.16
+   },
+   "altura": 5.2
+  },
+  {
+   "edificio": "1851102QC6515S",
+   "calle": "iglesia",
+   "numero": "19",
+   "rumbo": 165,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#7a5030",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 37.44,
+     "ancho": 0.95,
+     "bajo": 0.9,
+     "alto": 1.5
+    },
+    {
+     "tipo": "puerta",
+     "s": 34.54,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.45
+    },
+    {
+     "tipo": "ventana",
+     "s": 31.9,
+     "ancho": 0.95,
+     "bajo": 0.9,
+     "alto": 1.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 37.44,
+     "ancho": 0.8,
+     "bajo": 3.5,
+     "alto": 1.05
+    },
+    {
+     "tipo": "balcon",
+     "s": 34.54,
+     "ancho": 1.8,
+     "bajo": 3.0,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 31.9,
+     "ancho": 0.8,
+     "bajo": 3.5,
+     "alto": 1.05
+    }
+   ],
+   "zocalo": {
+    "color": "#e4ddc8",
+    "acabado": "enfoscado",
+    "ancho": 0.16
+   },
+   "altura": 5.6
+  },
+  {
+   "edificio": "1850701QC6515S",
+   "calle": "iglesia",
+   "numero": "17",
+   "rumbo": 165,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#c98a3a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 54.3,
+     "ancho": 1.2,
+     "bajo": 0,
+     "alto": 2.4,
+     "color": "#c98a3a"
+    }
+   ]
+  },
+  {
+   "edificio": "1850702QC6515S",
+   "calle": "iglesia",
+   "numero": "15",
+   "rumbo": 165,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a3a1e",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 68.8,
+     "ancho": 1.2,
+     "bajo": 0.95,
+     "alto": 1.7
+    },
+    {
+     "tipo": "puerta",
+     "s": 63.2,
+     "ancho": 1.3,
+     "bajo": 0,
+     "alto": 2.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 59.0,
+     "ancho": 1.2,
+     "bajo": 0.95,
+     "alto": 1.7
+    },
+    {
+     "tipo": "balcon",
+     "s": 68.1,
+     "ancho": 1.6,
+     "bajo": 2.7,
+     "alto": 1.5
+    },
+    {
+     "tipo": "balcon",
+     "s": 63.2,
+     "ancho": 1.7,
+     "bajo": 2.7,
+     "alto": 1.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 59.0,
+     "ancho": 1.0,
+     "bajo": 2.3,
+     "alto": 1.0
+    }
+   ],
+   "zocalo": {
+    "color": "#65696b",
+    "alto": 0.95,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#65696b",
+    "acabado": "piedra",
+    "ancho": 0.24
+   },
+   "altura": 8.3
+  },
+  {
+   "edificio": "1850703QC6515S",
+   "calle": "iglesia",
+   "numero": "13",
+   "rumbo": 165,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#a8662a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 90.4,
+     "ancho": 1.3,
+     "bajo": 0,
+     "alto": 2.6,
+     "color": "#a8662a"
+    },
+    {
+     "tipo": "ventana",
+     "s": 84.9,
+     "ancho": 1.1,
+     "bajo": 0.95,
+     "alto": 1.5
+    },
+    {
+     "tipo": "puerta",
+     "s": 78.96,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 75.0,
+     "ancho": 1.0,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "balcon",
+     "s": 90.4,
+     "ancho": 1.8,
+     "bajo": 3.1,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 84.9,
+     "ancho": 0.75,
+     "bajo": 3.35,
+     "alto": 1.05
+    },
+    {
+     "tipo": "balcon",
+     "s": 78.96,
+     "ancho": 1.5,
+     "bajo": 3.1,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 75.0,
+     "ancho": 0.75,
+     "bajo": 3.35,
+     "alto": 1.05
+    }
+   ],
+   "zocalo": {
+    "color": "#8a9086",
+    "alto": 0.9,
+    "acabado": "piedra"
+   }
+  },
+  {
+   "edificio": "1850704QC6515S",
+   "calle": "iglesia",
+   "numero": "11",
+   "rumbo": 165,
+   "muro": "#dfd0b0",
+   "reja": "#1e2022",
+   "puerta": "#d5d3cc",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 104.24,
+     "ancho": 2.3,
+     "bajo": 0.9,
+     "alto": 1.8,
+     "sinReja": true
+    },
+    {
+     "tipo": "puerta",
+     "s": 100.46,
+     "ancho": 1.3,
+     "bajo": 0,
+     "alto": 2.8,
+     "color": "#d5d3cc"
+    },
+    {
+     "tipo": "ventana",
+     "s": 96.81,
+     "ancho": 2.2,
+     "bajo": 0.9,
+     "alto": 1.8,
+     "sinReja": true
+    },
+    {
+     "tipo": "balcon",
+     "s": 104.24,
+     "ancho": 2.0,
+     "bajo": 3.5,
+     "alto": 1.7
+    },
+    {
+     "tipo": "balcon",
+     "s": 100.46,
+     "ancho": 1.8,
+     "bajo": 3.5,
+     "alto": 1.7
+    },
+    {
+     "tipo": "balcon",
+     "s": 96.81,
+     "ancho": 2.0,
+     "bajo": 3.5,
+     "alto": 1.7
+    }
+   ],
+   "zocalo": {
+    "color": "#9aa0a0",
+    "alto": 0.85,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#9aa0a0",
+    "acabado": "piedra",
+    "ancho": 0.28
+   }
+  },
+  {
+   "edificio": "1850705QC6515S",
+   "calle": "iglesia",
+   "numero": "9",
+   "rumbo": 165,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#a85a28",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 114.3,
+     "ancho": 0.95,
+     "bajo": 0.6,
+     "alto": 1.7
+    },
+    {
+     "tipo": "puerta",
+     "s": 109.68,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.4
+    },
+    {
+     "tipo": "ventana",
+     "s": 113.97,
+     "ancho": 0.5,
+     "bajo": 2.75,
+     "alto": 0.65
+    },
+    {
+     "tipo": "ventana",
+     "s": 109.46,
+     "ancho": 0.5,
+     "bajo": 2.75,
+     "alto": 0.65
+    }
+   ],
+   "zocalo": {
+    "color": "#b59a78",
+    "alto": 0.85,
+    "acabado": "enfoscado"
+   },
+   "altura": 3.9
+  },
+  {
+   "edificio": "1850706QC6515S",
+   "calle": "iglesia",
+   "numero": "7",
+   "rumbo": 165,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a3018",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 132.91,
+     "ancho": 1.3,
+     "bajo": 0,
+     "alto": 2.7
+    },
+    {
+     "tipo": "ventana",
+     "s": 128.64,
+     "ancho": 1.15,
+     "bajo": 0.4,
+     "alto": 2.4
+    },
+    {
+     "tipo": "ventana",
+     "s": 124.36,
+     "ancho": 1.15,
+     "bajo": 0.4,
+     "alto": 2.4
+    },
+    {
+     "tipo": "ventana",
+     "s": 120.09,
+     "ancho": 1.15,
+     "bajo": 0.4,
+     "alto": 2.4
+    },
+    {
+     "tipo": "balcon",
+     "s": 128.64,
+     "ancho": 1.9,
+     "bajo": 3.3,
+     "alto": 1.75
+    },
+    {
+     "tipo": "balcon",
+     "s": 124.36,
+     "ancho": 1.9,
+     "bajo": 3.3,
+     "alto": 1.75
+    },
+    {
+     "tipo": "balcon",
+     "s": 120.09,
+     "ancho": 1.9,
+     "bajo": 3.3,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#d6c4a4",
+    "alto": 0.95,
+    "acabado": "piedra",
+    "raya": "#2e6b72"
+   },
+   "marco": {
+    "color": "#f1efe8",
+    "acabado": "cal",
+    "ancho": 0.16
+   }
+  },
+  {
+   "edificio": "1850707QC6515S",
+   "calle": "iglesia",
+   "numero": "3",
+   "rumbo": 165,
+   "muro": "#f4f2ea",
+   "reja": "#1e2022",
+   "puerta": "#7a4a22",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 150.96,
+     "ancho": 1.3,
+     "bajo": 0,
+     "alto": 2.8
+    },
+    {
+     "tipo": "ventana",
+     "s": 146.64,
+     "ancho": 1.1,
+     "bajo": 1.55,
+     "alto": 1.5
+    },
+    {
+     "tipo": "puerta",
+     "s": 142.32,
+     "ancho": 1.2,
+     "bajo": 0,
+     "alto": 2.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 140.06,
+     "ancho": 1.1,
+     "bajo": 1.55,
+     "alto": 1.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 149.46,
+     "ancho": 0.9,
+     "bajo": 4.3,
+     "alto": 1.3
+    },
+    {
+     "tipo": "balcon",
+     "s": 142.32,
+     "ancho": 1.8,
+     "bajo": 3.9,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#a9452e",
+    "alto": 1.55,
+    "acabado": "ladrillo"
+   },
+   "marco": {
+    "color": "#a9452e",
+    "acabado": "ladrillo",
+    "ancho": 0.2
+   }
+  },
+  {
+   "edificio": "1850708QC6515S",
+   "calle": "iglesia",
+   "numero": "1",
+   "rumbo": 165,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#efeee8",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 156.54,
+     "ancho": 2.3,
+     "bajo": 0,
+     "alto": 2.4,
+     "color": "#efeee8"
+    }
+   ]
+  },
+  {
+   "edificio": "1850510QC6515S",
+   "calle": "iglesia",
+   "numero": "26",
+   "rumbo": 345,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#4a2a1a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 14.4,
+     "ancho": 1.0,
+     "bajo": 0.9,
+     "alto": 1.6
+    },
+    {
+     "tipo": "puerta",
+     "s": 17.6,
+     "ancho": 1.15,
+     "bajo": 0,
+     "alto": 2.55
+    },
+    {
+     "tipo": "ventana",
+     "s": 20.8,
+     "ancho": 1.0,
+     "bajo": 0.9,
+     "alto": 1.6
+    },
+    {
+     "tipo": "balcon",
+     "s": 14.4,
+     "ancho": 1.4,
+     "bajo": 3.1,
+     "alto": 1.75
+    },
+    {
+     "tipo": "balcon",
+     "s": 17.6,
+     "ancho": 1.4,
+     "bajo": 3.1,
+     "alto": 1.75
+    },
+    {
+     "tipo": "balcon",
+     "s": 20.8,
+     "ancho": 1.4,
+     "bajo": 3.1,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#6f7476",
+    "alto": 1.05,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#6f7476",
+    "acabado": "piedra",
+    "ancho": 0.22
+   },
+   "altura": 5.4
+  },
+  {
+   "edificio": "1850509QC6515S",
+   "calle": "iglesia",
+   "numero": "24",
+   "rumbo": 345,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#5a2e1a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 24.06,
+     "ancho": 0.8,
+     "bajo": 0.95,
+     "alto": 1.4
+    },
+    {
+     "tipo": "puerta",
+     "s": 26.62,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 28.59,
+     "ancho": 0.85,
+     "bajo": 0.95,
+     "alto": 1.4
+    },
+    {
+     "tipo": "ventana",
+     "s": 24.06,
+     "ancho": 0.8,
+     "bajo": 3.5,
+     "alto": 1.05
+    },
+    {
+     "tipo": "ventana",
+     "s": 26.47,
+     "ancho": 0.8,
+     "bajo": 3.5,
+     "alto": 1.05
+    },
+    {
+     "tipo": "ventana",
+     "s": 28.59,
+     "ancho": 0.8,
+     "bajo": 3.5,
+     "alto": 1.05
+    }
+   ],
+   "zocalo": {
+    "color": "#c59030",
+    "alto": 1.1,
+    "acabado": "ladrillo"
+   },
+   "altura": 5.4
+  },
+  {
+   "edificio": "1850508QC6515S",
+   "calle": "iglesia",
+   "numero": "22",
+   "rumbo": 345,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a3418",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 32.21,
+     "ancho": 1.3,
+     "bajo": 0.95,
+     "alto": 1.7
+    },
+    {
+     "tipo": "puerta",
+     "s": 36.83,
+     "ancho": 1.25,
+     "bajo": 0,
+     "alto": 2.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 40.79,
+     "ancho": 1.3,
+     "bajo": 0.95,
+     "alto": 1.7
+    },
+    {
+     "tipo": "ventana",
+     "s": 44.42,
+     "ancho": 1.3,
+     "bajo": 0.95,
+     "alto": 1.7
+    },
+    {
+     "tipo": "balcon",
+     "s": 32.21,
+     "ancho": 1.7,
+     "bajo": 3.2,
+     "alto": 1.75
+    },
+    {
+     "tipo": "balcon",
+     "s": 36.83,
+     "ancho": 1.5,
+     "bajo": 3.2,
+     "alto": 1.75
+    },
+    {
+     "tipo": "balcon",
+     "s": 40.79,
+     "ancho": 1.7,
+     "bajo": 3.2,
+     "alto": 1.75
+    },
+    {
+     "tipo": "balcon",
+     "s": 44.42,
+     "ancho": 1.7,
+     "bajo": 3.2,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#c4923a",
+    "alto": 1.15,
+    "acabado": "ladrillo"
+   },
+   "marco": {
+    "color": "#e6dcc4",
+    "acabado": "enfoscado",
+    "ancho": 0.16
+   },
+   "altura": 5.6
+  },
+  {
+   "edificio": "1850506QC6515S",
+   "calle": "iglesia",
+   "numero": "18",
+   "rumbo": 345,
+   "muro": "#c48a62",
+   "reja": "#1e2022",
+   "puerta": "#c9cbc4",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 54.04,
+     "ancho": 3.2,
+     "bajo": 0,
+     "alto": 3.0,
+     "color": "#3f6a94"
+    },
+    {
+     "tipo": "puerta",
+     "s": 64.24,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.4,
+     "color": "#c9cbc4"
+    }
+   ],
+   "acabado": "ladrillo",
+   "altura": 3.8
+  },
+  {
+   "edificio": "1850505QC6515S",
+   "calle": "iglesia",
+   "numero": "16",
+   "rumbo": 345,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#5a2e1e",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 70.35,
+     "ancho": 1.2,
+     "bajo": 0,
+     "alto": 2.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 74.34,
+     "ancho": 1.0,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "balcon",
+     "s": 70.35,
+     "ancho": 1.5,
+     "bajo": 3.2,
+     "alto": 1.75
+    },
+    {
+     "tipo": "balcon",
+     "s": 74.62,
+     "ancho": 1.4,
+     "bajo": 3.2,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#b9bab6",
+    "alto": 0.9,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#b9bab6",
+    "acabado": "piedra",
+    "ancho": 0.24
+   },
+   "altura": 5.6
+  },
+  {
+   "edificio": "1850504QC6515S",
+   "calle": "iglesia",
+   "numero": "14",
+   "rumbo": 345,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#4a2c1a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 79.02,
+     "ancho": 1.0,
+     "bajo": 0.8,
+     "alto": 1.7
+    },
+    {
+     "tipo": "puerta",
+     "s": 82.05,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.5
+    },
+    {
+     "tipo": "porton",
+     "s": 85.08,
+     "ancho": 2.1,
+     "bajo": 0,
+     "alto": 2.6,
+     "color": "#9a6030"
+    },
+    {
+     "tipo": "ventana",
+     "s": 79.02,
+     "ancho": 1.0,
+     "bajo": 3.5,
+     "alto": 1.2,
+     "sinReja": true
+    },
+    {
+     "tipo": "balcon",
+     "s": 82.05,
+     "ancho": 1.7,
+     "bajo": 3.1,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 85.08,
+     "ancho": 1.0,
+     "bajo": 3.5,
+     "alto": 1.2,
+     "sinReja": true
+    }
+   ],
+   "zocalo": {
+    "color": "#b89a50",
+    "alto": 1.0,
+    "acabado": "ladrillo"
+   },
+   "marco": {
+    "color": "#d9a530",
+    "acabado": "enfoscado",
+    "ancho": 0.2
+   },
+   "altura": 5.6
+  },
+  {
+   "edificio": "1850503QC6515S",
+   "calle": "iglesia",
+   "numero": "12",
+   "rumbo": 345,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#5a2a1a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 88.78,
+     "ancho": 1.2,
+     "bajo": 0,
+     "alto": 2.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 92.5,
+     "ancho": 1.1,
+     "bajo": 0.95,
+     "alto": 1.8
+    },
+    {
+     "tipo": "ventana",
+     "s": 96.7,
+     "ancho": 1.1,
+     "bajo": 0.95,
+     "alto": 1.8
+    },
+    {
+     "tipo": "ventana",
+     "s": 92.5,
+     "ancho": 0.9,
+     "bajo": 3.5,
+     "alto": 1.05
+    },
+    {
+     "tipo": "ventana",
+     "s": 96.7,
+     "ancho": 0.9,
+     "bajo": 3.5,
+     "alto": 1.05
+    }
+   ],
+   "zocalo": {
+    "color": "#a4a5a0",
+    "alto": 1.2,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#c2c3be",
+    "acabado": "piedra",
+    "ancho": 0.24
+   },
+   "altura": 5.2
+  },
+  {
+   "edificio": "1850502QC6515S",
+   "calle": "iglesia",
+   "numero": "10",
+   "rumbo": 345,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a3a1e",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 100.45,
+     "ancho": 0.8,
+     "bajo": 1.0,
+     "alto": 1.1
+    },
+    {
+     "tipo": "puerta",
+     "s": 103.22,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.2
+    },
+    {
+     "tipo": "ventana",
+     "s": 105.7,
+     "ancho": 0.8,
+     "bajo": 1.0,
+     "alto": 1.1
+    },
+    {
+     "tipo": "ventana",
+     "s": 103.22,
+     "ancho": 0.45,
+     "bajo": 2.7,
+     "alto": 0.55
+    }
+   ],
+   "zocalo": {
+    "color": "#6c6e6c",
+    "alto": 0.6,
+    "acabado": "enfoscado"
+   },
+   "altura": 3.6
+  },
+  {
+   "edificio": "1850501QC6515S",
+   "calle": "iglesia",
+   "numero": "8",
+   "rumbo": 345,
+   "muro": "#e3c9a0",
+   "reja": "#1e2022",
+   "puerta": "#7a4a28",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 109.84,
+     "ancho": 1.0,
+     "bajo": 0.95,
+     "alto": 1.7
+    },
+    {
+     "tipo": "porton",
+     "s": 114.7,
+     "ancho": 2.2,
+     "bajo": 0,
+     "alto": 2.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 119.88,
+     "ancho": 1.2,
+     "bajo": 0.95,
+     "alto": 1.7
+    },
+    {
+     "tipo": "puerta",
+     "s": 117.13,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.4
+    }
+   ],
+   "zocalo": {
+    "color": "#a4604a",
+    "alto": 1.1,
+    "acabado": "enfoscado"
+   },
+   "marco": {
+    "color": "#a4604a",
+    "acabado": "enfoscado",
+    "ancho": 0.16
+   },
+   "altura": 3.8
+  },
+  {
+   "edificio": "1750502QC6515S",
+   "calle": "iglesia",
+   "numero": "6",
+   "rumbo": 345,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a3018",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 132.11,
+     "ancho": 1.0,
+     "bajo": 0.8,
+     "alto": 1.8
+    },
+    {
+     "tipo": "puerta",
+     "s": 137.53,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.45
+    },
+    {
+     "tipo": "ventana",
+     "s": 128.96,
+     "ancho": 0.6,
+     "bajo": 3.4,
+     "alto": 1.05
+    },
+    {
+     "tipo": "balcon",
+     "s": 132.49,
+     "ancho": 1.7,
+     "bajo": 3.1,
+     "alto": 1.75
+    },
+    {
+     "tipo": "balcon",
+     "s": 137.53,
+     "ancho": 1.7,
+     "bajo": 3.1,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#c4ae94",
+    "alto": 0.9,
+    "acabado": "enfoscado"
+   },
+   "altura": 5.4
+  },
+  {
+   "edificio": "1750506QC6515S",
+   "calle": "iglesia",
+   "numero": "2",
+   "rumbo": 345,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#a8702e",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 150.29,
+     "ancho": 0.6,
+     "bajo": 3.0,
+     "alto": 0.8
+    },
+    {
+     "tipo": "puerta",
+     "s": 152.87,
+     "ancho": 1.2,
+     "bajo": 0,
+     "alto": 2.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 155.45,
+     "ancho": 0.9,
+     "bajo": 0.9,
+     "alto": 1.6
+    },
+    {
+     "tipo": "ventana",
+     "s": 155.45,
+     "ancho": 0.9,
+     "bajo": 3.7,
+     "alto": 1.0
+    }
+   ],
+   "altura": 6.3
+  },
+  {
+   "edificio": "1850517QC6515S",
+   "calle": "centro",
+   "numero": "2",
+   "rumbo": 156,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a3a22",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 8.05,
+     "ancho": 0.9,
+     "bajo": 1.6,
+     "alto": 1.3
+    },
+    {
+     "tipo": "puerta",
+     "s": 23.05,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.15
+    }
+   ],
+   "zocalo": {
+    "color": "#c9bda4",
+    "alto": 1.05,
+    "acabado": "lajas",
+    "raya": "#a4503a"
+   }
+  },
+  {
+   "edificio": "1850518QC6515S",
+   "calle": "centro",
+   "numero": "4",
+   "rumbo": 156,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#7a3e1e",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 48.69,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 45.58,
+     "ancho": 1.0,
+     "bajo": 0.7,
+     "alto": 1.7
+    },
+    {
+     "tipo": "puerta",
+     "s": 43.23,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "balcon",
+     "s": 48.69,
+     "ancho": 1.7,
+     "bajo": 3.0,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#c0a48c",
+    "alto": 1.15,
+    "acabado": "piedra",
+    "raya": "#8a3a2a"
+   },
+   "altura": 5.4
+  },
+  {
+   "edificio": "1850519QC6515S",
+   "calle": "centro",
+   "numero": "6",
+   "rumbo": 156,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a3a22",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 59.5,
+     "ancho": 1.0,
+     "bajo": 0.7,
+     "alto": 1.8,
+     "marco": "#9a9c98"
+    },
+    {
+     "tipo": "puerta",
+     "s": 55.61,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 52.07,
+     "ancho": 1.0,
+     "bajo": 0.7,
+     "alto": 1.8,
+     "marco": "#9a9c98"
+    },
+    {
+     "tipo": "ventana",
+     "s": 59.74,
+     "ancho": 1.3,
+     "bajo": 3.5,
+     "alto": 1.2,
+     "sinReja": true
+    },
+    {
+     "tipo": "balcon",
+     "s": 55.61,
+     "ancho": 1.9,
+     "bajo": 3.1,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 52.19,
+     "ancho": 1.3,
+     "bajo": 3.5,
+     "alto": 1.2,
+     "sinReja": true
+    }
+   ],
+   "zocalo": {
+    "color": "#9a9c98",
+    "alto": 1.1,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#d9a02c",
+    "acabado": "enfoscado",
+    "ancho": 0.14
+   }
+  },
+  {
+   "edificio": "1850520QC6515S",
+   "calle": "centro",
+   "numero": "8",
+   "rumbo": 156,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#4a3020",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 78.74,
+     "ancho": 1.6,
+     "bajo": 1.1,
+     "alto": 1.4
+    },
+    {
+     "tipo": "puerta",
+     "s": 68.5,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.3
+    }
+   ]
+  },
+  {
+   "edificio": "1850524QC6515S",
+   "calle": "centro",
+   "numero": "10",
+   "rumbo": 156,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#5c7a4a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 107.05,
+     "ancho": 2.6,
+     "bajo": 0,
+     "alto": 2.6,
+     "color": "#5c7a4a"
+    }
+   ],
+   "zocalo": {
+    "color": "#e0cfa8",
+    "alto": 0.9,
+    "acabado": "enfoscado"
+   },
+   "altura": 3.6
+  },
+  {
+   "edificio": "1850523QC6515S",
+   "calle": "centro",
+   "numero": "12",
+   "rumbo": 156,
+   "muro": "#c08a68",
+   "reja": "#1e2022",
+   "puerta": "#3f6a4a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 119.18,
+     "ancho": 3.4,
+     "bajo": 0,
+     "alto": 3.0,
+     "color": "#3f6a4a"
+    }
+   ],
+   "acabado": "ladrillo",
+   "zocalo": {
+    "color": "#b9a88c",
+    "alto": 1.2,
+    "acabado": "enfoscado"
+   },
+   "altura": 5.6
+  },
+  {
+   "edificio": "1850522QC6515S",
+   "calle": "centro",
+   "numero": "14",
+   "rumbo": 156,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a4428",
+   "persiana": "#d9d6cd",
+   "huecos": [],
+   "zocalo": {
+    "color": "#f4f2ec",
+    "alto": 0.5,
+    "acabado": "enfoscado"
+   }
+  },
+  {
+   "edificio": "1850521QC6515S",
+   "calle": "centro",
+   "numero": "16",
+   "rumbo": 156,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a4428",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 156.1,
+     "ancho": 1.4,
+     "bajo": 1.0,
+     "alto": 1.4,
+     "bajada": 0.8
+    },
+    {
+     "tipo": "puerta",
+     "s": 161.26,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 156.1,
+     "ancho": 1.2,
+     "bajo": 3.3,
+     "alto": 1.05
+    }
+   ],
+   "zocalo": {
+    "color": "#8a7a62",
+    "alto": 0.9,
+    "acabado": "lajas"
+   },
+   "altura": 5.1
+  },
+  {
+   "edificio": "1949822QC6514N",
+   "calle": "centro",
+   "numero": "1",
+   "rumbo": 336,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a3a26",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 35.9,
+     "ancho": 2.6,
+     "bajo": 0,
+     "alto": 2.6,
+     "color": "#6a3a26"
+    }
+   ]
+  },
+  {
+   "edificio": "1849301QC6514N",
+   "calle": "centro",
+   "numero": "3",
+   "rumbo": 336,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#eeeae2",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 53.94,
+     "ancho": 3.0,
+     "bajo": 0,
+     "alto": 2.8,
+     "color": "#7f97ae"
+    },
+    {
+     "tipo": "puerta",
+     "s": 60.2,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.45
+    },
+    {
+     "tipo": "porton",
+     "s": 64.93,
+     "ancho": 2.8,
+     "bajo": 0,
+     "alto": 2.7,
+     "color": "#7f97ae"
+    },
+    {
+     "tipo": "ventana",
+     "s": 53.27,
+     "ancho": 0.9,
+     "bajo": 3.3,
+     "alto": 1.2
+    },
+    {
+     "tipo": "balcon",
+     "s": 56.81,
+     "ancho": 1.4,
+     "bajo": 3.0,
+     "alto": 1.6
+    },
+    {
+     "tipo": "balcon",
+     "s": 60.2,
+     "ancho": 1.4,
+     "bajo": 3.0,
+     "alto": 1.6
+    }
+   ],
+   "zocalo": {
+    "color": "#8d918c",
+    "alto": 1.15,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#8d918c",
+    "acabado": "piedra",
+    "ancho": 0.22
+   },
+   "altura": 5.6
+  },
+  {
+   "edificio": "1849319QC6514N",
+   "calle": "centro",
+   "numero": "5",
+   "rumbo": 336,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a4428",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 76.5,
+     "ancho": 0.35,
+     "bajo": 0.9,
+     "alto": 0.3,
+     "sinReja": true
+    }
+   ]
+  },
+  {
+   "edificio": "1849001QC6514N",
+   "calle": "centro",
+   "numero": "7",
+   "rumbo": 336,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#3a3430",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 96.56,
+     "ancho": 0.7,
+     "bajo": 2.2,
+     "alto": 0.8
+    },
+    {
+     "tipo": "puerta",
+     "s": 98.99,
+     "ancho": 0.9,
+     "bajo": 0,
+     "alto": 2.2
+    }
+   ],
+   "zocalo": {
+    "color": "#9a9c9a",
+    "alto": 1.0,
+    "acabado": "enfoscado"
+   },
+   "altura": 4.0
+  },
+  {
+   "edificio": "1849020QC6514N",
+   "calle": "centro",
+   "numero": "9",
+   "rumbo": 336,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#3a3c3a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 118.08,
+     "ancho": 3.0,
+     "bajo": 0,
+     "alto": 2.8,
+     "color": "#3a3c3a"
+    },
+    {
+     "tipo": "ventana",
+     "s": 122.97,
+     "ancho": 0.9,
+     "bajo": 1.1,
+     "alto": 1.2
+    }
+   ],
+   "zocalo": {
+    "color": "#9a9c98",
+    "alto": 1.3,
+    "acabado": "enfoscado"
+   },
+   "altura": 3.8
+  },
+  {
+   "edificio": "1849601QC6514N",
+   "calle": "centro",
+   "numero": "11",
+   "rumbo": 336,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#4a2a20",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 133.06,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.4
+    },
+    {
+     "tipo": "puerta",
+     "s": 140.88,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.3
+    }
+   ],
+   "zocalo": {
+    "color": "#8b8d8e",
+    "alto": 1.15,
+    "acabado": "enfoscado"
+   }
+  },
+  {
+   "edificio": "1849621QC6514N",
+   "calle": "centro",
+   "numero": "13",
+   "rumbo": 336,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#efefea",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 152.69,
+     "ancho": 3.0,
+     "bajo": 0,
+     "alto": 2.8,
+     "color": "#efefea"
+    },
+    {
+     "tipo": "mirador",
+     "s": 152.69,
+     "ancho": 2.8,
+     "bajo": 3.5,
+     "alto": 1.4
+    },
+    {
+     "tipo": "ventana",
+     "s": 160.24,
+     "ancho": 1.4,
+     "bajo": 1.3,
+     "alto": 1.5
+    }
+   ],
+   "altura": 5.6
+  },
+  {
+   "edificio": "1949215QC6514N",
+   "calle": "castillo1",
+   "numero": "45",
+   "rumbo": 239,
+   "muro": "#e6dac2",
+   "reja": "#1e2022",
+   "puerta": "#6a4428",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 6.92,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 5.54,
+     "ancho": 0.8,
+     "bajo": 3.35,
+     "alto": 1.05
+    }
+   ],
+   "zocalo": {
+    "color": "#b9b6ac",
+    "alto": 0.9,
+    "acabado": "enfoscado"
+   },
+   "marco": {
+    "color": "#8d8f86",
+    "acabado": "piedra",
+    "ancho": 0.16
+   },
+   "altura": 4.6
+  },
+  {
+   "edificio": "1949216QC6514N",
+   "calle": "castillo1",
+   "numero": "43",
+   "rumbo": 239,
+   "muro": "#eadcb4",
+   "reja": "#1e2022",
+   "puerta": "#8a5628",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 12.01,
+     "ancho": 1.15,
+     "bajo": 0,
+     "alto": 2.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 9.52,
+     "ancho": 1.0,
+     "bajo": 1.0,
+     "alto": 1.3
+    },
+    {
+     "tipo": "contador",
+     "s": 13.23,
+     "ancho": 0.45,
+     "bajo": 1.1,
+     "alto": 0.55
+    }
+   ],
+   "zocalo": {
+    "color": "#7f9484",
+    "alto": 0.85,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#7f9484",
+    "acabado": "piedra",
+    "ancho": 0.2
+   }
+  },
+  {
+   "edificio": "1949217QC6514N",
+   "calle": "castillo1",
+   "numero": "41",
+   "rumbo": 239,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#7a3a28",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 16.36,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.3
+    }
+   ],
+   "altura": 2.75
+  },
+  {
+   "edificio": "1949218QC6514N",
+   "calle": "castillo1",
+   "numero": "39",
+   "rumbo": 239,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#7a5236",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 25.12,
+     "ancho": 0.9,
+     "bajo": 0.9,
+     "alto": 1.35
+    },
+    {
+     "tipo": "contador",
+     "s": 23.04,
+     "ancho": 0.45,
+     "bajo": 1.2,
+     "alto": 0.55
+    },
+    {
+     "tipo": "puerta",
+     "s": 22.04,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.2
+    }
+   ]
+  },
+  {
+   "edificio": "1949219QC6514N",
+   "calle": "castillo1",
+   "numero": "37",
+   "rumbo": 239,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#7a4a30",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 29.41,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.2
+    }
+   ]
+  },
+  {
+   "edificio": "1949220QC6514N",
+   "calle": "castillo1",
+   "numero": "35",
+   "rumbo": 239,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#7a5a3c",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "contador",
+     "s": 42.76,
+     "ancho": 0.45,
+     "bajo": 0.8,
+     "alto": 0.55
+    },
+    {
+     "tipo": "puerta",
+     "s": 38.3,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 41.32,
+     "ancho": 0.9,
+     "bajo": 0.95,
+     "alto": 1.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 38.8,
+     "ancho": 0.8,
+     "bajo": 3.35,
+     "alto": 1.05
+    }
+   ],
+   "zocalo": {
+    "color": "#a9533c",
+    "alto": 0.6,
+    "acabado": "ladrillo"
+   }
+  },
+  {
+   "edificio": "1949221QC6514N",
+   "calle": "castillo1",
+   "numero": "33",
+   "rumbo": 239,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#4a3020",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 45.67,
+     "ancho": 1.1,
+     "bajo": 0.95,
+     "alto": 1.5
+    },
+    {
+     "tipo": "puerta",
+     "s": 48.68,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.45
+    },
+    {
+     "tipo": "contador",
+     "s": 50.09,
+     "ancho": 0.45,
+     "bajo": 1.3,
+     "alto": 0.55
+    },
+    {
+     "tipo": "balcon",
+     "s": 48.68,
+     "ancho": 1.4,
+     "bajo": 2.85,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 45.67,
+     "ancho": 0.9,
+     "bajo": 3.35,
+     "alto": 1.05
+    }
+   ],
+   "zocalo": {
+    "color": "#a9aaa8",
+    "alto": 0.95,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#c4c5c2",
+    "acabado": "piedra",
+    "ancho": 0.16
+   }
+  },
+  {
+   "edificio": "1949222QC6514N",
+   "calle": "castillo1",
+   "numero": "31",
+   "rumbo": 239,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a4428",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 53.24,
+     "ancho": 1.0,
+     "bajo": 2.6,
+     "alto": 1.3,
+     "reja": true
+    }
+   ],
+   "zocalo": {
+    "color": "#b9bab8",
+    "alto": 1.3,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#a9aaa8",
+    "acabado": "piedra",
+    "ancho": 0.16
+   },
+   "altura": 4.6
+  },
+  {
+   "edificio": "1949223QC6514N",
+   "calle": "castillo1",
+   "numero": "29",
+   "rumbo": 239,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#f0efea",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 58.0,
+     "ancho": 2.6,
+     "bajo": 0,
+     "alto": 2.6,
+     "color": "#f2f1ec"
+    },
+    {
+     "tipo": "ventana",
+     "s": 56.02,
+     "ancho": 0.5,
+     "bajo": 2.9,
+     "alto": 0.6
+    }
+   ],
+   "altura": 3.9
+  },
+  {
+   "edificio": "1949224QC6514N",
+   "calle": "castillo1",
+   "numero": "27",
+   "rumbo": 239,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#3b2a1e",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 68.24,
+     "ancho": 1.2,
+     "bajo": 1.05,
+     "alto": 1.3
+    },
+    {
+     "tipo": "puerta",
+     "s": 65.01,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.25
+    },
+    {
+     "tipo": "contador",
+     "s": 66.28,
+     "ancho": 0.45,
+     "bajo": 1.3,
+     "alto": 0.55
+    },
+    {
+     "tipo": "ventana",
+     "s": 62.36,
+     "ancho": 1.3,
+     "bajo": 1.05,
+     "alto": 1.3
+    },
+    {
+     "tipo": "ventana",
+     "s": 67.95,
+     "ancho": 0.75,
+     "bajo": 3.35,
+     "alto": 1.05
+    },
+    {
+     "tipo": "ventana",
+     "s": 62.36,
+     "ancho": 0.75,
+     "bajo": 3.35,
+     "alto": 1.05
+    }
+   ],
+   "zocalo": {
+    "color": "#8a8d8f",
+    "alto": 1.15,
+    "acabado": "mamposteria"
+   },
+   "marco": {
+    "color": "#8a8d8f",
+    "acabado": "mamposteria",
+    "ancho": 0.18
+   }
+  },
+  {
+   "edificio": "1949225QC6514N",
+   "calle": "castillo1",
+   "numero": "25",
+   "rumbo": 244,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a4030",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 79.26,
+     "ancho": 1.05,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "contador",
+     "s": 77.04,
+     "ancho": 0.45,
+     "bajo": 1.3,
+     "alto": 0.55
+    },
+    {
+     "tipo": "puerta",
+     "s": 75.59,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 72.6,
+     "ancho": 1.05,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 78.92,
+     "ancho": 0.75,
+     "bajo": 3.35,
+     "alto": 1.05
+    },
+    {
+     "tipo": "balcon",
+     "s": 75.59,
+     "ancho": 1.7,
+     "bajo": 2.85,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 72.6,
+     "ancho": 0.75,
+     "bajo": 3.35,
+     "alto": 1.05
+    }
+   ],
+   "baranda": true,
+   "altura": 5.6
+  },
+  {
+   "edificio": "1950810QC6515S",
+   "calle": "castillo1",
+   "numero": "23",
+   "rumbo": 244,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#d8d4ca",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 94.78,
+     "ancho": 0.9,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "contador",
+     "s": 93.52,
+     "ancho": 0.45,
+     "bajo": 1.3,
+     "alto": 0.55
+    },
+    {
+     "tipo": "puerta",
+     "s": 92.41,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 90.64,
+     "ancho": 0.85,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "balcon",
+     "s": 93.15,
+     "ancho": 3.4,
+     "bajo": 2.85,
+     "alto": 1.75
+    }
+   ],
+   "baranda": true,
+   "zocalo": {
+    "color": "#8f8e8a",
+    "alto": 1.05,
+    "acabado": "enfoscado"
+   },
+   "altura": 5.6
+  },
+  {
+   "edificio": "1950811QC6515S",
+   "calle": "castillo1",
+   "numero": "21",
+   "rumbo": 244,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#8a4a28",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 101.42,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 98.78,
+     "ancho": 0.95,
+     "bajo": 0.95,
+     "alto": 1.5
+    },
+    {
+     "tipo": "balcon",
+     "s": 101.42,
+     "ancho": 1.6,
+     "bajo": 2.85,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 98.78,
+     "ancho": 0.9,
+     "bajo": 3.3,
+     "alto": 1.15
+    }
+   ],
+   "zocalo": {
+    "color": "#77807c",
+    "alto": 0.8,
+    "acabado": "mamposteria"
+   },
+   "altura": 5.6
+  },
+  {
+   "edificio": "1950812QC6515S",
+   "calle": "castillo1",
+   "numero": "19",
+   "rumbo": 244,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#eeece6",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 106.28,
+     "ancho": 1.0,
+     "bajo": 0.95,
+     "alto": 1.5
+    },
+    {
+     "tipo": "puerta",
+     "s": 104.1,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "contador",
+     "s": 105.14,
+     "ancho": 0.45,
+     "bajo": 1.3,
+     "alto": 0.55
+    },
+    {
+     "tipo": "balcon",
+     "s": 105.14,
+     "ancho": 4.2,
+     "bajo": 2.85,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#b9bab8",
+    "alto": 1.15,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#c2c3c0",
+    "acabado": "piedra",
+    "ancho": 0.16
+   },
+   "altura": 5.8
+  },
+  {
+   "edificio": "1950813QC6515S",
+   "calle": "castillo1",
+   "numero": "17",
+   "rumbo": 244,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#8a3e24",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 113.96,
+     "ancho": 0.95,
+     "bajo": 1.0,
+     "alto": 1.55
+    },
+    {
+     "tipo": "puerta",
+     "s": 110.22,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.4
+    },
+    {
+     "tipo": "ventana",
+     "s": 110.49,
+     "ancho": 0.8,
+     "bajo": 3.3,
+     "alto": 1.2
+    }
+   ],
+   "altura": 5.0
+  },
+  {
+   "edificio": "1950814QC6515S",
+   "calle": "castillo1",
+   "numero": "15",
+   "rumbo": 244,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a3a24",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 120.28,
+     "ancho": 0.7,
+     "bajo": 1.1,
+     "alto": 1.0
+    },
+    {
+     "tipo": "puerta",
+     "s": 118.22,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.15
+    }
+   ],
+   "zocalo": {
+    "color": "#d9a893",
+    "alto": 1.15,
+    "acabado": "enfoscado"
+   }
+  },
+  {
+   "edificio": "1950815QC6515S",
+   "calle": "castillo1",
+   "numero": "13",
+   "rumbo": 244,
+   "muro": "#d8d4c8",
+   "reja": "#1e2022",
+   "puerta": "#2e6b4a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 124.45,
+     "ancho": 2.7,
+     "bajo": 0,
+     "alto": 2.85,
+     "color": "#2e6b4a"
+    }
+   ],
+   "acabado": "hormigon",
+   "altura": 4.3
+  },
+  {
+   "edificio": "1950816QC6515S",
+   "calle": "castillo1",
+   "numero": "11",
+   "rumbo": 244,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#8a4a22",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 127.33,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 129.31,
+     "ancho": 0.95,
+     "bajo": 0.95,
+     "alto": 1.5
+    },
+    {
+     "tipo": "balcon",
+     "s": 127.33,
+     "ancho": 1.4,
+     "bajo": 3.0,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 129.31,
+     "ancho": 0.8,
+     "bajo": 3.5,
+     "alto": 1.0
+    }
+   ],
+   "baranda": true,
+   "zocalo": {
+    "color": "#9a6a30",
+    "alto": 1.25,
+    "acabado": "piedra"
+   }
+  },
+  {
+   "edificio": "1950817QC6515S",
+   "calle": "castillo1",
+   "numero": "9",
+   "rumbo": 244,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#7a4022",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 133.44,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 131.68,
+     "ancho": 1.2,
+     "bajo": 0.95,
+     "alto": 1.3
+    },
+    {
+     "tipo": "balcon",
+     "s": 132.6,
+     "ancho": 3.6,
+     "bajo": 3.0,
+     "alto": 1.75
+    }
+   ],
+   "baranda": true,
+   "zocalo": {
+    "color": "#8a5a36",
+    "alto": 1.3,
+    "acabado": "piedra"
+   },
+   "altura": 5.6
+  },
+  {
+   "edificio": "1949814QC6514N",
+   "calle": "castillo1",
+   "numero": "42",
+   "rumbo": 59,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#5a2e22",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 3.88,
+     "ancho": 0.8,
+     "bajo": 1.0,
+     "alto": 1.1
+    },
+    {
+     "tipo": "puerta",
+     "s": 6.33,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.1
+    }
+   ]
+  },
+  {
+   "edificio": "1949813QC6514N",
+   "calle": "castillo1",
+   "numero": "40",
+   "rumbo": 59,
+   "muro": "#e8d6ae",
+   "reja": "#1e2022",
+   "puerta": "#5a3320",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 8.92,
+     "ancho": 0.95,
+     "bajo": 0.95,
+     "alto": 1.45
+    },
+    {
+     "tipo": "puerta",
+     "s": 10.68,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 8.92,
+     "ancho": 0.8,
+     "bajo": 3.3,
+     "alto": 0.9,
+     "sinReja": true
+    },
+    {
+     "tipo": "balcon",
+     "s": 10.68,
+     "ancho": 1.6,
+     "bajo": 2.8,
+     "alto": 1.7
+    }
+   ],
+   "zocalo": {
+    "color": "#4f584c",
+    "alto": 0.9,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#56604f",
+    "acabado": "piedra",
+    "ancho": 0.2
+   },
+   "altura": 5.4
+  },
+  {
+   "edificio": "1949812QC6514N",
+   "calle": "castillo1",
+   "numero": "38",
+   "rumbo": 59,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a3424",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 13.26,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "puerta",
+     "s": 16.38,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 18.58,
+     "ancho": 0.95,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 13.26,
+     "ancho": 0.8,
+     "bajo": 3.4,
+     "alto": 1.0,
+     "sinReja": true
+    },
+    {
+     "tipo": "balcon",
+     "s": 16.38,
+     "ancho": 2.6,
+     "bajo": 2.9,
+     "alto": 1.75
+    },
+    {
+     "tipo": "ventana",
+     "s": 18.74,
+     "ancho": 0.8,
+     "bajo": 3.4,
+     "alto": 1.0,
+     "sinReja": true
+    }
+   ],
+   "zocalo": {
+    "color": "#a9aaa8",
+    "alto": 1.0,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#8f9090",
+    "acabado": "piedra",
+    "ancho": 0.16
+   },
+   "altura": 5.4
+  },
+  {
+   "edificio": "1949811QC6514N",
+   "calle": "castillo1",
+   "numero": "36",
+   "rumbo": 59,
+   "muro": "#d9bd92",
+   "reja": "#1e2022",
+   "puerta": "#7a4a28",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 21.92,
+     "ancho": 0.9,
+     "bajo": 1.0,
+     "alto": 1.3
+    },
+    {
+     "tipo": "puerta",
+     "s": 24.4,
+     "ancho": 1.15,
+     "bajo": 0,
+     "alto": 2.45
+    },
+    {
+     "tipo": "contador",
+     "s": 25.32,
+     "ancho": 0.45,
+     "bajo": 1.2,
+     "alto": 0.55
+    },
+    {
+     "tipo": "balcon",
+     "s": 23.54,
+     "ancho": 1.6,
+     "bajo": 3.1,
+     "alto": 1.6
+    }
+   ],
+   "zocalo": {
+    "color": "#b89a70",
+    "alto": 1.1,
+    "acabado": "enfoscado"
+   },
+   "marco": {
+    "color": "#e3cda6",
+    "acabado": "enfoscado",
+    "ancho": 0.16
+   }
+  },
+  {
+   "edificio": "1949810QC6514N",
+   "calle": "castillo1",
+   "numero": "34",
+   "rumbo": 59,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#3f2a1c",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 27.13,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "contador",
+     "s": 28.61,
+     "ancho": 0.45,
+     "bajo": 1.3,
+     "alto": 0.55
+    },
+    {
+     "tipo": "ventana",
+     "s": 29.78,
+     "ancho": 1.05,
+     "bajo": 0.95,
+     "alto": 1.55
+    },
+    {
+     "tipo": "ventana",
+     "s": 27.13,
+     "ancho": 0.65,
+     "bajo": 3.35,
+     "alto": 1.2,
+     "reja": true
+    }
+   ],
+   "zocalo": {
+    "color": "#a98a68",
+    "alto": 1.05,
+    "acabado": "mamposteria"
+   },
+   "marco": {
+    "color": "#a98a68",
+    "acabado": "mamposteria",
+    "ancho": 0.2
+   },
+   "altura": 4.9
+  },
+  {
+   "edificio": "1949809QC6514N",
+   "calle": "castillo1",
+   "numero": "32",
+   "rumbo": 59,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#a9abad",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 34.53,
+     "ancho": 1.5,
+     "bajo": 0,
+     "alto": 2.3,
+     "color": "#a9abad"
+    }
+   ],
+   "altura": 3.3
+  },
+  {
+   "edificio": "1949808QC6514N",
+   "calle": "castillo1",
+   "numero": "30",
+   "rumbo": 59,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#26221f",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 36.75,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "contador",
+     "s": 37.65,
+     "ancho": 0.45,
+     "bajo": 1.3,
+     "alto": 0.55
+    },
+    {
+     "tipo": "ventana",
+     "s": 38.66,
+     "ancho": 0.85,
+     "bajo": 0.95,
+     "alto": 1.5
+    },
+    {
+     "tipo": "balcon",
+     "s": 38.04,
+     "ancho": 1.8,
+     "bajo": 2.95,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#55565a",
+    "alto": 1.1,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#55565a",
+    "acabado": "piedra",
+    "ancho": 0.2
+   }
+  },
+  {
+   "edificio": "1949807QC6514N",
+   "calle": "castillo1",
+   "numero": "28",
+   "rumbo": 59,
+   "muro": "#d9c59c",
+   "reja": "#1e2022",
+   "puerta": "#2e2822",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 42.93,
+     "ancho": 1.0,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "puerta",
+     "s": 46.57,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.35
+    }
+   ],
+   "zocalo": {
+    "color": "#9a9284",
+    "alto": 0.9,
+    "acabado": "enfoscado"
+   },
+   "marco": {
+    "color": "#8a8272",
+    "acabado": "piedra",
+    "ancho": 0.16
+   }
+  },
+  {
+   "edificio": "1949805QC6514N",
+   "calle": "castillo1",
+   "numero": "24",
+   "rumbo": 59,
+   "muro": "#cdbb9a",
+   "reja": "#1e2022",
+   "puerta": "#4a3224",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 55.32,
+     "ancho": 0.4,
+     "bajo": 1.4,
+     "alto": 0.55,
+     "sinReja": true
+    },
+    {
+     "tipo": "puerta",
+     "s": 57.43,
+     "ancho": 1.05,
+     "bajo": 0,
+     "alto": 2.35
+    }
+   ],
+   "acabado": "mamposteria",
+   "altura": 3.2
+  },
+  {
+   "edificio": "1949804QC6514N",
+   "calle": "castillo1",
+   "numero": "22",
+   "rumbo": 59,
+   "muro": "#dba88e",
+   "reja": "#1e2022",
+   "puerta": "#eceae4",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 60.09,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "contador",
+     "s": 61.19,
+     "ancho": 0.45,
+     "bajo": 1.3,
+     "alto": 0.55
+    },
+    {
+     "tipo": "ventana",
+     "s": 62.24,
+     "ancho": 1.15,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "balcon",
+     "s": 60.35,
+     "ancho": 0.9,
+     "bajo": 3.1,
+     "alto": 1.6
+    }
+   ],
+   "zocalo": {
+    "color": "#a5604a",
+    "alto": 0.95,
+    "acabado": "enfoscado"
+   },
+   "marco": {
+    "color": "#a5604a",
+    "acabado": "enfoscado",
+    "ancho": 0.16
+   }
+  },
+  {
+   "edificio": "1949803QC6514N",
+   "calle": "castillo1",
+   "numero": "20",
+   "rumbo": 59,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#3a241a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 64.36,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.3
+    },
+    {
+     "tipo": "ventana",
+     "s": 66.85,
+     "ancho": 0.95,
+     "bajo": 1.0,
+     "alto": 1.35
+    }
+   ],
+   "zocalo": {
+    "color": "#8a4a3c",
+    "alto": 0.85,
+    "acabado": "piedra"
+   },
+   "altura": 3.3
+  },
+  {
+   "edificio": "1949802QC6514N",
+   "calle": "castillo1",
+   "numero": "18",
+   "rumbo": 59,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#26221f",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 69.53,
+     "ancho": 0.7,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "puerta",
+     "s": 72.58,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 70.94,
+     "ancho": 0.8,
+     "bajo": 3.3,
+     "alto": 1.2,
+     "sinReja": true
+    },
+    {
+     "tipo": "balcon",
+     "s": 70.94,
+     "ancho": 1.5,
+     "bajo": 2.85,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#76787a",
+    "alto": 1.2,
+    "acabado": "piedra"
+   },
+   "altura": 5.3
+  },
+  {
+   "edificio": "1949801QC6514N",
+   "calle": "castillo1",
+   "numero": "16",
+   "rumbo": 64,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a4024",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 76.28,
+     "ancho": 1.0,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "contador",
+     "s": 77.66,
+     "ancho": 0.45,
+     "bajo": 1.3,
+     "alto": 0.55
+    },
+    {
+     "tipo": "ventana",
+     "s": 78.35,
+     "ancho": 0.95,
+     "bajo": 1.0,
+     "alto": 1.25
+    },
+    {
+     "tipo": "ventana",
+     "s": 77.66,
+     "ancho": 0.95,
+     "bajo": 3.5,
+     "alto": 0.9,
+     "sinReja": true
+    }
+   ],
+   "baranda": true,
+   "zocalo": {
+    "color": "#b59a74",
+    "alto": 1.0,
+    "acabado": "mamposteria"
+   }
+  },
+  {
+   "edificio": "1850517QC6515S",
+   "calle": "castillo1",
+   "numero": "14",
+   "rumbo": 64,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#9a6230",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 91.11,
+     "ancho": 1.1,
+     "bajo": 0.95,
+     "alto": 1.6
+    },
+    {
+     "tipo": "puerta",
+     "s": 94.06,
+     "ancho": 1.4,
+     "bajo": 0,
+     "alto": 2.5
+    },
+    {
+     "tipo": "ventana",
+     "s": 97.19,
+     "ancho": 1.1,
+     "bajo": 0.95,
+     "alto": 1.5
+    },
+    {
+     "tipo": "balcon",
+     "s": 93.68,
+     "ancho": 1.9,
+     "bajo": 3.0,
+     "alto": 1.75
+    },
+    {
+     "tipo": "balcon",
+     "s": 97.0,
+     "ancho": 1.2,
+     "bajo": 3.6,
+     "alto": 1.2
+    }
+   ],
+   "zocalo": {
+    "color": "#b0aca4",
+    "alto": 1.05,
+    "acabado": "piedra"
+   },
+   "marco": {
+    "color": "#b0aca4",
+    "acabado": "piedra",
+    "ancho": 0.22
+   },
+   "altura": 6.0
+  },
+  {
+   "edificio": "1850516QC6515S",
+   "calle": "castillo1",
+   "numero": "12",
+   "rumbo": 64,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#5a2a20",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 100.63,
+     "ancho": 1.3,
+     "bajo": 0.95,
+     "alto": 1.5
+    },
+    {
+     "tipo": "puerta",
+     "s": 103.7,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 106.39,
+     "ancho": 1.1,
+     "bajo": 0.95,
+     "alto": 1.5
+    },
+    {
+     "tipo": "balcon",
+     "s": 103.22,
+     "ancho": 2.8,
+     "bajo": 2.95,
+     "alto": 1.6
+    }
+   ],
+   "zocalo": {
+    "color": "#d3c4ac",
+    "alto": 1.05,
+    "acabado": "piedra",
+    "raya": "#7a3328"
+   },
+   "altura": 5.2
+  },
+  {
+   "edificio": "1850515QC6515S",
+   "calle": "castillo1",
+   "numero": "10",
+   "rumbo": 64,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#7a3a22",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 110.42,
+     "ancho": 1.0,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "puerta",
+     "s": 113.49,
+     "ancho": 1.1,
+     "bajo": 0,
+     "alto": 2.45
+    },
+    {
+     "tipo": "ventana",
+     "s": 116.37,
+     "ancho": 0.95,
+     "bajo": 0.95,
+     "alto": 1.35
+    },
+    {
+     "tipo": "balcon",
+     "s": 113.11,
+     "ancho": 1.9,
+     "bajo": 3.0,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#e4e2dc",
+    "alto": 1.1,
+    "acabado": "piedra"
+   },
+   "altura": 5.2
+  },
+  {
+   "edificio": "1850513QC6515S",
+   "calle": "castillo1",
+   "numero": "6",
+   "rumbo": 64,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#6a2e1c",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "puerta",
+     "s": 129.6,
+     "ancho": 1.6,
+     "bajo": 0,
+     "alto": 2.35
+    },
+    {
+     "tipo": "ventana",
+     "s": 132.24,
+     "ancho": 1.7,
+     "bajo": 0.95,
+     "alto": 1.3
+    },
+    {
+     "tipo": "balcon",
+     "s": 130.8,
+     "ancho": 4.6,
+     "bajo": 2.85,
+     "alto": 1.75
+    }
+   ],
+   "zocalo": {
+    "color": "#a5543a",
+    "alto": 1.15,
+    "acabado": "ladrillo"
+   },
+   "altura": 5.4
+  },
+  {
+   "edificio": "1850510QC6515S",
+   "calle": "castillo1",
+   "numero": "4",
+   "rumbo": 64,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#efefea",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "porton",
+     "s": 136.55,
+     "ancho": 2.6,
+     "bajo": 0,
+     "alto": 2.6,
+     "color": "#efefea"
+    }
+   ]
+  },
+  {
+   "edificio": "1850512QC6515S",
+   "calle": "castillo1",
+   "numero": "2",
+   "rumbo": 64,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#5a3424",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 140.22,
+     "ancho": 0.8,
+     "bajo": 1.0,
+     "alto": 1.2
+    },
+    {
+     "tipo": "puerta",
+     "s": 142.71,
+     "ancho": 0.95,
+     "bajo": 0,
+     "alto": 2.2
+    },
+    {
+     "tipo": "ventana",
+     "s": 144.84,
+     "ancho": 0.85,
+     "bajo": 1.0,
+     "alto": 1.2
+    },
+    {
+     "tipo": "balcon",
+     "s": 142.71,
+     "ancho": 1.0,
+     "bajo": 2.8,
+     "alto": 1.4
+    }
+   ],
+   "zocalo": {
+    "color": "#7f97b8",
+    "alto": 0.75,
+    "acabado": "enfoscado"
+   },
+   "altura": 4.8
+  },
+  {
+   "edificio": "1850511QC6515S",
+   "calle": "castillo1",
+   "numero": "2b",
+   "rumbo": 64,
+   "muro": "#f6f4ee",
+   "reja": "#1e2022",
+   "puerta": "#2e6b4a",
+   "persiana": "#d9d6cd",
+   "huecos": [
+    {
+     "tipo": "ventana",
+     "s": 148.72,
+     "ancho": 0.95,
+     "bajo": 0.7,
+     "alto": 0.9
+    },
+    {
+     "tipo": "ventana",
+     "s": 150.74,
+     "ancho": 0.95,
+     "bajo": 3.0,
+     "alto": 1.6,
+     "reja": true
+    },
+    {
+     "tipo": "balcon",
+     "s": 150.74,
+     "ancho": 1.3,
+     "bajo": 3.0,
+     "alto": 1.6
+    }
+   ],
+   "zocalo": {
+    "color": "#8d97a2",
+    "alto": 0.9,
+    "acabado": "enfoscado"
+   },
+   "altura": 5.8
+  }
+ ]
+}

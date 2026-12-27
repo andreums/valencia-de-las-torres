@@ -1,0 +1,13 @@
+# Réplica 3D (carpeta propia; no afecta al resto de la web).
+# Los modelos 3D llevan sus texturas dentro y se cargan como blob:, que la política general no admite.
+<IfModule mod_headers.c>
+  Header always unset Content-Security-Policy
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'"
+  <FilesMatch "(sw\.js|index\.html|precarga\.json|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+AddType application/manifest+json .webmanifest
+AddType model/gltf-binary .glb
+DirectoryIndex index.html
+Options -Indexes

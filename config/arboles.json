@@ -1,0 +1,8 @@
+{
+  "alturaEstimada": 6,
+  "copaEstimada": 4,
+  "espaciadoHilera": 6,
+  "radioDuplicado": 4,
+  "yaModelados": { "1851401QC6515S": [[-3428, 4346.8], [-3421, 4346.6]] },
+  "lidar": { "celda": 0.5, "alturaMin": 2.5, "alturaMax": 30, "separacionMin": 2.0, "areaMin": 3, "ndviMin": 0.15 }
+}

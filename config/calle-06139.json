@@ -1,0 +1,173 @@
+{
+ "_nota": "Tramo a pie. El aspecto (cal, zócalos, aceras estrechas, faroles, placas) sigue fotos del pueblo aportadas por Andrés (datos/fotos, locales), que no están localizadas en este tramo: medidas y posiciones son supuestas. s = metros a lo largo del eje; lado 1 = izquierda (andando desde la plaza), -1 = derecha.",
+ "id": "calle/plaza-iglesia",
+ "eje": [
+  [
+   -3566,
+   4441
+  ],
+  [
+   -3558,
+   4405
+  ],
+  [
+   -3557,
+   4402
+  ],
+  [
+   -3554,
+   4402
+  ],
+  [
+   -3537,
+   4402
+  ],
+  [
+   -3520,
+   4397
+  ],
+  [
+   -3506,
+   4393
+  ],
+  [
+   -3479,
+   4389
+  ]
+ ],
+ "calzada": 7.5,
+ "bordillo": 0.13,
+ "aceraMax": 0.9,
+ "vados": [
+  {
+   "id": "vado/1",
+   "lado": 1,
+   "s": 70,
+   "ancho": 3,
+   "aproximado": true,
+   "procedencia": "puesto como ejemplo; aspecto según fotos del pueblo, posición supuesta"
+  }
+ ],
+ "portales": [
+  {
+   "id": "cochera/1",
+   "tipo": "cochera",
+   "lado": 1,
+   "s": 70,
+   "aproximado": true,
+   "procedencia": "puesto como ejemplo; aspecto según fotos del pueblo, posición supuesta"
+  },
+  {
+   "id": "portal/1",
+   "tipo": "portal",
+   "lado": 1,
+   "s": 48,
+   "aproximado": true,
+   "procedencia": "puesto como ejemplo; aspecto según fotos del pueblo, posición supuesta"
+  },
+  {
+   "id": "portal/2",
+   "tipo": "portal",
+   "lado": -1,
+   "s": 62,
+   "aproximado": true,
+   "procedencia": "puesto como ejemplo; aspecto según fotos del pueblo, posición supuesta"
+  },
+  {
+   "id": "portal/3",
+   "tipo": "portal",
+   "lado": 1,
+   "s": 92,
+   "aproximado": true,
+   "procedencia": "puesto como ejemplo; aspecto según fotos del pueblo, posición supuesta"
+  },
+  {
+   "id": "portal/4",
+   "tipo": "portal",
+   "lado": -1,
+   "s": 104,
+   "aproximado": true,
+   "procedencia": "puesto como ejemplo; aspecto según fotos del pueblo, posición supuesta"
+  }
+ ],
+ "placas": [
+  {
+   "id": "placa/plaza",
+   "texto": "Plaza de España",
+   "lado": -1,
+   "s": 8,
+   "aproximado": true,
+   "procedencia": "nombre de OpenStreetMap; forma según foto de placa del pueblo, posición supuesta"
+  },
+  {
+   "id": "placa/iglesia",
+   "texto": "Calle de la Iglesia",
+   "lado": 1,
+   "s": 45,
+   "aproximado": true,
+   "procedencia": "nombre de OpenStreetMap; forma según foto de placa del pueblo, posición supuesta"
+  },
+  {
+   "id": "placa/iglesia-2",
+   "texto": "Calle de la Iglesia",
+   "lado": -1,
+   "s": 110,
+   "aproximado": true,
+   "procedencia": "nombre de OpenStreetMap; forma según foto de placa del pueblo, posición supuesta"
+  }
+ ],
+ "tapas": [
+  12,
+  33,
+  57,
+  83,
+  108
+ ],
+ "parches": [
+  20,
+  66,
+  97
+ ],
+ "faroles": [
+  {
+   "id": "farol/1",
+   "tipo": "farol",
+   "lado": -1,
+   "s": 14,
+   "aproximado": true,
+   "procedencia": "forma según fotos del pueblo; posición supuesta"
+  },
+  {
+   "id": "farol/2",
+   "tipo": "farol",
+   "lado": 1,
+   "s": 42,
+   "aproximado": true,
+   "procedencia": "forma según fotos del pueblo; posición supuesta"
+  },
+  {
+   "id": "farol/3",
+   "tipo": "farol",
+   "lado": -1,
+   "s": 60,
+   "aproximado": true,
+   "procedencia": "forma según fotos del pueblo; posición supuesta"
+  },
+  {
+   "id": "farol/4",
+   "tipo": "farol",
+   "lado": 1,
+   "s": 86,
+   "aproximado": true,
+   "procedencia": "forma según fotos del pueblo; posición supuesta"
+  },
+  {
+   "id": "farol/5",
+   "tipo": "farol",
+   "lado": -1,
+   "s": 114,
+   "aproximado": true,
+   "procedencia": "forma según fotos del pueblo; posición supuesta"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "nota": "Aves, viento y nubes: ambientación INVENTADA, no refleja fauna censada ni el tiempo real. Coordenadas locales [x, z] en metros.",
+ "viento": { "hacia": 110, "intensidad": 0.5, "rafagas": 0.6, "_hacia": "azimut HACIA el que sopla: 0 norte, 90 este" },
+ "nubes": { "cobertura": 0.4, "velocidad": 6, "sombras": 0.3 },
+ "aves": {
+  "pajaros": 60,
+  "frecuencia": 1,
+  "canto": 0.5,
+  "huertas": [],
+  "ciguena": { "centro": [-3480, 4340], "radio": 110, "altura": 46, "visible": 70, "ausente": 240, "nido": null }
+ },
+ "trigo": { "activo": true, "color": "dorado", "altura": 0.75, "radio": 60, "rastrojos": [[[-3377, 4134], [-3362, 4134], [-3262, 4149], [-3204, 4166], [-3167, 4184], [-3137, 4206], [-3111, 4238], [-3137, 4246], [-3146, 4265], [-3174, 4262], [-3219, 4244], [-3235, 4259], [-3242, 4285], [-3271, 4287], [-3299, 4273], [-3323, 4259], [-3363, 4248], [-3386, 4236]]], "excluir": [[-3286, 4215, 14], [-3065, 4272, 38], [-3035, 4272, 25], [-3108, 4277, 14], [-3453, 3948, 52], [-3497, 3908, 28], [-3668, 3753, 40]],
+  "_excluir": "[x, z, radio]: hoy, el Parque de la Presa" },
+ "altos": [
+  { "nombre": "iglesia y torre", "x": -3410, "z": 4352, "radio": 32, "alto": 25 },
+  { "nombre": "silo", "x": -3296, "z": 4032, "radio": 22, "alto": 31 }
+ ]
+}

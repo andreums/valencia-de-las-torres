@@ -1,0 +1,25 @@
+{
+  "_nota": "Patrimonio del agua. Cada posición cita su fuente; sin posición = pendiente de ubicar. e,n = EPSG:25830; lat,lon = WGS84.",
+  "consultado": "2026-12-26",
+  "tramos": [{ "id": "sur", "caja": [237550, 4253400, 238300, 4254170] }],
+  "elementos": [
+    { "id": "agua/pilar-plaza", "nombre": "Fuente del Pilar (Plaza del Pilar)", "tipo": "Pilar: pila con caño", "e": 237742.7, "n": 4255014, "orientacion": 0.29, "modelo": "pila", "estado": "localizado",
+      "fuente": "OpenStreetMap node/5217048866 y ortofoto PNOA (IGN)", "nota": "Largo y orientación de la pila tomados de la ortofoto; alturas, caño y remate estimados. Falta una foto." },
+    { "id": "agua/pilar-sur", "nombre": "Fuente del Agua del Pilar", "tipo": "Fuente con caño", "e": 237886, "n": 4253701, "modelo": "marcador", "estado": "por confirmar",
+      "fuente": "OpenStreetMap way/539100724; descrita en valenciadelastorres.net/ruta-del-agua", "nota": "El IGN (BTN25) rotula esta fuente unos 300 m al sureste (38.39172, -5.99829), donde la ortofoto no muestra obra. Se usa la posición de OSM, que coincide con una construcción entre árboles junto al camino. Falta comprobarla en campo." },
+    { "id": "agua/regajillos-fuente", "nombre": "Fuente de Los Regajillos", "tipo": "Fuente", "lat": 38.3990509, "lon": -6.002497, "modelo": "marcador", "estado": "localizado",
+      "fuente": "OpenStreetMap node/5217036024", "nota": "Junto al parque del mismo nombre. No es el Pozo de los Regajillos." },
+    { "id": "agua/regajillos-pozo", "nombre": "Pozo de los Regajillos", "tipo": "Pozo", "estado": "pendiente de ubicar",
+      "fuente": "valenciadelastorres.net/ruta-del-agua (solo descripción)", "nota": "Camino de la Laguna del Grano de Oro, pasados un olivar, una cabaña de piedra y una alameda pequeña, a la sombra de unos álamos. No figura en OSM ni en el nomenclátor del IGN." },
+    { "id": "agua/argamasilla-pozo", "nombre": "Pozo de la Argamasilla", "tipo": "Pozo", "estado": "pendiente de ubicar",
+      "fuente": "valenciadelastorres.net/ruta-del-agua (solo descripción)", "nota": "Pasada la mina del Sesmo y una loma, donde cruza el arroyo de San Andrés, junto a una construcción moderna pegada al camino. El IGN solo sitúa el paraje La Algamasilla." },
+    { "id": "agua/argamasilla-noria", "nombre": "Noria de la Argamasilla", "tipo": "Noria de cangilones", "estado": "pendiente de ubicar",
+      "fuente": "valenciadelastorres.net/ruta-del-agua (solo descripción)", "nota": "Junto al pozo de la Argamasilla, regando la huerta que la rodea. No se sabe si sigue en pie." },
+    { "id": "agua/moros", "nombre": "Fuente de Los Moros", "tipo": "Fuente", "lat": 38.4047777, "lon": -6.0016025, "modelo": "marcador", "estado": "localizado", "fuente": "OpenStreetMap node/5217042339" },
+    { "id": "agua/manantial-norte", "nombre": "Manantial sin nombre", "tipo": "Manantial", "lat": 38.4073147, "lon": -6.0007992, "modelo": "marcador", "estado": "localizado", "fuente": "OpenStreetMap node/5217064683" },
+    { "id": "agua/grifo-pilar", "nombre": "Fuente sin nombre junto al Pilar", "tipo": "Fuente", "lat": 38.4049617, "lon": -6.0035605, "modelo": "marcador", "estado": "localizado", "fuente": "OpenStreetMap node/5217048867" },
+    { "id": "agua/fuente-redonda", "nombre": "Fuente Redonda", "tipo": "Fuente", "lat": 38.432495, "lon": -6.001404, "modelo": "marcador", "estado": "localizado", "fuente": "IGN, nomenclátor (BTN25)", "nota": "Posición de rótulo: precisión de unas decenas de metros o peor." },
+    { "id": "agua/fuente-perro", "nombre": "Fuente del Perro", "tipo": "Fuente", "lat": 38.391724, "lon": -6.041382, "modelo": "marcador", "estado": "localizado", "fuente": "IGN, nomenclátor (BTN25)", "nota": "Posición de rótulo: precisión de unas decenas de metros o peor." },
+    { "id": "agua/tio-comino", "nombre": "Fuente de Tío Comino", "tipo": "Fuente", "lat": 38.382507, "lon": -5.953308, "modelo": "marcador", "estado": "localizado", "fuente": "IGN, nomenclátor (NGBE)", "nota": "Posición de rótulo: precisión de unas decenas de metros o peor." }
+  ]
+}

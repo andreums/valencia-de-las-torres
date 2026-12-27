@@ -1,0 +1,7 @@
+datos/
+*.gml
+node_modules/
+dist/
+*.zip
+__pycache__/
+qr-quest.png
