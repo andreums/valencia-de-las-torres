@@ -1119,6 +1119,7 @@ async function iniciar() {
     const c = enVR ? vr.cabeza() : pie, d = enVR ? vr.ojo.getWorldDirection(new THREE.Vector3()) : null;
     miCoche.subir(c.x, c.z, d ? Math.atan2(-d.x, -d.z) : pie.rumbo);
     miCoche.ver(true);
+    rotularMarcha();
     persecucion = false; destino = null;
     pie.rumbo = miCoche.estado.rumbo; pie.inclina = 0;
     botonCoche.textContent = "Bajar del coche";
@@ -1133,6 +1134,29 @@ async function iniciar() {
     else camara.position.set(sitio.x, alturaPisable(sitio.x, sitio.z) + 1.65, sitio.z);
     botonCoche.textContent = "🚗 Conducir"; document.body.classList.remove("conduciendo");
   };
+  // Pedales en pantalla (se ven solo al volante): se mantienen pulsados; admiten dos dedos a la vez.
+  const pedales = { acelerar: 0, frenar: 0 };
+  const boton = (id: string, texto: string) => {
+    const b = document.createElement("button");
+    b.id = id; b.type = "button"; b.textContent = texto; b.className = "coche";
+    b.oncontextmenu = (e) => e.preventDefault();
+    document.body.appendChild(b);
+    return b;
+  };
+  for (const [id, texto] of [["acelerar", "Gas"], ["frenar", "Freno"]] as const) {
+    const b = boton(id, texto);
+    b.onpointerdown = (e) => {
+      e.preventDefault(); pedales[id] = 1;
+      try { b.setPointerCapture(e.pointerId); } catch { /* puntero ya liberado */ }
+    };
+    b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => { pedales[id] = 0; };
+  }
+  addEventListener("blur", () => { pedales.acelerar = pedales.frenar = 0; });
+  const botonMarcha = boton("marcha", "");
+  const rotularMarcha = () => { botonMarcha.textContent = miCoche.atras ? "Marcha: R" : "Marcha: D"; botonMarcha.setAttribute("aria-pressed", String(miCoche.atras)); };
+  const cambiarMarcha = () => { miCoche.cambiarMarcha(); rotularMarcha(); };
+  botonMarcha.onclick = () => { botonMarcha.blur(); cambiarMarcha(); };
+  addEventListener("keydown", (e) => { if (e.code === "KeyR" && miCoche.activo && !vr.activo && !e.repeat) cambiarMarcha(); });
   alCambiarModo = () => { if (miCoche.activo && !vr.activo) { miCoche.bajar(); botonCoche.textContent = "🚗 Conducir"; document.body.classList.remove("conduciendo"); } };
   // Mientras se conduce, «Correr» no pinta nada.
   botonCoche.onclick = () => { botonCoche.blur(); if (miCoche.activo) bajarDelCoche(); else subirAlCoche(); };
@@ -1219,10 +1243,13 @@ async function iniciar() {
       $("estado").textContent = `Volando a ${Math.round(camara.position.y - suelo(pie.x, pie.z))} m`;
     } else if (miCoche.activo && aPie) {
       const k = (...c: string[]) => (c.some((x) => teclas.has(x)) ? 1 : 0);
-      const gas = THREE.MathUtils.clamp(k("KeyW", "ArrowUp") - k("KeyS", "ArrowDown", "Space") + tactil.adelante, -1, 1);
+      // Acelerador según la marcha; S frena y, parado, va hacia atrás. Espacio y el pedal de freno solo frenan.
+      const acelera = Math.max(k("KeyW", "ArrowUp"), pedales.acelerar), baja = k("KeyS", "ArrowDown");
+      const gas = miCoche.atras ? -acelera : acelera - baja;
+      const freno = Math.max(k("Space"), pedales.frenar, miCoche.atras ? baja : 0);
       const mando = THREE.MathUtils.clamp(k("KeyD", "ArrowRight") - k("KeyA", "ArrowLeft") + tactil.lado, -1, 1);
       const antes = miCoche.estado.rumbo;
-      miCoche.conducir(gas, mando, dt);
+      miCoche.conducir(gas, mando, dt, freno);
       const e = miCoche.estado;
       pie.rumbo += e.rumbo - antes; // la mirada gira con el coche
       pie.x = e.x; pie.z = e.z;

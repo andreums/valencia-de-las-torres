@@ -70,5 +70,11 @@ comprobar(auto.rumbo < -0.3 && auto.x > 0, "volante a la derecha, gira a la dere
 for (let i = 0; i < 120; i++) rodar(auto, -1, 0, 1 / 60);
 comprobar(auto.v < 0 && auto.v >= -3.5, "frena y después va marcha atrás, despacio");
 
+for (let i = 0; i < 180; i++) rodar(auto, 0, 0, 1 / 60, 1);
+comprobar(auto.v === 0, "el freno detiene y no mueve, ni yendo hacia atrás");
+for (let i = 0; i < 180; i++) rodar(auto, 1, 0, 1 / 60);
+for (let i = 0; i < 180; i++) rodar(auto, 1, 0, 1 / 60, 1);
+comprobar(auto.v === 0, "el freno manda sobre el acelerador");
+
 if (fallos) process.exit(1);
 console.log("vr: todo correcto");

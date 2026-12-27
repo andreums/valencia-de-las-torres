@@ -60,13 +60,15 @@ export function crearCoche(o: Opciones) {
   reloj.rotation.y = -Math.PI / 2;
   cabina.add(reloj);
   let marcado = -1;
-  const marcar = (kmh: number) => {
-    if (kmh === marcado) return;
-    marcado = kmh;
+  const marcar = (kmh: number, atras = false) => {
+    const clave = atras ? -kmh - 1 : kmh;
+    if (clave === marcado) return;
+    marcado = clave;
     const g = lienzo.getContext("2d")!;
     g.fillStyle = "#0f172a"; g.fillRect(0, 0, 256, 128);
     g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "700 72px system-ui"; g.fillText(String(kmh), 100, 68);
     g.font = "600 28px system-ui"; g.fillStyle = "#94a3b8"; g.fillText("km/h", 200, 80);
+    g.fillStyle = atras ? "#fbbf24" : "#94a3b8"; g.fillText(atras ? "R" : "D", 200, 36);
     textura.needsUpdate = true;
   };
   marcar(0);
@@ -74,7 +76,7 @@ export function crearCoche(o: Opciones) {
   inclinado.add(cabina);
 
   const estado: EstadoCoche = { x: 0, z: 0, rumbo: 0, v: 0 };
-  let activo = false, dentroDelCoche = true, giradas = 0;
+  let activo = false, dentroDelCoche = true, giradas = 0, atras = false;
 
   const colocar = () => {
     const fx = -Math.sin(estado.rumbo), fz = -Math.cos(estado.rumbo);
@@ -101,6 +103,8 @@ export function crearCoche(o: Opciones) {
       }
     }
     activo = grupo.visible = true;
+    atras = false;
+    marcar(0);
     colocar();
   };
   const bajar = () => {
@@ -136,13 +140,13 @@ export function crearCoche(o: Opciones) {
     }
     return empuje;
   };
-  /** `gas` de −1 (freno y marcha atrás) a 1; `mando` de −1 (izquierda) a 1. Devuelve true si ha chocado. */
-  const conducir = (gas: number, mando: number, dt: number) => {
+  /** `gas` de −1 (atrás) a 1; `mando` de −1 (izquierda) a 1; `freno` de 0 a 1. Devuelve true si ha chocado. */
+  const conducir = (gas: number, mando: number, dt: number, freno = 0) => {
     let golpe = false;
     const pasos = Math.max(1, Math.ceil((Math.abs(estado.v) * dt) / 0.3)); // subpasos: no atravesar muros
     for (let k = 0; k < pasos; k++) {
       const antes = { ...estado };
-      const angulo = rodar(estado, gas, mando, dt / pasos);
+      const angulo = rodar(estado, gas, mando, dt / pasos, freno);
       if (!o.dentro(estado.x, estado.z)) Object.assign(estado, antes, { v: 0 });
       const empuje = chocar();
       if (empuje > 0.01) { golpe ||= Math.abs(estado.v) > 2; estado.v *= Math.max(0, 1 - empuje * 2); }
@@ -151,7 +155,7 @@ export function crearCoche(o: Opciones) {
       for (const r of coche.ruedas) r.giro.rotation.z = -giradas;
     }
     aro.rotation.x += (mando * 2 - aro.rotation.x) * Math.min(1, dt * 10);
-    marcar(Math.round(Math.abs(estado.v) * 3.6));
+    marcar(Math.round(Math.abs(estado.v) * 3.6), atras);
     colocar();
     return golpe;
   };
@@ -163,6 +167,9 @@ export function crearCoche(o: Opciones) {
     ojo: () => punto(OJO.x, OJO.y, OJO.z),
     /** Sitio donde queda el visitante al bajar: junto a la puerta del conductor. */
     puerta: () => punto(0.9, 0, -1.8),
+    /** Marcha puesta: con la marcha atrás, el acelerador empuja hacia atrás. */
+    cambiarMarcha: () => { atras = !atras; marcar(Math.round(Math.abs(estado.v) * 3.6), atras); },
+    get atras() { return atras; },
     get activo() { return activo; }, get desdeDentro() { return dentroDelCoche; },
   };
 }

@@ -19,7 +19,8 @@ interface Opciones {
   /** El coche del visitante, cuando lo conduce. */
   coche?: {
     readonly activo: boolean; estado: EstadoCoche; ojo: () => THREE.Vector3;
-    conducir: (gas: number, volante: number, dt: number) => boolean;
+    conducir: (gas: number, volante: number, dt: number, freno?: number) => boolean;
+    cambiarMarcha: () => void; readonly atras: boolean;
   };
   /** Objetos que se pueden coger (las alpacas). */
   cosas?: {
@@ -232,25 +233,29 @@ export function crearVR(o: Opciones) {
       const d = camara.getWorldDirection(new THREE.Vector3());
       jugador.rotation.y += coche.estado.rumbo - Math.atan2(-d.x, -d.z);
       sentado = { cabeza: camara.position.clone(), rumbo: coche.estado.rumbo };
-      avisar("Gatillos: acelerar y frenar");
+      avisar("Gatillo dcho. acelera · izdo. frena · A: marcha atrás");
       mensaje = 6;
     }
-    let gas = 0, volante = 0;
+    let gas = 0, volante = 0, freno = 0;
     for (const m of lista) {
+      // Cambiar de marcha: botón A / X, o pulgar y corazón con las manos.
+      const k = `${m.mano}r`, pide = !!(m.botones[4] || m.medio);
+      if (pide && !pulsados.has(k) && !panel.visible) { coche.cambiarMarcha(); avisar(coche.atras ? "Marcha atrás" : "Marcha adelante"); vibrar(m.mano); }
+      if (pide) pulsados.add(k); else pulsados.delete(k);
       const x = m.ejes[2] ?? 0;
       if (Math.abs(x) > 0.12) volante = x;
-      if (m.botones[0] && !panel.visible && !bloqueado.has(m.mano)) gas += m.mano === "right" ? 1 : -1;
+      if (m.botones[0] && !panel.visible && !bloqueado.has(m.mano)) { if (m.mano === "right") gas = 1; else freno = 1; }
     }
     const dos = lista.filter((m) => m.agarra);
     if (dos.length === 2) { // como un volante de verdad: la mano derecha baja y el coche va a la derecha
       const [d, i] = dos[0].mano === "right" ? dos : [dos[1], dos[0]];
       volante = THREE.MathUtils.clamp(Math.atan2(i.origen.y - d.origen.y, Math.hypot(d.origen.x - i.origen.x, d.origen.z - i.origen.z)) / 0.9, -1, 1);
       // Con las manos no quedan dedos para acelerar: sujetar el volante avanza despacio.
-      if (!gas && d.palma !== undefined) gas = coche.estado.v < 6 ? 0.5 : 0;
+      if (!gas && !freno && d.palma !== undefined) gas = Math.abs(coche.estado.v) < (coche.atras ? 2 : 6) ? 0.5 : 0;
     }
-    if (panel.visible) gas = coche.estado.v > 0.2 ? -1 : coche.estado.v < -0.2 ? 1 : 0; // con el menú abierto, el coche se para
+    if (panel.visible) freno = 1; // con el menú abierto, el coche se para
     const desde = jugador.position.clone();
-    if (coche.conducir(gas, volante, dt)) for (const m of lista) vibrar(m.mano, 1, 90);
+    if (coche.conducir(coche.atras ? -gas : gas, volante, dt, freno)) for (const m of lista) vibrar(m.mano, 1, 90);
     jugador.rotation.y += coche.estado.rumbo - sentado.rumbo;
     sentado.rumbo = coche.estado.rumbo;
     const ojos = coche.ojo(), g = grupoPara({ x: ojos.x, z: ojos.z }, jugador.rotation.y, sentado.cabeza);

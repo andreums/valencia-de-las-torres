@@ -476,7 +476,16 @@ Si la dirección lleva `?x=&z=&rumbo=`, la VR empieza en ese punto en lugar de l
 `src/camino.ts`: verja de ladrillo, muro de piedra, aceras, farolas, el jardín de la carretera de Maguilla y la calle Barrio Nuevo (fachadas de ladrillo en `ajustes/06139.json`). APROXIMADO.
 
 ## Conducir
-Botón «🚗 Conducir» (o «Coche» en el menú de las gafas): el coche aparece en la calle más cercana. En el ordenador, W/S o flechas para acelerar y frenar, A/D para girar, Espacio freno, C cambia entre vista interior y exterior; en el móvil, el joystick. En VR, gatillo derecho acelera, izquierdo frena, joystick o los dos puños como volante. Choca con las paredes y las alpacas; no con el tráfico ni las personas.
+Botón «🚗 Conducir» (o «Coche» en el menú de las gafas): el coche aparece en la calle más cercana. El acelerador empuja según la marcha puesta (D adelante, R atrás); el freno solo detiene.
+
+| Desde | Acelerar | Frenar | Marcha atrás | Girar |
+| --- | --- | --- | --- | --- |
+| Ordenador | W o ↑ | Espacio; S o ↓ (parado, sigue hacia atrás) | R, o mantener S | A/D o ← → |
+| Móvil | pedal «Gas» | pedal «Freno» | botón «Marcha» | joystick |
+| Gafas, mandos | gatillo derecho | gatillo izquierdo | botón A o X | joystick, o los dos puños |
+| Gafas, manos | dos puños (despacio) o pellizco derecho | pellizco izquierdo | pulgar y corazón | dos puños como volante |
+
+C cambia entre vista interior y exterior. Choca con las paredes y las alpacas; no con el tráfico ni las personas.
 
 ## Manos, mandos y cosas
 Modelos en `public/modelos/xr`. Puño o botón lateral: coger una alpaca (tocándola o señalándola). Palma abierta a la cara: menú. Los vecinos saludan al acercarte.

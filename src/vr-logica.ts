@@ -126,9 +126,11 @@ export function formaMano(
 
 /** Coche del visitante. `rumbo` como el del peatón (avance = −sen, −cos); `volante` positivo gira a la derecha. */
 export interface EstadoCoche { x: number; z: number; rumbo: number; v: number }
-export function rodar(c: EstadoCoche, gas: number, volante: number, dt: number) {
+/** `gas` de −1 a 1 (el signo dice hacia dónde empuja el motor); `freno` de 0 a 1 solo detiene, nunca mueve. */
+export function rodar(c: EstadoCoche, gas: number, volante: number, dt: number, freno = 0) {
   const TOPE = 14, ATRAS = -3.5; // m/s: unos 50 km/h hacia delante
-  if (gas > 0) c.v = c.v < 0 ? Math.min(0, c.v + 9 * dt) : Math.min(TOPE * gas, Math.max(c.v - 4 * dt, c.v + 4.5 * gas * dt));
+  if (freno > 0) c.v = Math.sign(c.v) * Math.max(0, Math.abs(c.v) - 9 * freno * dt);
+  else if (gas > 0) c.v = c.v < 0 ? Math.min(0, c.v + 9 * dt) : Math.min(TOPE * gas, Math.max(c.v - 4 * dt, c.v + 4.5 * gas * dt));
   else if (gas < 0) c.v = c.v > 0 ? Math.max(0, c.v + 9 * gas * dt) : Math.max(ATRAS, c.v + 2.5 * gas * dt);
   else c.v = Math.sign(c.v) * Math.max(0, Math.abs(c.v) - 1.8 * dt);
   const angulo = 0.6 / (1 + Math.abs(c.v) / 9); // a más velocidad, menos giran las ruedas
