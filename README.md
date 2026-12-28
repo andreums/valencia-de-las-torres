@@ -550,6 +550,23 @@ Todo generado por código; **es ambientación, no datos**.
 - **Colinas** (`src/relieve.ts`): horizonte y encinas inventados alrededor del terreno real; no son el relieve de los alrededores.
 - **Relieve del campo** (`src/relieve.ts`): junto a la cámara, surcos y terrones desplazados en la geometría, piedras y matas secas. Solo en campo abierto, lejos de casas y caminos. En las Quest no se dibuja el desplazamiento, solo las piedras. `?relieve=0` lo quita junto con las colinas.
 
+## Mando de consola
+
+Con un mando Xbox, PlayStation o similar (se detecta al pulsar un botón; en VR mandan los del visor):
+
+| Mando | A pie | Al volante | Vista aérea |
+|---|---|---|---|
+| Palanca izquierda | andar | dirección | desplazar |
+| Palanca derecha | mirar | mirar | girar y acercar |
+| A | saltar | freno | bajar a la calle |
+| B | correr | marcha atrás / adelante | |
+| X | | cambiar de vista | |
+| Y | coger el coche | dejarlo | coger el coche |
+| Gatillos | | acelerar (derecho) y frenar | |
+| LB / RB | bajar y subir volando | LB: cambiar de marcha | |
+| Cruceta | hora (lados), tiempo (arriba), volar (abajo) | hora y tiempo | hora, tiempo y volar |
+| Vista / Menú | minimapa / ocultar la barra | | |
+
 ## Vida en la calle
 
 Todo **inventado**, según la fecha y la hora (`src/vecindario.ts`); `?vecinos=0` lo quita.

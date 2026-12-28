@@ -53,6 +53,7 @@
   #barra{display:flex;gap:10px;align-items:center;justify-content:space-between} #barra h1{margin:0;flex:1}
   #cabecera{padding-bottom:8px} #cabecera button{margin-top:4px}
   #cabecera.plegada > button:not(#modo), #cabecera.plegada > select, #cabecera.plegada > input, #cabecera.plegada > label, #cabecera.plegada > a, #cabecera.plegada > #ayuda, #cabecera.plegada > #estado{display:none}
+  #ayuda .mando{display:none} body.con-mando #ayuda .mando{display:block}
   #reloj{display:inline-flex;gap:6px;align-items:center;margin-top:4px;vertical-align:middle} #hora{width:120px} #hora-texto{min-width:3.2em}
   #minimapa{position:fixed;top:var(--mapa-arriba,10px);right:calc(10px + env(safe-area-inset-right));width:clamp(96px,26vmin,160px);aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:none}
   #minimapa.grande,body.libre #minimapa.grande{width:min(90vw,78vh);top:50%;right:50%;transform:translate(50%,-50%);z-index:5}
@@ -104,7 +105,7 @@
   <button id="offline" type="button" hidden>📥 Usar sin conexión</button>
   <div id="estado"></div>
   <div id="ficha" hidden></div>
-  <div id="ayuda"><span class="aire">Toca una calle para bajar · arrastra para girar</span><span class="pie">WASD o flechas · arrastra para mirar · Mayús corre</span></div>
+  <div id="ayuda"><span class="aire">Toca una calle para bajar · arrastra para girar</span><span class="pie">WASD o flechas · arrastra para mirar · Mayús corre</span><span class="mando">Mando: palancas andar y mirar · A saltar o bajar · B correr · Y coche · gatillos acelerar y frenar · cruceta hora, tiempo y volar</span></div>
 </div>
 <div id="joystick" aria-label="Joystick para andar"><div id="mando"></div></div>
 <button id="correr" type="button" aria-pressed="false">Correr</button>

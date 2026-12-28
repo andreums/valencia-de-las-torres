@@ -60,6 +60,7 @@ import { aplicarDetalle } from "./detalle";
 import { crearNoche } from "./noche";
 import { IGLESIA, TORRE, iglesia, materiales, type Material } from "./iglesia";
 import { crearSombras } from "./sombras";
+import { BOTON, crearMando } from "./mando";
 import { crearVecindario } from "./vecindario";
 import { crearVuelo, type Parada } from "./vuelo";
 import { texturaFirme, texturasFachada } from "./fachadas";
@@ -1334,6 +1335,44 @@ async function iniciar() {
   $<HTMLInputElement>("marcha-vr").onchange = (e) => vr.fijarContinua((e.target as HTMLInputElement).checked);
   if (q.has("coche")) subirAlCoche(); // enlace que empieza al volante
   let cargado = false;
+  // Mando de consola: se lee en cada fotograma, fuera de VR (allí mandan los del visor).
+  const leerMando = crearMando();
+  let consola: ReturnType<typeof leerMando> = null;
+  const atenderMando = (dt: number) => {
+    consola = vr.activo ? null : leerMando(navigator.getGamepads?.() ?? []);
+    document.body.classList.toggle("con-mando", !!consola);
+    if (!consola) return;
+    const p = consola, pulsar = (id: string) => $(id).click(), alVolante = miCoche.activo && aPie && !libre && volando === null;
+    if (volando !== null) { if (p.nuevo(BOTON.a) || p.nuevo(BOTON.b)) parar(); return; }
+    if (p.nuevo(BOTON.menu)) sinMenu();
+    if (p.nuevo(BOTON.vista)) lienzoMapa.click();
+    if (p.nuevo(BOTON.y)) pulsar("conducir");
+    if (p.nuevo(BOTON.arriba)) {
+      const opciones = [...selectorTiempo.options].map((o) => o.value);
+      fijarTiempo(opciones[(opciones.indexOf(selectorTiempo.value) + 1) % opciones.length] as Tiempo);
+    }
+    if (p.nuevo(BOTON.abajo) && !alVolante) pulsar("libre");
+    if (p.nuevo(BOTON.izquierda)) fijarHora((Math.ceil(horaActual) + 23) % 24);
+    if (p.nuevo(BOTON.derecha)) fijarHora((Math.floor(horaActual) + 1) % 24);
+    if (alVolante) {
+      if (p.nuevo(BOTON.b) || p.nuevo(BOTON.lb)) cambiarMarcha();
+      if (p.nuevo(BOTON.x)) { persecucion = !persecucion; miCoche.ver(!persecucion); }
+    } else if (p.nuevo(BOTON.b) || p.nuevo(BOTON.palancaIzq)) pulsar("correr");
+    if (aPie || libre) {
+      if (aPie && !libre && !alVolante && p.nuevo(BOTON.a)) brinco.saltar();
+      mirar(p.giroX * 750 * dt, p.giroY * 550 * dt); // `mirar` cuenta en píxeles de arrastre
+    } else {
+      // Vista aérea: la izquierda desplaza, la derecha gira y acerca, A baja a la calle.
+      if (p.nuevo(BOTON.a)) pulsar("modo");
+      const desde = camara.position.clone().sub(orbita.target), paso = desde.length() * 0.7 * dt;
+      const frente = new THREE.Vector3(-desde.x, 0, -desde.z).normalize();
+      const salto = frente.clone().multiplyScalar(p.adelante * paso).addScaledVector(new THREE.Vector3(-frente.z, 0, frente.x), p.lado * paso);
+      orbita.target.add(salto);
+      desde.applyAxisAngle(new THREE.Vector3(0, 1, 0), -p.giroX * 1.6 * dt);
+      desde.setLength(THREE.MathUtils.clamp(desde.length() * (1 + p.giroY * 1.2 * dt), 25, 1500));
+      camara.position.copy(orbita.target).add(desde);
+    }
+  };
   renderer.setAnimationLoop((ahora: number) => {
     if (q.has("captura")) document.getElementById("cargando")?.remove(); // las capturas, sin cargador
     if (!cargado) { // el pueblo se ve a partir del siguiente fotograma
@@ -1341,6 +1380,7 @@ async function iniciar() {
       requestAnimationFrame(() => { clearInterval(progreso); const c = document.getElementById("cargando"); c?.classList.add("listo"); setTimeout(() => c?.remove(), 600); });
     }
     const dt = Math.min(reloj.getDelta(), 0.05);
+    atenderMando(dt);
     const enVR = vr.activo;
     if (enVR) {
       vr.actualizar(dt, ahora);
@@ -1352,9 +1392,9 @@ async function iniciar() {
       $("estado").textContent = "Toca la pantalla para parar";
     } else if (libre) {
       const k = (...c: string[]) => (c.some((x) => teclas.has(x)) ? 1 : 0);
-      const ad = k("KeyW", "ArrowUp") - k("KeyS", "ArrowDown") + tactil.adelante;
-      const la = k("KeyD") - k("KeyA") + tactil.lado;
-      const sube = (subida.arriba || k("Space") ? 1 : 0) - (subida.abajo || k("KeyC") ? 1 : 0);
+      const ad = k("KeyW", "ArrowUp") - k("KeyS", "ArrowDown") + tactil.adelante + (consola?.adelante ?? 0);
+      const la = k("KeyD") - k("KeyA") + tactil.lado + (consola?.lado ?? 0);
+      const sube = (subida.arriba || k("Space") || consola?.pulsado(BOTON.rb) ? 1 : 0) - (subida.abajo || k("KeyC") || consola?.pulsado(BOTON.lb) ? 1 : 0);
       const rapido = corre || k("ShiftLeft", "ShiftRight") ? 2.5 : 1;
       pie.rumbo += (k("ArrowLeft", "KeyQ") - k("ArrowRight", "KeyE")) * 1.8 * dt;
       const v = (20 * rapido * dt) / Math.max(1, Math.hypot(ad, la));
@@ -1372,10 +1412,10 @@ async function iniciar() {
     } else if (miCoche.activo && aPie) {
       const k = (...c: string[]) => (c.some((x) => teclas.has(x)) ? 1 : 0);
       // Acelerador según la marcha; S frena y, parado, va hacia atrás. Espacio y el pedal de freno solo frenan.
-      const acelera = Math.max(k("KeyW", "ArrowUp"), pedales.acelerar), baja = k("KeyS", "ArrowDown");
+      const acelera = Math.max(k("KeyW", "ArrowUp"), pedales.acelerar, consola?.rt ?? 0), baja = k("KeyS", "ArrowDown");
       const gas = miCoche.atras ? -acelera : acelera - baja;
-      const freno = Math.max(k("Space"), pedales.frenar, miCoche.atras ? baja : 0);
-      const mando = THREE.MathUtils.clamp(k("KeyD", "ArrowRight") - k("KeyA", "ArrowLeft") + tactil.lado, -1, 1);
+      const freno = Math.max(k("Space"), pedales.frenar, consola?.lt ?? 0, consola?.pulsado(BOTON.a) ? 1 : 0, miCoche.atras ? baja : 0);
+      const mando = THREE.MathUtils.clamp(k("KeyD", "ArrowRight") - k("KeyA", "ArrowLeft") + tactil.lado + (consola?.lado ?? 0), -1, 1);
       const antes = miCoche.estado.rumbo;
       miCoche.conducir(gas, mando, dt, freno);
       const e = miCoche.estado;
@@ -1394,8 +1434,8 @@ async function iniciar() {
       if ($("calle").textContent !== via) $("calle").textContent = via;
     } else if (aPie) {
       const k = (...c: string[]) => (c.some((x) => teclas.has(x)) ? 1 : 0);
-      const ad = k("KeyW", "ArrowUp") - k("KeyS", "ArrowDown") + tactil.adelante;
-      const la = k("KeyD") - k("KeyA") + tactil.lado;
+      const ad = k("KeyW", "ArrowUp") - k("KeyS", "ArrowDown") + tactil.adelante + (consola?.adelante ?? 0);
+      const la = k("KeyD") - k("KeyA") + tactil.lado + (consola?.lado ?? 0);
       pie.rumbo += (k("ArrowLeft", "KeyQ") - k("ArrowRight", "KeyE")) * 1.8 * dt;
       const v = (corre || k("ShiftLeft", "ShiftRight") ? 9 : 3.5) * dt / Math.max(1, Math.hypot(ad, la)); // con el joystick a medias, anda más despacio
       const sx = -Math.sin(pie.rumbo), sz = -Math.cos(pie.rumbo);

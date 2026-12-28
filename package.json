@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "movil": "npm run build && vite preview --host --port 4173 --strictPort",
     "demo": "npm run preparar && npm run build && npm run preview",
-    "test": "node --experimental-strip-types pruebas/probar.ts && node --experimental-strip-types pruebas/probar-envolvente.ts && node --experimental-strip-types pruebas/probar-arboles.ts && node --experimental-strip-types pruebas/probar-agua.ts && node --experimental-strip-types pruebas/probar-calle.ts && node --experimental-strip-types pruebas/probar-movimiento.ts && node --experimental-strip-types pruebas/probar-aves.ts && node --experimental-strip-types pruebas/probar-vr.ts && node --experimental-strip-types pruebas/probar-sol.ts",
+    "test": "node --experimental-strip-types pruebas/probar.ts && node --experimental-strip-types pruebas/probar-envolvente.ts && node --experimental-strip-types pruebas/probar-arboles.ts && node --experimental-strip-types pruebas/probar-agua.ts && node --experimental-strip-types pruebas/probar-calle.ts && node --experimental-strip-types pruebas/probar-movimiento.ts && node --experimental-strip-types pruebas/probar-aves.ts && node --experimental-strip-types pruebas/probar-vr.ts && node --experimental-strip-types pruebas/probar-sol.ts && node --experimental-strip-types pruebas/probar-mando.ts",
     "exportar": "node --experimental-strip-types herramientas/exportar.ts"
   },
   "dependencies": {
