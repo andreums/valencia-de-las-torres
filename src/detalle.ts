@@ -2,6 +2,7 @@
  *  El detalle se proyecta en coordenadas del mundo, así no depende de las UV de cada modelo. La oclusión es una
  *  aproximación barata (base de las paredes y suelo junto a las casas), no un cálculo de luz. */
 import * as THREE from "three";
+import { clima } from "./tiempo";
 
 type P = [number, number];
 type Volumen = { niveles: P[][][][] };
@@ -93,7 +94,7 @@ export function aplicarDetalle(
       m.onBeforeCompile = (s, r) => {
         antes.call(m, s, r);
         Object.assign(s.uniforms, {
-          uDetalle: { value: detalle }, uTerreno: { value: terreno }, uPlantas: { value: plantas },
+          uMojado: clima.mojado, uDetalle: { value: detalle }, uTerreno: { value: terreno }, uPlantas: { value: plantas },
           uLim: { value: new THREE.Vector4(lim.x0, lim.z0, lim.ancho, lim.fondo) }, uAcabado: { value: new THREE.Vector3(escala, relieve, tono) },
         });
         s.vertexShader = s.vertexShader
@@ -110,6 +111,7 @@ export function aplicarDetalle(
             varying vec3 vMundo, vCerca;
             uniform sampler2D uDetalle, uTerreno, uPlantas;
             uniform vec4 uLim;
+            uniform float uMojado;
             uniform vec3 uAcabado;`)
           .replace("#include <map_fragment>", `#include <map_fragment>
             vec3 cara = normalize(cross(dFdx(vCerca), dFdy(vCerca))), ac = abs(cara);
@@ -125,9 +127,9 @@ export function aplicarDetalle(
             float oclusion = plana
               ? 1.0 - 0.42 * texture2D(uPlantas, uvm).r * (1.0 - smoothstep(0.5, 1.2, sobre))
               : mix(0.58, 1.0, smoothstep(0.0, 1.5, sobre));
-            diffuseColor.rgb *= oclusion;`)
+            diffuseColor.rgb *= oclusion * (1.0 - uMojado * (plana ? 0.3 : 0.1));`)
           .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
-            roughnessFactor = clamp(roughnessFactor + (det.b - 0.5) * 0.35, 0.05, 1.0);`)
+            roughnessFactor = clamp((roughnessFactor + (det.b - 0.5) * 0.35) * (1.0 - (plana ? 0.55 : 0.2) * uMojado), 0.05, 1.0);`)
           .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
             vec2 nd = det.rg * 2.0 - 1.0;
             normal = normalize(normal + (viewMatrix * vec4(ejeU * nd.x + ejeV * nd.y, 0.0)).xyz * uAcabado.y);`);

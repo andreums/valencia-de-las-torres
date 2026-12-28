@@ -14,7 +14,7 @@ const TIMBRE: Record<Firme, { frecuencia: number; tipo: BiquadFilterType; volume
 export function crearSonido() {
   let analizador: AnalyserNode | null = null, fondo: ReturnType<typeof crearFondo> | null = null, lejano = 2, grillo = 0, arrullo = 9;
   let ctx: AudioContext | null = null, salida: GainNode | null = null, ruido: AudioBuffer | null = null, acumulado = 0, pie = 0;
-  const estado = { silencio: false, cantos: 0, pasos: 0, motores: 0, ultimo: "" as Firme | "" };
+  const estado = { lluvia: 0, silencio: false, cantos: 0, pasos: 0, motores: 0, ultimo: "" as Firme | "" };
   const activar = () => {
     if (!ctx) {
       ctx = new AudioContext();
@@ -52,7 +52,7 @@ export function crearSonido() {
   const silenciar = (si: boolean) => { estado.silencio = si; if (salida) salida.gain.value = si ? 0 : 1; };
   /** Un canto de 2 a 6 píos; `lado` de -1 (izquierda) a 1 (derecha). */
   const cantar = (volumen: number, lado: number) => {
-    if (!ctx || ctx.state !== "running" || estado.silencio) return;
+    if (!ctx || ctx.state !== "running" || estado.silencio || estado.lluvia > 0.1) return; // con lluvia no cantan
     estado.cantos++;
     const panorama = ctx.createStereoPanner();
     panorama.pan.value = lado;
@@ -86,7 +86,8 @@ export function crearSonido() {
       return { g, filtro };
     };
     const viento = rumor("lowpass", 320), hojas = rumor("highpass", 3500);
-    viento.g.connect(salida!); hojas.g.connect(salida!);
+    const agua = rumor("highpass", 900), goteo = rumor("lowpass", 700);
+    viento.g.connect(salida!); hojas.g.connect(salida!); agua.g.connect(salida!); goteo.g.connect(salida!);
     const voces = Array.from({ length: VOCES }, () => {
       const rueda = rumor("lowpass", 800), motor = c.createOscillator(), filtro = c.createBiquadFilter(), gm = c.createGain(), lado = c.createStereoPanner();
       motor.type = "sawtooth"; filtro.type = "lowpass"; filtro.frequency.value = 240; gm.gain.value = 0;
@@ -96,7 +97,7 @@ export function crearSonido() {
       motor.start();
       return { rueda, motor, gm, lado, id: "", d: 0 };
     });
-    return { viento, hojas, voces };
+    return { viento, hojas, agua, goteo, voces };
   };
   /** Un arrullo de tórtola: tres notas graves. */
   const arrullar = (volumen: number, lado: number) => {
@@ -132,7 +133,9 @@ export function crearSonido() {
     fondo ??= crearFondo();
     const t = ctx.currentTime, hacia = (p: AudioParam, v: number, s = 0.12) => p.setTargetAtTime(v, t, s);
     const racha = 0.5 + 0.3 * Math.sin(t * 0.23) + 0.2 * Math.sin(t * 0.61 + 2);
-    hacia(fondo.viento.g.gain, 0.05 + 0.09 * racha, 0.4);
+    hacia(fondo.agua.g.gain, 0.09 * estado.lluvia, 0.5);
+    hacia(fondo.goteo.g.gain, 0.16 * estado.lluvia, 0.5);
+    hacia(fondo.viento.g.gain, (0.05 + 0.09 * racha) * (1 + 1.2 * estado.lluvia), 0.4);
     hacia(fondo.viento.filtro.frequency, 220 + 260 * racha, 0.4);
     hacia(fondo.hojas.g.gain, 0.004 + 0.012 * Math.max(0, racha - 0.4), 0.4);
     const lejos = (m: Motor) => Math.hypot(m.x - oido.x, m.y - oido.y, m.z - oido.z);
@@ -152,10 +155,30 @@ export function crearSonido() {
     }
     estado.motores = cercanos.length;
     if (estado.silencio) return;
+    if (estado.lluvia > 0.1) return;
     if (noche < 0.5) {
       if ((lejano -= dt) <= 0) { lejano = 0.7 + Math.random() * 2.8; cantar(0.05 + Math.random() * 0.13, Math.random() * 2 - 1); }
       if ((arrullo -= dt) <= 0) { arrullo = 12 + Math.random() * 25; arrullar(0.05, Math.random() * 1.6 - 0.8); }
     } else if ((grillo -= dt) <= 0) { grillo = 0.12 + Math.random() * 0.35; chirriar(0.008 + Math.random() * 0.025, Math.random() * 2 - 1); }
+  };
+  /** Un trueno: ruido grave que rueda unos segundos, `retraso` segundos después del relámpago. */
+  const trueno = (volumen: number, retraso: number) => {
+    if (!ctx || ctx.state !== "running" || estado.silencio) return;
+    const t = ctx.currentTime + retraso, dura = 3 + Math.random() * 2;
+    const b = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dura), ctx.sampleRate), d = b.getChannelData(0);
+    let v = 0;
+    for (let i = 0; i < d.length; i++) { v = v * 0.98 + (Math.random() * 2 - 1) * 0.14; d[i] = v; }
+    const f = ctx.createBufferSource(), filtro = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.buffer = b;
+    filtro.type = "lowpass";
+    filtro.frequency.setValueAtTime(900 * volumen + 150, t);
+    filtro.frequency.exponentialRampToValueAtTime(90, t + dura);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.01, volumen), t + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dura);
+    f.connect(filtro).connect(g).connect(salida!);
+    f.start(t);
+    f.stop(t + dura);
   };
   const dormir = (si: boolean) => { if (ctx) void (si ? ctx.suspend() : ctx.resume()); };
   /** Volumen eficaz de lo que está sonando (para las comprobaciones). */
@@ -165,5 +188,5 @@ export function crearSonido() {
     analizador.getFloatTimeDomainData(d);
     return Math.sqrt(d.reduce((s, x) => s + x * x, 0) / d.length);
   };
-  return { activar, andar, cantar, ambiente, dormir, nivel, silenciar, estado };
+  return { trueno, activar, andar, cantar, ambiente, dormir, nivel, silenciar, estado };
 }

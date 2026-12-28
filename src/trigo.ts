@@ -189,5 +189,10 @@ export function crearTrigo(o: {
     m.customProgramCacheKey = () => "trigo|" + clave;
     m.needsUpdate = true;
   };
-  return { matas, campo, material: material as THREE.Material, acercar, tenir, es, hectareas: (mascara.reduce((n, v) => n + (v ? 1 : 0), 0) * CELDA * CELDA) / 10000 };
+  /** Campo abierto: lejos de casas, caminos, arbolado y cauce, sea cual sea su color. */
+  const abierto = (x: number, z: number) => {
+    const i = Math.floor((x - rej.x0) / CELDA), j = Math.floor((z - rej.z0) / CELDA), k = j * ancho + i;
+    return i >= 0 && j >= 0 && i < ancho && j < alto && !veto[k] && arbolado[k] < 3;
+  };
+  return { abierto, matas, campo, material: material as THREE.Material, acercar, tenir, es, hectareas: (mascara.reduce((n, v) => n + (v ? 1 : 0), 0) * CELDA * CELDA) / 10000 };
 }

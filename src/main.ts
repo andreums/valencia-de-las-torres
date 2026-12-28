@@ -49,8 +49,12 @@ import { crearSalto } from "./vr-logica";
 import { enTrazado } from "./movimiento";
 import { crearArboles, type Arbol, type ModoArboles } from "./arboles";
 import { crearCielo } from "./cielo";
+import { crearRayos, crearSiluetas } from "./rayos";
+import { clima, crearTiempo, esTiempo, type Tiempo } from "./tiempo";
+import { colorNiebla, DENSIDAD, NIEBLA_POR_CANAL } from "./atmosfera";
 import { crearAmbiente, uniformsNubes } from "./ambiente";
 import { crearTrigo } from "./trigo";
+import { crearCampo, crearColinas } from "./relieve";
 import type { ConfigAmbiente } from "./aves";
 import { aplicarDetalle } from "./detalle";
 import { crearNoche } from "./noche";
@@ -136,7 +140,17 @@ async function iniciar() {
     poner("aves", (v) => (cfgAmbiente.aves.frecuencia = v));
   }
   const nubes = uniformsNubes(cfgAmbiente?.nubes ?? { cobertura: 0.4, velocidad: 6, sombras: 0.3 });
-  const cielo = crearCielo(nubes);
+  // Dispersión atmosférica: cielo y calima de distancia; ?atmosfera=0 deja el degradado anterior.
+  const conAtmosfera = q.get("atmosfera") !== "0";
+  if (conAtmosfera) {
+    THREE.ShaderChunk.fog_fragment = NIEBLA_POR_CANAL;
+    mundo.fog = new THREE.FogExp2("#ffffff", DENSIDAD);
+  }
+  const cielo = crearCielo(nubes, conAtmosfera);
+  if (mundo.fog) {
+    const s = cielo.material.uniforms.sol.value as THREE.Vector3;
+    mundo.fog.color.setRGB(...colorNiebla([s.x, s.y, s.z], 0), THREE.SRGBColorSpace);
+  }
   mundo.add(cielo);
   const ambiente = new THREE.HemisphereLight("#ffffff", "#a3a29e", 1.7);
   mundo.add(ambiente);
@@ -648,7 +662,7 @@ async function iniciar() {
     g.font = "600 40px system-ui"; g.fillStyle = "#fff"; g.textBaseline = "middle"; g.fillText(texto, 18, 31);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
-    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true }));
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, fog: false }));
     s.position.set(x, y, z);
     s.userData.aspecto = c.width / c.height;
     mundo.add(s);
@@ -1099,17 +1113,42 @@ async function iniciar() {
   };
   deslizador.addEventListener("input", () => fijarHora(Number(deslizador.value)));
   if (q.has("hora")) fijarHora(Math.min(24, Math.max(0, Number(q.get("hora")) || 0)));
+  // Tiempo atmosférico: el selector de la cabecera o ?tiempo=despejado|nublado|lluvia|tormenta.
+  const rumboViento = ((cfgAmbiente?.viento.hacia ?? 110) * Math.PI) / 180;
+  // Rayos de sol (luz volumétrica); ?volumen=0 los quita.
+  const rayos = !esQuest && q.get("volumen") !== "0" ? crearRayos(renderer, crearSiluetas({
+    suelos: mundo.children.flatMap((o) => (o instanceof THREE.Mesh && (o.material === matTerreno || suelosExtra.some((e) => e.m === o.material)) ? [o.geometry] : [])),
+    volumenes: escena.envolventes.map((v) => (v.edificio === EDIFICIO_PARADA ? { ...v, niveles: [] } : v)), apoyos, arboles: arboles.todos, suelo,
+  })) : null;
+  const tiempo = crearTiempo({
+    mundo, ligero: esQuest, hacia: new THREE.Vector2(Math.sin(rumboViento), -Math.cos(rumboViento)),
+    repintar: () => noche.poner(Number(deslizador.value)), trueno: sonido.trueno,
+  });
+  const selectorTiempo = $<HTMLSelectElement>("tiempo");
+  const fijarTiempo = (t: Tiempo, yaMismo = false) => { selectorTiempo.value = t; tiempo.poner(t, yaMismo); };
+  selectorTiempo.addEventListener("change", () => { fijarTiempo(selectorTiempo.value as Tiempo); selectorTiempo.blur(); });
+  const pedido = q.get("tiempo");
+  if (esTiempo(pedido)) fijarTiempo(pedido, true);
   const reloj = new THREE.Clock(), brinco = crearSalto();
   const trigo = cfgAmbiente?.trigo?.activo && orto && q.get("trigo") !== "0" ? crearTrigo({
     config: cfgAmbiente.trigo, rejilla: rej, foto: orto.image as CanvasImageSource, suelo, ejes: escena.ejes, arboles: arboles.todos, enCauce,
     casas: escena.envolventes.flatMap((c) => c.niveles[0].map((pol) => pol[0])), ligero: esQuest,
   }) : null;
   if (trigo) { mundo.add(trigo.matas, trigo.campo); trigo.tenir(matTerreno); }
+  const esCampo = (x: number, z: number) => cotaEn(x, z) !== null && !enCasa(x, z) && !enCauce(x, z) && !calleEn(escena.ejes, x, z, 1.5) && alturaPisable(x, z) - suelo(x, z) < 0.01;
+  // Geometría generada y relieve del campo; ?relieve=0 los quita.
+  const conRelieve = q.get("relieve") !== "0";
+  if (conRelieve) mundo.add(crearColinas({ cotaEn, ligero: esQuest, zonas: [rej, ...agua.tramos.filter((t) => t.z0 < rej.z0 + (rej.alto - 1) * rej.paso + 50 && t.z0 > rej.z0)]
+    .map((t) => ({ x0: t.x0, z0: t.z0, x1: t.x0 + (t.ancho - 1) * t.paso, z1: t.z0 + (t.alto - 1) * t.paso })) }));
+  const labranza = conRelieve && trigo ? crearCampo({
+    suelo, abierto: (x, z) => trigo.abierto(x, z) && esCampo(x, z), sembrado: trigo.es, terreno: matTerreno, uv: conOrto, ligero: esQuest,
+  }) : null;
+  if (labranza) mundo.add(labranza.grupo);
   const ambienteVivo = cfgAmbiente ? crearAmbiente({
     config: cfgAmbiente, mundo, suelo, nubes, arboles,
     cajas: escena.envolventes.flatMap((c, n) => c.niveles.map((pol, k) => ({
       anillos: pol.flat(), techo: apoyos[n].suelo + (ajusteDe(c.edificio, c.edificio)?.altura ?? c.alturas[k]) }))),
-    campo: (x, z) => cotaEn(x, z) !== null && !enCasa(x, z) && !enCauce(x, z) && !calleEn(escena.ejes, x, z, 1.5) && alturaPisable(x, z) - suelo(x, z) < 0.01,
+    campo: esCampo,
     matas: (hitos?.arroyo.grupo.children ?? []).filter((o): o is THREE.InstancedMesh => o instanceof THREE.InstancedMesh),
     cantar: sonido.cantar, altas: [trigo?.material, hitos?.presa.canas],
   }) : null;
@@ -1230,6 +1269,7 @@ async function iniciar() {
         .map(([texto, x, z, r]) => ({ texto, ir: texto === "Plaza" ? PLAZA_VR : { x, z, mirando: [x - Math.sin(r) * 10, z - Math.cos(r) * 10] as [number, number] } })) : []),
       { texto: "Coche", hacer: () => (miCoche.activo ? bajarDelCoche() : subirAlCoche()) },
       { texto: "Día / noche", hacer: () => fijarHora(Number(deslizador.value) >= 8 && Number(deslizador.value) < 19 ? 22 : 12) },
+      { texto: "Tiempo", hacer: () => { const orden: Tiempo[] = ["despejado", "nublado", "lluvia", "tormenta"]; fijarTiempo(orden[(orden.indexOf(tiempo.actual) + 1) % 4]); } },
       { texto: "Sonido", hacer: () => botonSonido.click() },
     ],
     alEntrar: () => { piePrevio = { ...pie }; destino = null; parar(); aplicarFoto(true); document.body.classList.add("en-vr"); }, // suelo y calzadas de a pie
@@ -1371,12 +1411,18 @@ async function iniciar() {
     gente?.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, enVR ? vr.alcance : undefined, miHueco());
     alpacas?.actualizar(dt);
     cielo.position.copy(vista.position);
+    tiempo.actualizar(q.has("pausa") ? 0 : dt, vista.position.y - suelo(vista.position.x, vista.position.z));
+    sonido.estado.lluvia = clima.lluvia.value;
     trigo?.acercar(vista.position);
+    labranza?.acercar(vista.position);
     if (ambienteVivo) {
       // El foco es lo que se está mirando: el suelo delante del visitante o el centro de la vista aérea.
       const foco: [number, number] = enVR || aPie || libre ? [vista.position.x, vista.position.z]
         : volando !== null ? [camara.position.x + camara.getWorldDirection(mirada).x * 80, camara.position.z + mirada.z * 80] : [orbita.target.x, orbita.target.z];
-      ambienteVivo.actualizar(adelanto + (q.has("pausa") ? 0 : dt), vista as THREE.Camera, foco, cielo.material.uniforms.noche.value);
+      // Con lluvia los pájaros se recogen, como de noche.
+      ambienteVivo.actualizar(adelanto + (q.has("pausa") ? 0 : dt), vista as THREE.Camera, foco, Math.max(cielo.material.uniforms.noche.value, clima.lluvia.value));
+      ambienteVivo.viento.fuerza.value *= 1 + 0.5 * clima.lluvia.value + 1.5 * clima.tormenta.value;
+      nubes.sombra.value *= 1 - clima.cubierto.value;
       adelanto = 0;
     }
     { // Sonido: ambiente y los vehículos que hay alrededor.
@@ -1394,6 +1440,7 @@ async function iniciar() {
       sonido.ambiente(q.has("pausa") ? 0 : dt, vista.position, [e[0], e[2]], cielo.material.uniforms.noche.value, motores);
     }
     renderer.render(mundo, enVR ? vr.camara : camara);
+    if (rayos && !enVR) rayos.dibujar(camara, cielo.material.uniforms.sol.value, 0.6 * (1 - clima.cubierto.value) * (1 - cielo.material.uniforms.noche.value));
   });
   // Acceso para las pruebas automáticas.
   Object.assign(window, { replica: { mundo, despegar, aterrizar, piso, subida, camara, volar, parar, irA: (t: number) => (volando = t), vuelo, geometria, apoyos, pisable, sonido, calle, arboles, irAAgua, agua, irAVia, bajarCercaDe, ocupado, pie, mover, cotaEn, get paredes() { return paredes; }, ambienteVivo, trigo, escena, renderer, balcones, vr, lotes, trafico, gente } });

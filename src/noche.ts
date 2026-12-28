@@ -1,6 +1,8 @@
 /** Día y noche. La hora es orientativa, con horario de invierno aproximado (amanece hacia las 8:30 y anochece hacia
  *  las 18:30). Las ventanas encendidas y la luz de los faroles son ambientación, no datos. */
 import * as THREE from "three";
+import { colorNiebla } from "./atmosfera";
+import { clima } from "./tiempo";
 
 const SALE = 8.5, PONE = 18.5;
 const FAROL = new Set(["efe6c8"]), VENTANA_ENCENDIDA = "27323c";
@@ -16,10 +18,11 @@ export function crearNoche(
   grad.addColorStop(0, "rgba(255,214,140,1)"); grad.addColorStop(0.35, "rgba(255,190,100,0.35)"); grad.addColorStop(1, "rgba(255,180,90,0)");
   g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
   const brillo = new THREE.CanvasTexture(c);
-  const mezcla = { map: brillo, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
+  const mezcla = { map: brillo, fog: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
   const halo = new THREE.SpriteMaterial(mezcla), charco = new THREE.MeshBasicMaterial(mezcla);
 
   const luces = new THREE.Group();
+  luces.name = "luces-noche";
   const focos = ([[-3410, 4352, 6], [-3572, 4422, 4.5], [-3471, 4250, 4]] as const).map(([x, z, h]) => {
     const l = new THREE.PointLight("#ffc477", 0, 45, 1.2);
     l.position.set(x, suelo(x, z) + h, z);
@@ -95,6 +98,10 @@ export function crearNoche(
     const n = 1 - THREE.MathUtils.smoothstep(altura, -0.22, 0.22), ocaso = Math.exp(-((altura / 0.28) ** 2));
     cielo.material.uniforms.noche.value = n;
     cielo.material.uniforms.ocaso.value = ocaso;
+    const giroSol = (Math.PI * (THREE.MathUtils.clamp(hora, SALE, PONE) - SALE)) / (PONE - SALE);
+    const haciaSol = cielo.material.uniforms.sol.value as THREE.Vector3; // con signo: de noche está bajo el horizonte
+    haciaSol.set(Math.cos(giroSol) * 600, altura * 600, 300).normalize();
+    if (mundo.fog) mundo.fog.color.setRGB(...colorNiebla([haciaSol.x, haciaSol.y, haciaSol.z], n), THREE.SRGBColorSpace);
     ambiente.intensity = THREE.MathUtils.lerp(1.7, 0.42, n);
     ambiente.color.set("#ffffff").lerp(new THREE.Color("#7d92c8"), n);
     sol.intensity = THREE.MathUtils.lerp(1.6, 0.18, n);
@@ -103,16 +110,25 @@ export function crearNoche(
     sol.position.set(Math.cos(giro) * 600, Math.max(0.12, Math.abs(altura)) * 600, 300);
     for (const m of materiales!) {
       const hex = m.color.getHexString();
-      if (FAROL.has(hex)) { m.emissive.set("#ffd38a"); m.emissiveIntensity = n * 0.9; }
+      if (FAROL.has(hex)) { m.emissive.set("#ffd38a"); m.emissiveIntensity = Math.max(n, clima.tormenta.value * 0.7) * 0.9; }
       else if (hex === VENTANA_ENCENDIDA) { m.emissive.set("#ffb65c"); m.emissiveIntensity = n * 0.85; }
       else m.emissiveIntensity = 1 - 0.9 * n;
     }
-    halo.opacity = 0.6 * n;
-    charco.opacity = 0.42 * n;
-    haz.uniforms.fuerza.value = 0.2 * n;
-    luces.visible = n > 0.02;
+    // Tiempo elegido: menos sol y más gris; el relámpago lo ilumina todo un instante.
+    const cubierto = clima.cubierto.value, tormenta = clima.tormenta.value;
+    sol.intensity *= 1 - 0.85 * cubierto - 0.05 * tormenta;
+    ambiente.intensity *= 1 - 0.1 * cubierto - 0.25 * tormenta;
+    ambiente.color.lerp(new THREE.Color("#c3ccd8").lerp(new THREE.Color("#7d92c8"), n), cubierto * 0.7);
+    ambiente.intensity += clima.relampago.value * 2.2;
+    if (mundo.fog) mundo.fog.color.lerp(new THREE.Color("#a3aab2").lerp(new THREE.Color("#5b626d"), tormenta).lerp(new THREE.Color("#0d1015"), n), cubierto);
+    // Con tormenta se encienden las farolas aunque sea de día; el agua en el aire hace más visible su cono de luz.
+    const farolas = Math.max(n, tormenta * 0.7);
+    halo.opacity = 0.6 * farolas;
+    charco.opacity = 0.42 * farolas;
+    haz.uniforms.fuerza.value = 0.2 * farolas * (1 + 1.4 * clima.lluvia.value);
+    luces.visible = farolas > 0.02;
     // Siempre visibles (cambiar el número de luces recompila los shaders), salvo en Quest, donde de día pesan.
-    for (const l of focos) { l.intensity = 34 * n; l.visible = !ahorrar || n > 0.01; }
+    for (const l of focos) { l.intensity = 34 * farolas; l.visible = !ahorrar || n > 0.01; } // en Quest, solo de noche: cambiar de luces recompila
   };
   return { poner };
 }

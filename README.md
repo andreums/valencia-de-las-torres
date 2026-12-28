@@ -541,3 +541,19 @@ APROXIMADO. Se anotaron mirando Street View (marzo de 2026 en la EX-103, septiem
 
 ## Publicado en el servidor
 <https://www.andresmartinezsoto.eu/valencia/> (Apache; carpeta `/var/www/html/andreuWP/valencia`, con su propio `.htaccess`, copia en `despliegue/htaccess`). Para actualizar: `./despliegue/subir.sh`. El certificado cubre `www` y el dominio sin ella (ampliado el 27-12-2026). Usar siempre la misma dirección: lo descargado para funcionar sin conexión es distinto en cada una.
+
+## Cielo, colinas y relieve del campo
+
+Todo generado por código; **es ambientación, no datos**.
+
+- **Cielo y calima** (`src/atmosfera.ts`): dispersión de Rayleigh y Mie en forma cerrada, con disco solar, ocaso según la altura del sol y calima de distancia que apaga antes el azul. `?atmosfera=0` deja el degradado anterior.
+- **Colinas** (`src/relieve.ts`): horizonte y encinas inventados alrededor del terreno real; no son el relieve de los alrededores.
+- **Relieve del campo** (`src/relieve.ts`): junto a la cámara, surcos y terrones desplazados en la geometría, piedras y matas secas. Solo en campo abierto, lejos de casas y caminos. En las Quest no se dibuja el desplazamiento, solo las piedras. `?relieve=0` lo quita junto con las colinas.
+
+## Tiempo atmosférico
+
+Selector de la cabecera, botón «Tiempo» del menú en las gafas o `?tiempo=nublado|lluvia|tormenta` (`src/tiempo.ts`). Cambia el cielo, la luz, la calima y el viento; con lluvia caen gotas, el suelo se oscurece, los pájaros callan y suena el agua; en tormenta hay relámpagos y truenos. Todo se genera por código y **no es el tiempo real**. Los relámpagos son destellos de luz: quien sea sensible a ellos puede quedarse en «Lluvia».
+
+### Luz volumétrica
+
+Rayos de sol entre casas y árboles cuando el sol está a la vista y el cielo despejado (`src/rayos.ts`, `?volumen=0` los quita), y conos de luz bajo las farolas de noche y con tormenta. En VR no se dibujan los rayos; en las Quest, tampoco los conos de las farolas.
