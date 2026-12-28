@@ -15,7 +15,7 @@ type Tipo = "quitamiedos" | "baranda" | "azul" | "verja" | "amarillo" | "piedra"
 export const TRAMOS: [number, number, 1 | -1, Tipo, number?][] = [
   [0, 70, -1, "azul"], [105, 150, -1, "verja"], [180, 250, 1, "baranda"], [262, 300, 1, "amarillo"],
   [395, 440, -1, "marron"], [440, 444, -1, "porton"], [412, 430, 1, "piedra"], [430, 434, 1, "porton"], [434, 456, 1, "piedra"],
-  [488, 516, -1, "ladrillo"], [545, 850, 1, "quitamiedos", 4.6], [868, 890, 1, "quitamiedos", 4.6], [1180, 1360, 1, "quitamiedos", 4.6], [660, 718, -1, "baranda"], [810, 835, -1, "muro"], [890, 925, -1, "baranda", 6.6], [1140, 1147, -1, "cartel", 13],
+  [488, 516, -1, "ladrillo"], [545, 890, 1, "quitamiedos", 4.6], [1180, 1360, 1, "quitamiedos", 4.6], [660, 718, -1, "baranda"], [810, 835, -1, "muro"], [890, 925, -1, "baranda", 6.6], [1140, 1147, -1, "cartel", 13],
 ];
 const ACERAS: [number, number, 1 | -1][] = [[180, 540, 1], [95, 940, -1]];
 /** Paseo de tierra rojiza del tramo sur. */

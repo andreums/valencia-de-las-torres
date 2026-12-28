@@ -21,7 +21,7 @@ import { crearPlaza, MUEBLES } from "./plaza";
 import { crearVR } from "./vr";
 import { crearCarretera } from "./carretera";
 import { crearTrafico } from "./trafico";
-import { crearParadas } from "./parada";
+import { crearParadas, EDIFICIO_PARADA } from "./parada";
 import { arbolesDeLaRibera } from "./ribera";
 import { crearAlpacas } from "./alpacas";
 import { crearCoche } from "./conducir";
@@ -453,7 +453,7 @@ async function iniciar() {
   }, false);
   // Fachadas a la calle cuya planta alta va en relieve (balcones.ts); las modeladas a mano quedan fuera.
   const aLaCalle: (Pared & { edificio: string })[] = [];
-  const sinBalcones = new Set([IGLESIA, BAR_SOL.edificio, MARQUESINA.edificio, HOSTAL, "1749701QC6514N", "1951213QC6515S", "1753201QC6515S", "1653801QC6515S", "1852001QC6515S", GARAY, ...COMERCIOS, ...ZONA_SILO]);
+  const sinBalcones = new Set([IGLESIA, BAR_SOL.edificio, MARQUESINA.edificio, EDIFICIO_PARADA, HOSTAL, "1749701QC6514N", "1951213QC6515S", "1753201QC6515S", "1653801QC6515S", "1852001QC6515S", GARAY, ...COMERCIOS, ...ZONA_SILO]);
   const enCasa = (x: number, z: number) => escena.envolventes.some((c) => c.niveles[0].some((pol) => enAnillos(pol, x, z)));
   const fachadaACalle = (a: number[], b: number[]) => {
     const largo = Math.hypot(b[0] - a[0], b[1] - a[1]), mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
@@ -477,6 +477,7 @@ async function iniciar() {
       const cx = q.reduce((s, p) => s + p[0], 0) / q.length, cz = q.reduce((s, p) => s + p[1], 0) / q.length;
       if (Math.hypot(cx - MARQUESINA.centro[0], cz - MARQUESINA.centro[1]) < MARQUESINA.radio) return;
     }
+    if (ine === "06139" && c.edificio === EDIFICIO_PARADA) return; // la pone parada.ts
     if (ine === "06139" && sustituido(c)) return; // tanatorio, nave, gimnasio y pista: los pone zona-silo
     if (ajustes.modelos?.[c.edificio] || (ine === "06139" && c === cuerpoObra(escena.envolventes))) { // conserva la colisión de la planta; el volumen lo pone el modelo
       for (const m of murosDe(c)) if (!m.h0) nueva.paredes.push([...m.a, ...m.b]);
@@ -516,8 +517,8 @@ async function iniciar() {
     piezas.map((anillos) => ({ anillos, alza: colores[clase][1] }))), ...(ine === "06139" ? LOSAS : [])]);
   const alturaPisable = (x: number, z: number) => suelo(x, z) + Math.max(alzaCapas(x, z), alzaAceras(x, z), pisable(x, z)?.alza ?? 0);
   // Edificios que ya tienen modelo propio en otro módulo: las calles nuevas no les ponen fachada.
-  const EDIFICIOS_APARTE = ["1545901QC6514N", "1551203QC6515S", "1653801QC6515S", "1749701QC6514N", "1750504QC6515S", "1750505QC6515S", "1750507QC6515S", "1753201QC6515S", "1753303QC6515S", "1851401QC6515S", "1854701QC6515S", "1950820QC6515S", "1951213QC6515S", "1953701QC6515S", "1953704QC6515S", "2053402QC6525S", "2054901QC6525S"];
-  const castillo = ine === "06139" ? crearCastillo(escena.envolventes, suelo, mat, [IGLESIA, BAR_SOL.edificio, MARQUESINA.edificio, HOSTAL, "1749701QC6514N", "1951213QC6515S", OBRA, ...ZONA_SILO], fachadasMedidas,
+  const EDIFICIOS_APARTE = ["1545901QC6514N", "1551203QC6515S", "1653801QC6515S", "1749701QC6514N", "1750504QC6515S", "1750505QC6515S", "1750507QC6515S", "1753201QC6515S", "1753303QC6515S", "1851401QC6515S", "1854701QC6515S", "1950820QC6515S", "1951213QC6515S", EDIFICIO_PARADA, "1953701QC6515S", "1953704QC6515S", "2053402QC6525S", "2054901QC6525S"];
+  const castillo = ine === "06139" ? crearCastillo(escena.envolventes, suelo, mat, [IGLESIA, BAR_SOL.edificio, MARQUESINA.edificio, EDIFICIO_PARADA, HOSTAL, "1749701QC6514N", "1951213QC6515S", OBRA, ...ZONA_SILO], fachadasMedidas,
     NUEVAS.map((n) => ({ eje: n.eje ?? (escena.ejes.filter((e) => e.nombre === n.nombre).sort((a, b) => b.pts.length - a.pts.length)[0].pts as [number, number][]), alcance: 8.5, giro: 0.75, izq: n.izq, der: n.der,
       omitir: EDIFICIOS_APARTE }))) : null; // antes que la vida: pone sus aceras
   if (castillo) alzaAceras = castillo.alzaEn;
