@@ -550,6 +550,10 @@ Todo generado por código; **es ambientación, no datos**.
 - **Colinas** (`src/relieve.ts`): horizonte y encinas inventados alrededor del terreno real; no son el relieve de los alrededores.
 - **Relieve del campo** (`src/relieve.ts`): junto a la cámara, surcos y terrones desplazados en la geometría, piedras y matas secas. Solo en campo abierto, lejos de casas y caminos. En las Quest no se dibuja el desplazamiento, solo las piedras. `?relieve=0` lo quita junto con las colinas.
 
+## Vecinos realistas
+
+En ordenador y móvil la gente usa seis personajes de [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (licencia MIT, `public/modelos/realistas/LICENSE.txt`). Son **genéricos**: no representan a nadie del pueblo. En las Quest y a lo lejos quedan las figuras sencillas. `?personas=simples` vuelve a las anteriores.
+
 ## Mando de consola
 
 Con un mando Xbox, PlayStation o similar (se detecta al pulsar un botón; en VR mandan los del visor):

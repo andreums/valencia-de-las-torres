@@ -14,6 +14,7 @@ const VER = 90, PLAZA: P = [-3500, 4380];
 export function crearVecindario(o: {
   ejes: { pts: number[][]; ancho: number; tipo?: string }[]; plantas: number[][][]; chimeneas: THREE.Vector3[];
   suelo: (x: number, z: number) => number; altura: (x: number, z: number) => number; material: Material; ligero: boolean;
+  modelos?: Pick<ReturnType<typeof fabrica>, "persona">;
   ladrar: (volumen: number, lado: number) => void; maullar: (volumen: number, lado: number) => void;
 }) {
   const { material, altura } = o;
@@ -50,7 +51,10 @@ export function crearVecindario(o: {
     ...[-0.18, 0.18].flatMap((x) => [-0.18, 0.18].map((z) => new THREE.BoxGeometry(0.04, 0.45, 0.04).translate(x, 0.22, z)))])!;
   const enea = material("#8a6a3c");
   const sentado = (x: number, y: number, z: number, giro: number, conSilla: boolean) => {
-    const g = new THREE.Group(), f = hechos.persona(ROPA[Math.floor(azar() * ROPA.length)], grupo.children.length + 3);
+    const ropa = ROPA[Math.floor(azar() * ROPA.length)], k = grupo.children.length + 3;
+    let f = (o.modelos ?? hechos).persona(ropa, k);
+    if (!f.grupo.userData.sentar) f = hechos.persona(ropa, k); // los modelos sencillos no saben sentarse
+    const g = new THREE.Group();
     f.grupo.userData.sentar();
     g.add(f.grupo);
     if (conSilla) g.add(new THREE.Mesh(silla, enea));

@@ -532,7 +532,7 @@ async function iniciar() {
   const barSol = ine === "06139" ? crearBarSol(suelo, mat) : null;
   if (barSol) mundo.add(barSol.grupo);
   const movimiento: Movimiento | undefined = await pedir(`ajustes/${ine}-movimiento.json`).then((r) => r.json()).catch(() => undefined);
-  const modelos = ine === "06139" ? await cargarModelos(mat).catch((e) => (console.warn("Sin modelos GLB:", e.message), undefined)) : undefined;
+  const modelos = ine === "06139" ? await cargarModelos(mat, !esQuest && q.get("personas") !== "simples").catch((e) => (console.warn("Sin modelos GLB:", e.message), undefined)) : undefined;
   let alzaAceras = (_x: number, _z: number) => 0; // la pone la calle Extremadura, que se crea a la vez que la vida
   const alzaCapas = crearPisableCapas([...Object.entries(escena.superficies).flatMap(([clase, piezas]) =>
     piezas.map((anillos) => ({ anillos, alza: colores[clase][1] }))), ...(ine === "06139" ? LOSAS : [])]);
@@ -1547,7 +1547,7 @@ async function iniciar() {
   for (const m of obras.envolvente.mallas) m.traverse((h) => chimeneas.push(...(h.userData.chimeneas ?? [])));
   const vecindario = ine === "06139" && q.get("vecinos") !== "0" ? crearVecindario({
     ejes: escena.ejes, plantas: escena.envolventes.flatMap((c) => c.niveles[0].map((pol) => pol[0])), chimeneas,
-    suelo, altura: alturaPisable, material: mat, ligero: esQuest, ladrar: sonido.ladrar, maullar: sonido.maullar,
+    suelo, altura: alturaPisable, material: mat, modelos, ligero: esQuest, ladrar: sonido.ladrar, maullar: sonido.maullar,
   }) : null;
   if (vecindario) mundo.add(vecindario.grupo);
   sombras?.moviles([trafico?.grupo, gente?.grupo, hitos?.vida.grupo, miCoche.grupo, alpacas?.grupo, vecindario?.grupo].filter((g): g is THREE.Group => !!g));

@@ -10,5 +10,8 @@ Atribución que pide Poly Pizza (también en los créditos del visor): «Ultimat
 
 Los ficheros de personas se han renombrado; el contenido no se ha modificado.
 
+## Personas realistas (`realistas/`, descargadas el 28/12/2026)
+Microsoft Rocketbox, https://github.com/microsoft/Microsoft-Rocketbox, licencia MIT (`realistas/LICENSE.txt`): `Female_Adult_01`–`03` y `Male_Adult_01`–`03`, y las animaciones `*_idle_neutral_01`, `*_walk_neutral_01` y `*_sit_chair_idle_neutral_01`. Modificadas: texturas reducidas, sin mapas de relieve ni brillo, malla convertida a GLB, animaciones recortadas, sin dedos ni cara y sin desplazamiento al andar.
+
 ## Manos y mandos de VR (`xr/`)
 `generic-hand` y `meta-quest-touch-plus` (modelos y `profile.json`): paquete `@webxr-input-profiles/assets` 1.0.20 (licencia MIT, W3C Immersive Web), descargados de jsDelivr el 27-12-2026. `profilesList.json` es propio.

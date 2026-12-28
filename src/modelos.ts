@@ -38,13 +38,67 @@ export function animar(raiz: THREE.Object3D, clips: THREE.AnimationClip[], escal
   };
 }
 
-export async function cargarModelos(material: Material) {
+/** Personas realistas (Microsoft Rocketbox, MIT): malla propia de cada una y animaciones compartidas por sexo. */
+const REALISTAS = ["mujer_1", "hombre_1", "mujer_2", "hombre_2", "mujer_3", "hombre_3"];
+async function cargarRealistas(cargador: GLTFLoader, base: string) {
+  const [mallas, animaciones] = await Promise.all([
+    Promise.all(REALISTAS.map((n) => cargador.loadAsync(`${base}realistas/${n}.glb`))),
+    Promise.all(["mujer", "hombre"].map(async (sexo) => {
+      const r = await fetch(`${base}realistas/animaciones_${sexo}.json`);
+      if (!r.ok) throw new Error(`animaciones_${sexo}: ${r.status}`);
+      const { velocidad, clips } = (await r.json()) as { velocidad: number; clips: object[] };
+      return { velocidad, clips: clips.map((c) => {
+        const clip = THREE.AnimationClip.parse(c as never);
+        clip.tracks = clip.tracks.filter((t) => t.name.startsWith("Bip01")); // solo los huesos del cuerpo
+        return clip;
+      }) };
+    })),
+  ]);
+  return (semilla: number) => {
+    const k = semilla % REALISTAS.length, figura = SkeletonUtils.clone(mallas[k].scene);
+    const { clips, velocidad } = animaciones[REALISTAS[k].startsWith("mujer") ? 0 : 1];
+    const escala = 0.98 + (semilla % 5) * 0.01;
+    figura.scale.setScalar(0.01 * escala); // vienen en centímetros
+    figura.rotation.y = Math.PI / 2; // miran a +z; aquí se anda hacia +x
+    const mezclador = new THREE.AnimationMixer(figura);
+    const [quieta, andar, sentada] = ["quieta", "andar", "sentada"].map((n) => {
+      const a = mezclador.clipAction(THREE.AnimationClip.findByName(clips, n)!);
+      a.play();
+      return a;
+    });
+    let sentado = false;
+    const posar = (recorrido: number, andando: boolean, _hablando: boolean, reloj: number) => {
+      const t = reloj + semilla * 1.3;
+      andar.weight = andando && !sentado ? 1 : 0;
+      quieta.weight = !andando && !sentado ? 1 : 0;
+      sentada.weight = sentado ? 1 : 0;
+      andar.time = (recorrido / (velocidad * escala)) % andar.getClip().duration;
+      quieta.time = t % quieta.getClip().duration;
+      sentada.time = t % sentada.getClip().duration;
+      mezclador.update(0);
+    };
+    posar(0, false, false, 0);
+    return { figura, posar, sentar: () => { sentado = true; posar(0, false, false, 0); } };
+  };
+}
+
+export async function cargarModelos(material: Material, conRealistas = false) {
   const cargador = new GLTFLoader(), base = "modelos/";
   const gente = await Promise.all(PERSONAS.map((n) => cargador.loadAsync(`${base}gente/${n}.glb`)));
   const coches = Object.fromEntries(await Promise.all(Object.entries(COCHES).map(async ([tipo, n]) => [tipo, await cargador.loadAsync(`${base}coches/${n}.glb`)]))) as Record<Tipo, GLTF>;
   const reserva = fabrica(material);
+  // Si faltan las realistas, quedan las sencillas.
+  const realista = conRealistas ? await cargarRealistas(cargador, base).catch((e) => (console.warn("Sin personas realistas:", e.message), null)) : null;
 
   function persona(ropa: string, semilla: number) {
+    if (realista) {
+      const r = realista(semilla), lejos = reserva.persona(ropa, semilla), grupo = new THREE.Group(), detalle = new THREE.Group(), simple = lejos.simple;
+      detalle.add(r.figura);
+      simple.visible = false;
+      grupo.add(detalle, simple);
+      grupo.userData.sentar = r.sentar;
+      return { grupo, detalle, simple, posar: r.posar };
+    }
     const modelo = gente[semilla % gente.length], figura = SkeletonUtils.clone(modelo.scene);
     const escala = (1.72 / ALTURA_MODELO) * (0.96 + (semilla % 5) * 0.02);
     const prenda = PRENDA[PERSONAS[semilla % gente.length]];
