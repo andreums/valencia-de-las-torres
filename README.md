@@ -37,6 +37,23 @@ A pie, «Ver foto real» abre Google Street View en el mismo punto y rumbo, en o
 
 Parámetros de URL: `?vista=pie&x=…&z=…&rumbo=…&municipio=06139`.
 
+## El agua que recuerda (aventura)
+
+Botón **«🕯️ El agua que recuerda»** o `?mision=1`. Al atardecer, el pilar ha dejado de correr: una vecina te da una foto y hay que seguir la atarjea Callejón del Pilar arriba, desatascar la rejilla y volver. **Los personajes, los diálogos, la atarjea, la rejilla y el incidente son ficticios**; el pilar y la calle son los del proyecto.
+
+| Acción | Teclado | Táctil | Mando |
+|---|---|---|---|
+| Hablar, mirar, limpiar | F | botón central | X |
+| Ver la foto | G | «📷 Foto» | RB |
+
+En ⚙: sensibilidad, reducir el balanceo, voz leída, sonido, empezar de nuevo y salir. El progreso se guarda en el navegador y se retoma al recargar. No se ofrece en el visor (sus avisos son de pantalla).
+
+Recursos provisionales: la «foto antigua» es una captura de la propia escena virada a sepia; atarjea, rejilla, hojas y macetas son geometría dibujada por código; agua, cigüeña y demás sonidos se sintetizan; la voz es la del navegador.
+
+## Calles alisadas
+
+El terreno del LiDAR (rejilla de 5 m) dejaba en las calles baches de más de un metro y peraltes de hasta el 52 %. Al cargar se suaviza bajo cada calle (`src/calzadas.ts`), sin tocar el cauce del arroyo. Es una corrección **aproximada**; `?llano=0` enseña el original.
+
 ## Descargar y preparar
 
 Paso a paso:

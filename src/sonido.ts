@@ -232,6 +232,46 @@ export function crearSonido() {
     voz(830, 430, 0.45, volumen, lado, 0.24, 1100);
   };
   const dormir = (si: boolean) => { if (ctx) void (si ? ctx.suspend() : ctx.resume()); };
+  /** Agua localizada: un chorro continuo con borboteo. `poner` fija volumen (0–1) y lado (-1 a 1). */
+  const chorro = (tono: number) => {
+    let g: GainNode | null = null, lado: StereoPannerNode | null = null;
+    return (volumen: number, panorama: number) => {
+      if (!ctx || ctx.state !== "running") return;
+      if (!g) {
+        if (volumen <= 0) return;
+        const b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        const f = ctx.createBufferSource(), filtro = ctx.createBiquadFilter(), borbotea = ctx.createOscillator(), vaiven = ctx.createGain();
+        f.buffer = b; f.loop = true;
+        filtro.type = "bandpass"; filtro.frequency.value = tono; filtro.Q.value = 1.6;
+        borbotea.frequency.value = 6 + tono / 400; vaiven.gain.value = tono * 0.35;
+        borbotea.connect(vaiven).connect(filtro.frequency);
+        g = ctx.createGain(); g.gain.value = 0; lado = ctx.createStereoPanner();
+        f.connect(filtro).connect(g).connect(lado).connect(salida!);
+        f.start(); borbotea.start();
+      }
+      g.gain.setTargetAtTime(volumen, ctx.currentTime, 0.25);
+      lado!.pan.setTargetAtTime(Math.max(-1, Math.min(1, panorama)), ctx.currentTime, 0.1);
+    };
+  };
+  /** La cigüeña machaca el ajo: castañeteo seco del pico. */
+  const crotorar = (volumen: number, lado: number) => {
+    if (callado()) return;
+    const panorama = ctx!.createStereoPanner();
+    panorama.pan.value = lado;
+    panorama.connect(salida!);
+    let t = ctx!.currentTime;
+    for (let i = 0; i < 22; i++) {
+      const f = ctx!.createBufferSource(), filtro = ctx!.createBiquadFilter(), g = ctx!.createGain();
+      f.buffer = ruido;
+      filtro.type = "bandpass"; filtro.frequency.value = 1500; filtro.Q.value = 4;
+      g.gain.setValueAtTime(volumen * Math.sin(Math.PI * (i + 1) / 23), t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+      f.connect(filtro).connect(g).connect(panorama);
+      f.start(t); f.stop(t + 0.035);
+      t += 0.11 - 0.05 * Math.sin(Math.PI * i / 22);
+    }
+  };
   /** Volumen eficaz de lo que está sonando (para las comprobaciones). */
   const nivel = () => {
     if (!analizador) return 0;
@@ -239,5 +279,5 @@ export function crearSonido() {
     analizador.getFloatTimeDomainData(d);
     return Math.sqrt(d.reduce((s, x) => s + x * x, 0) / d.length);
   };
-  return { trueno, campanadas, ladrar, maullar, activar, andar, cantar, ambiente, dormir, nivel, silenciar, estado };
+  return { chorro, crotorar, trueno, campanadas, ladrar, maullar, activar, andar, cantar, ambiente, dormir, nivel, silenciar, estado };
 }

@@ -36,6 +36,8 @@ import { crearCementerioYCampo, enAmpliacion, SIN_ARBOLES_NORTE } from "./cement
 import { ZONA_SILO, crearZonaSilo, sustituido, HUELLAS_SILO, SIN_ARBOLES_SILO } from "./zona-silo";
 import { crearGente } from "./gente";
 import { agrupar, recortarInstancias } from "./vr-grupos";
+import { crearAventura } from "./aventura.ts";
+import { suavizarCalles } from "./calzadas.ts";
 import { crearRecorrido, PARADAS_06139 } from "./recorrido";
 import { arbolesDeLaPiscina, crearPiscina } from "./piscina";
 import { crearFuente } from "./fuente";
@@ -120,6 +122,9 @@ async function iniciar() {
   // Capa de agua (opcional): trae además el terreno de los puntos que quedan fuera del casco.
   const agua: Agua = await pedir(`datos/${ine}/agua.json`).then((r) => r.json()).catch(() => ({ elementos: [], tramos: [] }));
   const casco = crearMuestreo(rej, cotas, escena.referencia.cotaBase);
+  // El LiDAR, a 5 m, deja baches y peraltes que las calles no tienen: se alisan (?llano=0 enseña el original).
+  if (ine === "06139" && q.get("llano") !== "0")
+    cotas.set(suavizarCalles(rej, cotas, escena.ejes, casco, escena.referencia.cotaBase, (x, z) => (enCauce(x, z, 4) ? 1 : enCauce(x, z, 9) ? 0.5 : 0)));
   const muestreos = [casco, ...agua.tramos.map((t) => crearMuestreo(t, new Float32Array(t.cotas), escena.referencia.cotaBase))];
   const cotaEn = (x: number, z: number) => {
     for (const m of muestreos) { const y = m(x, z); if (y !== null) return y; }
@@ -789,9 +794,12 @@ async function iniciar() {
   addEventListener("blur", () => teclas.clear());
   const lienzo = renderer.domElement;
   let arrastre: { id: number; x: number; y: number } | null = null;
+  let aventura: ReturnType<typeof crearAventura> | null = null; // «El agua que recuerda»
+  let vaiven = 0; // balanceo de la vista al andar, solo en la misión
   const mirar = (dx: number, dy: number) => {
-    pie.rumbo -= dx * 0.0035;
-    pie.inclina = Math.min(1.2, Math.max(-1.2, pie.inclina - dy * 0.0035));
+    const k = 0.0035 * (aventura?.sensibilidad ?? 1);
+    pie.rumbo -= dx * k;
+    pie.inclina = Math.min(1.2, Math.max(-1.2, pie.inclina - dy * k));
   };
   lienzo.addEventListener("pointerdown", (e) => { if (aPie || libre) { arrastre = { id: e.pointerId, x: e.clientX, y: e.clientY }; lienzo.setPointerCapture(e.pointerId); } });
   lienzo.addEventListener("pointermove", (e) => {
@@ -1371,6 +1379,13 @@ async function iniciar() {
     if (volando !== null) { if (p.nuevo(BOTON.a) || p.nuevo(BOTON.b)) parar(); return; }
     if (p.nuevo(BOTON.menu)) sinMenu();
     if (p.nuevo(BOTON.vista)) lienzoMapa.click();
+    if (aventura?.activa) { // en la misión: X actúa, RB enseña la foto; sin coche, vuelo ni relojes
+      if (p.nuevo(BOTON.x)) aventura.interactuar();
+      if (p.nuevo(BOTON.rb)) aventura.verFoto();
+      if (p.nuevo(BOTON.a)) brinco.saltar();
+      mirar(p.giroX * 750 * dt, p.giroY * 550 * dt);
+      return;
+    }
     if (p.nuevo(BOTON.y)) pulsar("conducir");
     if (p.nuevo(BOTON.arriba)) {
       const opciones = [...selectorTiempo.options].map((o) => o.value);
@@ -1475,11 +1490,12 @@ async function iniciar() {
       // Los ojos siguen la superficie pisada; el bordillo se suaviza, un salto a otra calle no.
       const bajo = pisable(pie.x, pie.z), meta = Math.max(suelo(pie.x, pie.z) + (bajo?.alza ?? 0), alturaPisable(pie.x, pie.z)) + ojos;
       const andado = Math.hypot(pie.x - camara.position.x, pie.z - camara.position.z);
-      const base = camara.position.y - brinco.alto; // sin el salto, para suavizar solo el suelo
+      const base = camara.position.y - brinco.alto - vaiven; // sin el salto ni el balanceo, para suavizar solo el suelo
       if (teclas.has("Space") && !libre) brinco.saltar();
       const y = andado < 2 && Math.abs(meta - base) < 0.6 ? base + (meta - base) * Math.min(1, dt * 12) : meta;
       sonido.andar(andado, bajo?.firme ?? (calleEn(escena.ejes, pie.x, pie.z, 0.5) ? "calzada" : "tierra"));
-      camara.position.set(pie.x, y + brinco.avanzar(dt), pie.z);
+      vaiven = aventura?.balanceo(andado) ?? 0;
+      camara.position.set(pie.x, y + brinco.avanzar(dt) + vaiven, pie.z);
       camara.rotation.set(pie.inclina, pie.rumbo, 0, "YXZ");
       $("estado").textContent = "";
       const via = calleEn(escena.ejes, pie.x, pie.z);
@@ -1520,6 +1536,7 @@ async function iniciar() {
     trafico?.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, enVR ? vr.alcance : undefined, miHueco());
     gente?.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, enVR ? vr.alcance : undefined, miHueco());
     alpacas?.actualizar(dt);
+    if (!enVR) aventura?.actualizar(q.has("pausa") ? 0 : dt);
     cielo.position.copy(vista.position);
     tiempo.actualizar(q.has("pausa") ? 0 : dt, vista.position.y - suelo(vista.position.x, vista.position.z));
     andarReloj();
@@ -1578,7 +1595,28 @@ async function iniciar() {
   sombras?.moviles([trafico?.grupo, gente?.grupo, hitos?.vida.grupo, miCoche.grupo, alpacas?.grupo, vecindario?.grupo].filter((g): g is THREE.Group => !!g));
   // Acceso para las pruebas automáticas.
   autoRecorrido();
-  Object.assign(window, { replica: { vecindario, mundo, despegar, aterrizar, piso, subida, camara, volar, parar, irA: (t: number) => (volando = t), vuelo, geometria, apoyos, pisable, sonido, calle, arboles, irAAgua, agua, irAVia, bajarCercaDe, ocupado, pie, mover, cotaEn, get paredes() { return paredes; }, ambienteVivo, trigo, escena, renderer, balcones, vr, lotes, trafico, gente } });
+  // «El agua que recuerda». En el visor no se ofrece: sus avisos son de pantalla.
+  if (ine === "06139" && modelos && !esQuest) {
+    const chorros: THREE.Object3D[] = [];
+    capaAgua.grupo.traverse((o) => { if (o.userData.chorro) chorros.push(o); });
+    aventura = crearAventura({
+      mundo, renderer, mat, suelo, pisado: alturaPisable, ocupado, persona: modelos.persona, pie, chorros, torre: TORRE, sonido,
+      moviles: () => [trafico?.grupo, gente?.grupo, hitos?.vida.grupo, miCoche.grupo, alpacas?.grupo, vecindario?.grupo],
+      aPie: () => { parar(); cerrarRecorrido(); if (libre || !aPie) modo(true); else alCambiarModo(); },
+      saltar: () => { destino = null; vaiven = 0; camara.position.set(pie.x, Math.max(suelo(pie.x, pie.z), alturaPisable(pie.x, pie.z)) + ojos, pie.z); },
+      hora: () => horaActual, ponerHora: fijarHora,
+      fecha: () => calendario.value, ponerFecha: (f) => { calendario.value = f; repintarHora(); },
+      tiempo: () => selectorTiempo.value, ponerTiempo: (t) => fijarTiempo(t as Tiempo, true),
+      silenciar: () => $("sonido").click(),
+    });
+    const boton = $<HTMLButtonElement>("aventura");
+    boton.hidden = false;
+    boton.onclick = () => { boton.blur(); aventura!.entrar(); };
+    // Una partida a medias se retoma sola, salvo que el enlace pida un sitio o un modo concreto.
+    const enlaceConcreto = ["vista", "x", "z", "recorrido", "coche", "d", "vr", "captura"].some((k) => q.has(k));
+    if (q.get("mision") === "1" || (aventura.pendiente && !enlaceConcreto)) aventura.entrar();
+  }
+  Object.assign(window, { replica: { aventura, vecindario, mundo, despegar, aterrizar, piso, subida, camara, volar, parar, irA: (t: number) => (volando = t), vuelo, geometria, apoyos, pisable, sonido, calle, arboles, irAAgua, agua, irAVia, bajarCercaDe, ocupado, pie, mover, cotaEn, get paredes() { return paredes; }, ambienteVivo, trigo, escena, renderer, balcones, vr, lotes, trafico, gente } });
 }
 
 // Cuánto se lleva descargado, para que se vea que avanza.

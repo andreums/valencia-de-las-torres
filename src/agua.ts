@@ -46,7 +46,7 @@ export function crearAgua(elementos: ElementoAgua[], suelo: (x: number, z: numbe
       poner(new THREE.CylinderGeometry(0.17, 0.17, 0.56, 16, 1, false, 0, Math.PI).rotateZ(Math.PI / 2), cal, frente, abajo + 1.89, 0);
       for (const v of [-0.22, 0.22]) {
         poner(new THREE.CylinderGeometry(0.035, 0.035, 0.34, 8).rotateZ(Math.PI / 2), hierro, frente - 0.4, arriba + 0.1, v);
-        poner(new THREE.CylinderGeometry(0.012, 0.02, 0.22, 6), lamina, frente - 0.57, arriba - 0.02, v);
+        poner(new THREE.CylinderGeometry(0.012, 0.02, 0.22, 6), lamina, frente - 0.57, arriba - 0.02, v).userData.chorro = true;
       }
       const esquinas = [[-A / 2, -L / 2], [A / 2 + 0.3, -L / 2], [A / 2 + 0.3, L / 2], [-A / 2, L / 2]].map(([u, v]) => aMundo(u, v));
       esquinas.forEach((p, i) => paredes.push([...p, ...esquinas[(i + 1) % 4]]));
