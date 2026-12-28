@@ -183,6 +183,7 @@ export function crearAdornos(lista: Adorno[], tubos: Tubo[], material: (color: s
     });
     grupo.add(malla);
   }
+  grupo.userData.chimeneas = lista.filter((a) => a.tipo === "chimenea").map((a) => new THREE.Vector3(a.en[0], a.en[1] + 0.9, a.en[2]));
   if (tubos.length) { // canalones y bajantes: un cilindro de largo 1, estirado entre sus extremos
     const malla = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 8), material("#9aa0a6"), tubos.length);
     const arriba = new THREE.Vector3(0, 1, 0), de = new THREE.Vector3(), a = new THREE.Vector3();

@@ -77,6 +77,19 @@ export function fabrica(material: Material) {
       });
     };
     posar(0, false, false, 0);
+    /** Sentado en una silla de 45 cm: muslos al frente, espinillas abajo y manos sobre las piernas. */
+    const sentar = () => {
+      const cadera = 0.52;
+      for (const p of patas) {
+        p.cadera.position.y = cadera;
+        p.cadera.rotation.z = Math.PI / 2;
+        p.rodilla.rotation.z = -Math.PI / 2;
+        p.tobillo.rotation.z = 0;
+      }
+      cuerpo.position.y = cadera - MARCHA.cadera;
+      for (const b of brazos) { b.hombro.rotation.z = 0.35; b.codo.rotation.z = 0.85; }
+    };
+    g.userData.sentar = sentar; // solo la figura sencilla sabe sentarse
     return { grupo: g, detalle, simple, posar };
   }
 

@@ -167,7 +167,7 @@ export function iglesia(base: number, y: number, suelo: (x: number, z: number) =
       for (const [ancho, alto, desde] of [[1.05, 2.5, 11], [1, 1.5, 14.2]])
         poner("hueco", vano(ancho, alto).translate(x, h(desde), (torre.lado + 0.15) / 2 + 0.03).rotateY((k * Math.PI) / 2).translate(torre.u, 0, torre.v));
 
-  // --- Plaza, según las fotos: murete blanco con verja y dos pilares, cruz, banco y un ciprés (sin colisión) ---
+  // --- Plaza, según las fotos: murete blanco con verja y dos pilares, cruz, banco y dos cipreses (sin colisión) ---
   const cota = (u: number, v: number) => suelo(ORIGEN.x + u * Math.cos(GIRO) + v * Math.sin(GIRO), ORIGEN.z - u * Math.sin(GIRO) + v * Math.cos(GIRO));
   /** Caja apoyada en el terreno bajo su centro. */
   const apoyada = (m: Material, u: number, v: number, ancho: number, fondo: number, desde: number, alto: number) => {
@@ -187,19 +187,24 @@ export function iglesia(base: number, y: number, suelo: (x: number, z: number) =
     apoyada("blanco", PUERTA + lado, VERJA, 0.75, 0.75, 2.4, 0.15);
   }
   // cruz de piedra sobre pedestal con placa oscura
-  apoyada("piedra", -11.6, 13.7, 2, 1, -0.2, 0.45);
-  apoyada("hierro", -11.6, 13.7, 1.2, 0.65, 0.25, 1.15);
-  apoyada("piedra", -11.6, 13.7, 0.7, 0.55, 1.4, 0.2);
-  apoyada("piedra", -11.6, 13.7, 0.24, 0.2, 1.6, 1.9);
-  apoyada("piedra", -11.6, 13.7, 1.15, 0.2, 2.75, 0.24);
+  apoyada("piedra", -14.9, 13.7, 2, 1, -0.2, 0.45);
+  apoyada("hierro", -14.9, 13.7, 1.2, 0.65, 0.25, 1.15);
+  apoyada("piedra", -14.9, 13.7, 0.7, 0.55, 1.4, 0.2);
+  apoyada("piedra", -14.9, 13.7, 0.24, 0.2, 1.6, 1.9);
+  apoyada("piedra", -14.9, 13.7, 1.15, 0.2, 2.75, 0.24);
   // banco de forja
-  apoyada("hierro", -15.2, 13.3, 2, 0.5, 0.42, 0.07);
+  apoyada("hierro", -16.8, 13.3, 2, 0.5, 0.42, 0.07);
   apoyada("hierro", -15.2, 13.07, 2, 0.07, 0.6, 0.35);
-  for (const u of [-16.15, -14.25]) apoyada("hierro", u, 13.3, 0.07, 0.5, 0, 0.62);
+  for (const u of [-17.65, -15.95]) apoyada("hierro", u, 13.3, 0.07, 0.5, 0, 0.62);
   // ciprés
   const s = cota(-18.6, 11.2);
   poner("madera", new THREE.CylinderGeometry(0.2, 0.25, 1.6, 8).translate(-18.6, s + 0.8, 11.2));
   poner("cipres", new THREE.CylinderGeometry(1.5, 1.9, 4, 12).translate(-18.6, s + 3.4, 11.2));
   poner("cipres", new THREE.ConeGeometry(1.5, 5, 12).translate(-18.6, s + 7.9, 11.2));
+  // el segundo, más alto, junto al arranque de la fachada (Street View, septiembre de 2025)
+  const s2 = cota(-13.6, 10.9);
+  poner("madera", new THREE.CylinderGeometry(0.18, 0.22, 1.4, 8).translate(-13.6, s2 + 0.7, 10.9));
+  poner("cipres", new THREE.CylinderGeometry(1.15, 1.35, 6, 12).translate(-13.6, s2 + 4.3, 10.9));
+  poner("cipres", new THREE.ConeGeometry(1.15, 5.5, 12).translate(-13.6, s2 + 10, 10.9));
   return piezas;
 }

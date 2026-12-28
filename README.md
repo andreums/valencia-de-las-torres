@@ -550,6 +550,17 @@ Todo generado por código; **es ambientación, no datos**.
 - **Colinas** (`src/relieve.ts`): horizonte y encinas inventados alrededor del terreno real; no son el relieve de los alrededores.
 - **Relieve del campo** (`src/relieve.ts`): junto a la cámara, surcos y terrones desplazados en la geometría, piedras y matas secas. Solo en campo abierto, lejos de casas y caminos. En las Quest no se dibuja el desplazamiento, solo las piedras. `?relieve=0` lo quita junto con las colinas.
 
+## Vida en la calle
+
+Todo **inventado**, según la fecha y la hora (`src/vecindario.ts`); `?vecinos=0` lo quita.
+
+- Vecinos sentados a la puerta: de mayo a septiembre, desde las 19:30.
+- Gente en la terraza del Bar Sol: mediodía y tarde-noche (en invierno, menos y solo de día).
+- Perros y gatos, con ladridos y maullidos sintéticos.
+- Humo en las chimeneas de noviembre a marzo.
+
+Con lluvia, la gente y los animales se recogen.
+
 ## Sombras, sol según la fecha y campanas
 
 - **Sol** (`src/sol.ts`): posición calculada para la fecha elegida (hoy por defecto, o `?fecha=2026-06-21`) y la hora oficial de la península, con cambio de verano. Se comprueba en `pruebas/probar-sol.ts`.

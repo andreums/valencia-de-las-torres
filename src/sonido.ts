@@ -14,7 +14,7 @@ const TIMBRE: Record<Firme, { frecuencia: number; tipo: BiquadFilterType; volume
 export function crearSonido() {
   let analizador: AnalyserNode | null = null, fondo: ReturnType<typeof crearFondo> | null = null, lejano = 2, grillo = 0, arrullo = 9;
   let ctx: AudioContext | null = null, salida: GainNode | null = null, ruido: AudioBuffer | null = null, acumulado = 0, pie = 0;
-  const estado = { lluvia: 0, silencio: false, cantos: 0, campanadas: 0, pasos: 0, motores: 0, ultimo: "" as Firme | "" };
+  const estado = { lluvia: 0, silencio: false, cantos: 0, campanadas: 0, ladridos: 0, pasos: 0, motores: 0, ultimo: "" as Firme | "" };
   const activar = () => {
     if (!ctx) {
       ctx = new AudioContext();
@@ -205,6 +205,32 @@ export function crearSonido() {
       }
     }
   };
+  /** Un tono que se desliza por un filtro: lo justo para un ladrido o un maullido. */
+  const voz = (desde: number, hasta: number, dura: number, volumen: number, lado: number, cuando: number, filtro: number) => {
+    const panorama = ctx!.createStereoPanner(), o = ctx!.createOscillator(), f = ctx!.createBiquadFilter(), g = ctx!.createGain(), t = ctx!.currentTime + cuando;
+    panorama.pan.value = lado;
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(desde, t);
+    o.frequency.exponentialRampToValueAtTime(hasta, t + dura);
+    f.type = "bandpass"; f.frequency.value = filtro; f.Q.value = 2;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(volumen, t + dura * 0.2);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
+    o.connect(f).connect(g).connect(panorama).connect(salida!);
+    o.start(t); o.stop(t + dura + 0.02);
+  };
+  const callado = () => !ctx || ctx.state !== "running" || estado.silencio;
+  const ladrar = (volumen: number, lado: number) => {
+    if (callado()) return;
+    estado.ladridos++;
+    const tono = 380 + Math.random() * 220;
+    for (let i = 0; i < 2 + Math.floor(Math.random() * 2); i++) voz(tono, tono * 0.55, 0.13, volumen, lado, i * 0.28, 750);
+  };
+  const maullar = (volumen: number, lado: number) => {
+    if (callado()) return;
+    voz(520, 830, 0.25, volumen, lado, 0, 1100);
+    voz(830, 430, 0.45, volumen, lado, 0.24, 1100);
+  };
   const dormir = (si: boolean) => { if (ctx) void (si ? ctx.suspend() : ctx.resume()); };
   /** Volumen eficaz de lo que está sonando (para las comprobaciones). */
   const nivel = () => {
@@ -213,5 +239,5 @@ export function crearSonido() {
     analizador.getFloatTimeDomainData(d);
     return Math.sqrt(d.reduce((s, x) => s + x * x, 0) / d.length);
   };
-  return { trueno, campanadas, activar, andar, cantar, ambiente, dormir, nivel, silenciar, estado };
+  return { trueno, campanadas, ladrar, maullar, activar, andar, cantar, ambiente, dormir, nivel, silenciar, estado };
 }

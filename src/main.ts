@@ -60,6 +60,7 @@ import { aplicarDetalle } from "./detalle";
 import { crearNoche } from "./noche";
 import { IGLESIA, TORRE, iglesia, materiales, type Material } from "./iglesia";
 import { crearSombras } from "./sombras";
+import { crearVecindario } from "./vecindario";
 import { crearVuelo, type Parada } from "./vuelo";
 import { texturaFirme, texturasFachada } from "./fachadas";
 import { aGrados, apoyo, calleEn, crearMuestreo, NODATA, murosDe, portalEn, type Rejilla } from "./terreno";
@@ -1273,7 +1274,7 @@ async function iniciar() {
       arbolesDe = arboles.visibles;
       fijosCerca = rejillaSolidos([...muebles, ...arboles.visibles.filter((a) => !a.id.includes("matorral")).map((a) => ({ x: a.x!, z: a.z!, r: 0.2 }))]);
     }
-    const ocupantes: Ocupante[] = [...(hitos?.vida.solidos() ?? []), ...(gente?.solidos() ?? []), ...(trafico?.solidos() ?? [])];
+    const ocupantes: Ocupante[] = [...(hitos?.vida.solidos() ?? []), ...(gente?.solidos() ?? []), ...(trafico?.solidos() ?? []), ...(vecindario?.solidos() ?? [])];
     const moviles = ocupantes
       .filter(({ o }) => Math.abs(o.position.x - x) < 14 && Math.abs(o.position.z - z) < 14)
       .flatMap(({ o, tipo }) => cuerpo(o, tipo));
@@ -1457,6 +1458,15 @@ async function iniciar() {
     cielo.position.copy(vista.position);
     tiempo.actualizar(q.has("pausa") ? 0 : dt, vista.position.y - suelo(vista.position.x, vista.position.z));
     andarReloj();
+    if (vecindario) {
+      const e = vista.matrixWorld.elements;
+      vecindario.actualizar(q.has("pausa") ? 0 : dt, {
+        mes: Number((calendario.value || fechaDeHoy).slice(5, 7)), hora: horaActual, lluvia: clima.lluvia.value,
+        noche: cielo.material.uniforms.noche.value, ojo: vista.position, derecha: [e[0], e[2]],
+        visitante: enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null,
+        viento: [Math.sin(rumboViento) * 0.5, -Math.cos(rumboViento) * 0.5], altoPx: renderer.domElement.height,
+      });
+    }
     if (sombras) { // a pie, alrededor del visitante; desde el aire, alrededor de lo que se mira y más amplio
       const desdeArriba = !enVR && !aPie && !libre && volando === null, c = desdeArriba ? orbita.target : vista.position;
       const alcance = (desdeArriba ? camara.position.distanceTo(orbita.target) * 0.7 : (vista.position.y - suelo(vista.position.x, vista.position.z)) * 1.5);
@@ -1492,9 +1502,17 @@ async function iniciar() {
     renderer.render(mundo, enVR ? vr.camara : camara);
     if (rayos && !enVR) rayos.dibujar(camara, cielo.material.uniforms.sol.value, 0.6 * (1 - clima.cubierto.value) * (1 - cielo.material.uniforms.noche.value));
   });
-  sombras?.moviles([trafico?.grupo, gente?.grupo, hitos?.vida.grupo, miCoche.grupo, alpacas?.grupo].filter((g): g is THREE.Group => !!g));
+  // Vida en la calle según la fecha y la hora; ?vecinos=0 la quita.
+  const chimeneas: THREE.Vector3[] = [];
+  for (const m of obras.envolvente.mallas) m.traverse((h) => chimeneas.push(...(h.userData.chimeneas ?? [])));
+  const vecindario = ine === "06139" && q.get("vecinos") !== "0" ? crearVecindario({
+    ejes: escena.ejes, plantas: escena.envolventes.flatMap((c) => c.niveles[0].map((pol) => pol[0])), chimeneas,
+    suelo, altura: alturaPisable, material: mat, ligero: esQuest, ladrar: sonido.ladrar, maullar: sonido.maullar,
+  }) : null;
+  if (vecindario) mundo.add(vecindario.grupo);
+  sombras?.moviles([trafico?.grupo, gente?.grupo, hitos?.vida.grupo, miCoche.grupo, alpacas?.grupo, vecindario?.grupo].filter((g): g is THREE.Group => !!g));
   // Acceso para las pruebas automáticas.
-  Object.assign(window, { replica: { mundo, despegar, aterrizar, piso, subida, camara, volar, parar, irA: (t: number) => (volando = t), vuelo, geometria, apoyos, pisable, sonido, calle, arboles, irAAgua, agua, irAVia, bajarCercaDe, ocupado, pie, mover, cotaEn, get paredes() { return paredes; }, ambienteVivo, trigo, escena, renderer, balcones, vr, lotes, trafico, gente } });
+  Object.assign(window, { replica: { vecindario, mundo, despegar, aterrizar, piso, subida, camara, volar, parar, irA: (t: number) => (volando = t), vuelo, geometria, apoyos, pisable, sonido, calle, arboles, irAAgua, agua, irAVia, bajarCercaDe, ocupado, pie, mover, cotaEn, get paredes() { return paredes; }, ambienteVivo, trigo, escena, renderer, balcones, vr, lotes, trafico, gente } });
 }
 
 // Cuánto se lleva descargado, para que se vea que avanza.
