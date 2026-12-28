@@ -254,6 +254,25 @@ export function crearSonido() {
       lado!.pan.setTargetAtTime(Math.max(-1, Math.min(1, panorama)), ctx.currentTime, 0.1);
     };
   };
+  /** Cencerro: dos o tres golpes de chapa, cortos e inarmónicos. */
+  const cencerro = (volumen: number, lado: number) => {
+    if (callado()) return;
+    const panorama = ctx!.createStereoPanner();
+    panorama.pan.value = Math.max(-1, Math.min(1, lado));
+    panorama.connect(salida!);
+    for (let golpe = 0; golpe < 3; golpe++) {
+      const t = ctx!.currentTime + golpe * 0.19 + Math.random() * 0.04;
+      for (const [hz, fuerza] of [[540, 0.5], [803, 0.35], [1310, 0.2]]) {
+        const o = ctx!.createOscillator(), g = ctx!.createGain();
+        o.type = "square";
+        o.frequency.value = hz * (0.99 + Math.random() * 0.02);
+        g.gain.setValueAtTime(Math.max(0.0002, volumen * fuerza * (golpe ? 0.6 : 1)), t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        o.connect(g).connect(panorama);
+        o.start(t); o.stop(t + 0.24);
+      }
+    }
+  };
   /** La cigüeña machaca el ajo: castañeteo seco del pico. */
   const crotorar = (volumen: number, lado: number) => {
     if (callado()) return;
@@ -279,5 +298,5 @@ export function crearSonido() {
     analizador.getFloatTimeDomainData(d);
     return Math.sqrt(d.reduce((s, x) => s + x * x, 0) / d.length);
   };
-  return { chorro, crotorar, trueno, campanadas, ladrar, maullar, activar, andar, cantar, ambiente, dormir, nivel, silenciar, estado };
+  return { cencerro, chorro, crotorar, trueno, campanadas, ladrar, maullar, activar, andar, cantar, ambiente, dormir, nivel, silenciar, estado };
 }

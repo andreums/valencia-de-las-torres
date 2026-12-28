@@ -1,5 +1,5 @@
 // Estados de «El agua que recuerda»: cualquier orden, repeticiones, guardado y recarga.
-import { abierta, detalle, examinar, fase, hablar, leer, nueva, rejilla, PUNADOS, type Partida } from "../src/mision.ts";
+import { abierta, detalle, examinar, fase, hablar, leer, nueva, rejilla, PUNADOS, type Partida } from "../src/misiones/agua-estado.ts";
 
 let fallos = 0;
 const comprobar = (nombre: string, ok: boolean) => { console.log(`${ok ? "OK   " : "FALLO"} ${nombre}`); if (!ok) fallos++; };

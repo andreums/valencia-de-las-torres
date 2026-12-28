@@ -1,51 +1,15 @@
-/** «El agua que recuerda»: la escena, la interfaz y el sonido de la misión. Los estados están en `mision.ts`.
- *  La atarjea, la rejilla, la vecina y el incidente son FICTICIOS; el pilar y el Callejón del Pilar son los del proyecto.
- *  Todo va en un grupo propio, fuera de los lotes: sin misión, el paseo libre no cambia. */
+/** «El agua que recuerda»: la escena de la misión. Los estados están en `agua-estado.ts`.
+ *  La atarjea, la rejilla, la vecina y el incidente son FICTICIOS; el pilar y el Callejón del Pilar son los del proyecto. */
 import * as THREE from "three";
-import { abierta, detalle, examinar, fase, hablar, leer, nueva, rejilla, OBJETIVO, PUNADOS, type Fase, type Partida } from "./mision.ts";
+import { abierta, detalle, examinar, fase, hablar, leer, nueva, rejilla, OBJETIVO, PUNADOS, type Fase, type Partida as Estados } from "./agua-estado.ts";
+import type { Accion, Contexto, Mision, Partida } from "./tipos.ts";
 
 type P = [number, number];
-type Material = (color: string, extra?: THREE.MeshStandardMaterialParameters) => THREE.MeshStandardMaterial;
-interface Persona {
-  grupo: THREE.Group; detalle: THREE.Group; simple: THREE.Object3D;
-  posar: (recorrido: number, andando: boolean, hablando: boolean, reloj: number) => void;
-}
-export interface Entorno {
-  mundo: THREE.Scene; renderer: THREE.WebGLRenderer; mat: Material;
-  suelo: (x: number, z: number) => number;
-  pisado: (x: number, z: number) => number;
-  ocupado: (x: number, z: number) => boolean;
-  persona: (ropa: string, semilla: number) => Persona;
-  pie: { x: number; z: number; rumbo: number; inclina: number };
-  /** Pone la vista a pie (y deja el coche o el vuelo). */
-  aPie: () => void;
-  /** Coloca ya la cámara en `pie`, sin suavizar. */
-  saltar: () => void;
-  hora: () => number; ponerHora: (h: number) => void;
-  fecha: () => string; ponerFecha: (f: string) => void;
-  tiempo: () => string; ponerTiempo: (t: string) => void;
-  sonido: {
-    activar: () => void; estado: { silencio: boolean };
-    chorro: (tono: number) => (volumen: number, lado: number) => void;
-    crotorar: (volumen: number, lado: number) => void;
-  };
-  silenciar: () => void;
-  torre: { x: number; z: number };
-  /** Chorros de los caños del pilar. */
-  chorros: THREE.Object3D[];
-  /** Gente y vehículos: se esconden al hacer la foto antigua. */
-  moviles: () => (THREE.Object3D | undefined)[];
-}
 
-const CLAVE = "vt-agua", CLAVE_AJUSTES = "vt-agua-ajustes";
-const FECHA = "2026-09-20";
 const HORAS: Record<Fase, number> = { llegada: 18.75, seguir: 19.1, volver: 19.6, libre: 19.75 };
 const SALIDA = { x: -3483, z: 4249.5, rumbo: -1.68 };
 /** Del pilar a la rejilla, por el eje del Callejón del Pilar (el agua baja en sentido contrario). */
 const EJE: P[] = [[-3467.3, 4254.6], [-3461.8, 4263.1], [-3445.8, 4271.8], [-3428.4, 4278.8], [-3413.3, 4284], [-3391.6, 4288.8], [-3373, 4293.2], [-3364.2, 4294.2]];
-
-const guardar = (clave: string, valor: unknown) => { try { localStorage.setItem(clave, JSON.stringify(valor)); } catch { /* sin almacén: no se guarda */ } };
-const traer = (clave: string) => { try { return localStorage.getItem(clave); } catch { return null; } };
 
 function lienzo(lado: number, pintar: (g: CanvasRenderingContext2D, azar: () => number) => void) {
   const c = document.createElement("canvas");
@@ -58,36 +22,9 @@ function lienzo(lado: number, pintar: (g: CanvasRenderingContext2D, azar: () => 
   return t;
 }
 
-const CSS = `
-body.mision > *:not(canvas):not(#joystick):not(#correr):not(.mis):not(#cargando){display:none!important}
-.mis{position:fixed;z-index:6;font-family:system-ui,sans-serif;color:#fdf8ee}
-.mis[hidden],body.mision #minimapa{display:none!important}
-.mis button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:9px 16px;background:#fdf8ee;color:#2a2118}
-#mis-objetivo{top:max(10px,env(safe-area-inset-top));left:10px;max-width:min(360px,calc(100vw - 130px));background:rgba(30,22,14,.72);padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.35}
-#mis-botones{top:max(10px,env(safe-area-inset-top));right:10px;display:flex;gap:6px}
-#mis-botones button{padding:8px 12px;background:rgba(30,22,14,.72);color:#fdf8ee}
-#mis-accion{left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);white-space:nowrap}
-#mis-accion button{font-size:16px;padding:12px 20px;box-shadow:0 3px 14px rgba(0,0,0,.35)}
-#mis-subs{left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 214px);transform:translateX(-50%);width:min(620px,calc(100vw - 24px));text-align:center;font-size:17px;line-height:1.4;cursor:pointer}
-#mis-subs span{background:rgba(20,14,8,.78);padding:4px 10px;border-radius:8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-@media (pointer:fine){#mis-accion{bottom:40px}#mis-subs{bottom:104px}}
-@media (max-width:600px){#mis-objetivo{max-width:calc(100vw - 160px)}#mis-accion{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 226px)}#mis-subs{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 290px);font-size:15px}}
-#mis-panel{right:10px;top:62px;width:240px;background:rgba(30,22,14,.92);padding:12px;border-radius:14px;font-size:14px;display:flex;flex-direction:column;gap:10px}
-#mis-panel label{display:flex;gap:8px;align-items:center;justify-content:space-between}
-#mis-foto{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(15,10,6,.72);padding:16px}
-#mis-foto img{max-width:min(720px,100%);max-height:66vh;border:12px solid #f3ecdc;border-bottom-width:34px;box-shadow:0 8px 30px rgba(0,0,0,.5);transform:rotate(-1deg)}
-#mis-foto p{margin:0;text-align:center;max-width:560px}
-`;
-
-export function crearAventura(o: Entorno) {
-  const { mundo, mat, suelo } = o;
-  const grupo = new THREE.Group();
-  grupo.visible = false;
-  mundo.add(grupo);
-  const guardada = leer(traer(CLAVE));
-  let partida: Partida = guardada ?? { ...nueva(), activa: false };
-  let activa = false;
-
+function crear(o: Contexto): Partida {
+  const { grupo, mat } = o;
+  let partida: Estados = nueva();
   // --- Trazado: muestras cada metro a lo largo del eje, y la atarjea un poco al sur. ---
   const tramos: { a: P; b: P; s: number; l: number }[] = [];
   let total = 0;
@@ -283,125 +220,22 @@ export function crearAventura(o: Entorno) {
   vecina.detalle.visible = true;
   grupo.add(vecina.grupo);
   let sVecina = 0, andados = 0, reloj = 0, hablando = 0;
+  const decir = (...lineas: string[]) => { hablando = lineas[0].startsWith("Candela:") ? reloj + 4 : 0; o.decir(...lineas); };
 
-  // --- Interfaz. ---
-  const estilo = document.createElement("style");
-  estilo.textContent = CSS;
-  document.head.append(estilo);
-  const el = <K extends keyof HTMLElementTagNameMap>(tipo: K, id: string, padre: HTMLElement = document.body) => {
-    const e = document.createElement(tipo);
-    e.id = id;
-    if (padre === document.body) e.className = "mis";
-    padre.append(e);
-    return e;
-  };
-  const boton = (texto: string, padre: HTMLElement, accion: () => void, etiqueta?: string) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = texto;
-    if (etiqueta) b.setAttribute("aria-label", etiqueta);
-    b.onclick = () => { b.blur(); accion(); };
-    padre.append(b);
-    return b;
-  };
-  const objetivo = el("div", "mis-objetivo"), arriba = el("div", "mis-botones"), accion = el("div", "mis-accion"), subs = el("div", "mis-subs");
-  const panel = el("div", "mis-panel"), marcoFoto = el("div", "mis-foto");
-  subs.setAttribute("aria-live", "polite");
-  const bAccion = boton("", accion, () => interactuar());
-  const bFoto = boton("📷 Foto", arriba, () => verFoto());
-  boton("⚙", arriba, () => { panel.hidden = !panel.hidden; }, "Ajustes de la misión");
-
-  let ajustes = { sensibilidad: 1, sinBalanceo: matchMedia("(prefers-reduced-motion: reduce)").matches, voz: true };
-  try { ajustes = { ...ajustes, ...JSON.parse(traer(CLAVE_AJUSTES) ?? "{}") }; } catch { /* ajustes estropeados: los de fábrica */ }
-  if (!(ajustes.sensibilidad >= 0.3 && ajustes.sensibilidad <= 2.5)) ajustes.sensibilidad = 1;
-  const fila = (texto: string, atributos: Record<string, unknown>, cambiar: (i: HTMLInputElement) => void) => {
-    const l = document.createElement("label"), i = Object.assign(document.createElement("input"), atributos);
-    i.oninput = () => { cambiar(i); guardar(CLAVE_AJUSTES, ajustes); };
-    l.append(texto, i);
-    panel.append(l);
-  };
-  fila("Sensibilidad", { type: "range", min: "0.3", max: "2.5", step: "0.1", value: String(ajustes.sensibilidad) }, (i) => (ajustes.sensibilidad = Number(i.value)));
-  fila("Reducir balanceo", { type: "checkbox", checked: ajustes.sinBalanceo }, (i) => (ajustes.sinBalanceo = i.checked));
-  fila("Voz leída", { type: "checkbox", checked: ajustes.voz }, (i) => { ajustes.voz = i.checked; window.speechSynthesis?.cancel(); });
-  boton("🔊 Sonido sí/no", panel, () => { o.silenciar(); if (o.sonido.estado.silencio) window.speechSynthesis?.cancel(); });
-  let seguro = 0;
-  const bReiniciar = boton("↺ Empezar de nuevo", panel, () => {
-    if (performance.now() - seguro > 4000) { seguro = performance.now(); bReiniciar.textContent = "Pulsa otra vez para borrar"; return; }
-    seguro = 0;
-    bReiniciar.textContent = "↺ Empezar de nuevo";
-    partida = nueva();
-    imagen = "";
-    preparar();
-  });
-  boton("✕ Salir de la misión", panel, () => salir());
-  const imgFoto = document.createElement("img"), pie2 = document.createElement("p");
-  imgFoto.alt = "Fotografía antigua: la calle con el agua corriendo por la atarjea, las puertas verdes y la tapia con remate de teja";
-  pie2.textContent = "«El agua bajaba por aquí.» Busca las puertas (son verdes) y la tapia con remate de teja. (Recreación: no es una fotografía histórica.)";
-  marcoFoto.append(imgFoto, pie2);
-  boton("Cerrar", marcoFoto, () => { marcoFoto.hidden = true; subs.style.visibility = ""; });
-  for (const e of [objetivo, arriba, accion, subs, panel, marcoFoto]) e.hidden = true;
-
-  // --- Subtítulos, con lectura opcional. ---
-  let cola: string[] = [], hasta = 0;
-  const siguiente = () => {
-    const t = cola.shift();
-    subs.hidden = !t;
-    if (!t) return;
-    const span = document.createElement("span");
-    span.textContent = t;
-    subs.replaceChildren(span);
-    hasta = reloj + Math.max(3, t.length * 0.065);
-    hablando = t.startsWith("Candela:") ? hasta : 0;
-    if (ajustes.voz && !o.sonido.estado.silencio && window.speechSynthesis && !t.startsWith("(")) {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t.replace(/^Candela: /, ""));
-      u.lang = "es-ES";
-      speechSynthesis.speak(u);
-    }
-  };
-  const decir = (...lineas: string[]) => { cola = lineas; siguiente(); };
-  subs.onclick = siguiente;
-
-  // --- La foto antigua: una captura de la propia escena, virada a sepia. ---
   let imagen = "";
-  const fotografiar = () => {
-    const r = o.renderer, fuera = o.moviles().filter((g): g is THREE.Object3D => !!g && g.visible);
-    for (const g of fuera) g.visible = false;
-    const estaba = { agua: agua.visible, hojas: punados.map((h) => h.visible), vecina: vecina.grupo.visible, rango: agua.geometry.drawRange.count };
+  /** La foto antigua: con el agua corriendo por la atarjea y sin la vecina. */
+  const foto = () => {
+    if (imagen) return imagen;
+    const estaba = { agua: agua.visible, vecina: vecina.grupo.visible, rango: agua.geometry.drawRange.count };
     agua.visible = true;
     agua.geometry.setDrawRange(0, Infinity);
     vecina.grupo.visible = false;
-    const c = document.createElement("canvas");
-    c.width = 720; c.height = 540;
-    const lona = r.domElement, camara = new THREE.PerspectiveCamera(62, lona.width / lona.height, 0.2, 40000);
-    camara.position.set(-3392, o.pisado(-3392, 4289) + 1.7, 4289);
-    camara.lookAt(-3412, o.pisado(-3412, 4284.6) + 1.9, 4284.6);
-    r.render(mundo, camara);
-    const ancho = Math.min(lona.width, (lona.height * 4) / 3), alto = (ancho * 3) / 4, g = c.getContext("2d")!;
-    g.drawImage(lona, (lona.width - ancho) / 2, (lona.height - alto) / 2, ancho, alto, 0, 0, c.width, c.height);
-    const d = g.getImageData(0, 0, c.width, c.height), px = d.data;
-    for (let i = 0; i < px.length; i += 4) {
-      const n = (i >> 2) % c.width, m = Math.floor((i >> 2) / c.width);
-      const borde = 1 - 0.55 * Math.min(1, ((n / c.width - 0.5) ** 2 + (m / c.height - 0.5) ** 2) * 1.9);
-      const l = ((0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]) * 0.82 + 40 + ((i * 2654435761) % 23) - 11) * borde;
-      px[i] = l * 1.08; px[i + 1] = l * 0.95; px[i + 2] = l * 0.74;
-    }
-    g.putImageData(d, 0, 0);
+    imagen = o.fotografiar({ x: -3392, z: 4289 }, { x: -3412, z: 4284.6 });
     agua.visible = estaba.agua;
     agua.geometry.setDrawRange(0, estaba.rango);
-    punados.forEach((h, i) => (h.visible = estaba.hojas[i]));
     vecina.grupo.visible = estaba.vecina;
-    for (const x of fuera) x.visible = true;
-    return c.toDataURL("image/jpeg", 0.85);
+    return imagen;
   };
-  const verFoto = () => {
-    if (!activa || !partida.foto) return;
-    imagen ||= fotografiar();
-    imgFoto.src = imagen;
-    marcoFoto.hidden = !marcoFoto.hidden;
-    subs.style.visibility = marcoFoto.hidden ? "" : "hidden";
-  };
-
   // --- El agua: `frente` es hasta dónde ha llegado, en metros desde el pilar (total = aún en la rejilla). ---
   let frente = total;
   const pintarAgua = () => {
@@ -410,23 +244,16 @@ export function crearAventura(o: Entorno) {
     const cuantos = Math.max(0, Math.ceil((total - frente) / paso)) * 6;
     agua.geometry.setDrawRange(0, cuantos);
     mojado.geometry.setDrawRange(0, cuantos);
-    for (const c of o.chorros) c.visible = !activa || (corre && frente <= 0);
+    for (const c of o.chorros) c.visible = corre && frente <= 0;
     punados.forEach((h, i) => (h.visible = i >= partida.retirado));
     remanso.visible = !corre;
     caida.visible = corre && frente <= 0;
   };
 
-  const pintar = () => {
-    const f = fase(partida);
-    objetivo.textContent = OBJETIVO[f];
-    bFoto.hidden = !partida.foto;
-    pintarAgua();
-  };
-  const anotar = () => { if (activa) guardar(CLAVE, partida); };
-  const cambiar = (p: Partida) => { partida = p; pintar(); anotar(); };
 
+  const cambiar = (p: Estados) => { partida = p; pintarAgua(); };
   /** Lo que se puede hacer aquí: las pistas mandan sobre la vecina, que suele andar al lado. */
-  const aMano = (): { texto: string; hacer: () => void } | null => {
+  const aMano = (): Accion | null => {
     const cerca = (p: { x: number; z: number }, r: number) => Math.hypot(o.pie.x - p.x, o.pie.z - p.z) < r;
     if (cerca(reja, 2.6) && !abierta(partida)) return {
       texto: partida.rejilla ? `Sacar hojas y barro (${partida.retirado + 1}/${PUNADOS})` : "Mirar la rejilla",
@@ -452,94 +279,32 @@ export function crearAventura(o: Entorno) {
         if (antes === "volver" && sVecina > 6) return decir("Candela: Vamos al pilar, que eso quiero verlo yo."); // el final, en el pilar
         cambiar(hablar(partida));
         if (antes === "llegada") {
-          imagen ||= fotografiar();
+          foto();
           decir("Candela: ¡Anda, tú por aquí! ¿A hacerle fotos al pilar? Pues ha dejado de correr.",
             "Candela: Toma esta foto. El agua bajaba por la atarjea desde arriba: fíjate en las puertas verdes y en la tapia con remate de teja.",
             "Candela: Acompáñame hasta donde se la oía correr.", "(Tienes la foto. Ábrela con «📷 Foto» o con la tecla G.)");
-        } else if (antes === "volver") decir("Candela: ¡Mírala! Corre otra vez.", `Candela: ${detalle(partida)}`, "(Misión completada. Sigue paseando, o sal de la misión desde ⚙.)");
+        } else if (antes === "volver") decir("Candela: ¡Mírala! Corre otra vez.", `Candela: ${detalle(partida)}`, "(Misión completada.)");
         else if (antes === "libre") decir(`Candela: ${detalle(partida)}`);
         else decir("Candela: Calle arriba, pegado a la atarjea. Yo voy contigo.");
       },
     };
     return null;
   };
-  let ultima = 0;
-  const interactuar = () => {
-    if (!activa || !marcoFoto.hidden || performance.now() - ultima < 350) return;
-    const a = aMano();
-    if (!a) return;
-    ultima = performance.now();
-    a.hacer();
-  };
-  addEventListener("keydown", (e) => {
-    if (!activa || e.repeat || e.ctrlKey || e.metaKey) return;
-    if (e.code === "KeyF") interactuar();
-    if (e.code === "KeyG") verFoto();
-    if (e.code === "Escape") { marcoFoto.hidden = true; panel.hidden = true; subs.style.visibility = ""; }
-  });
 
-  // --- Entrar, preparar y salir. ---
-  let antes: { hora: number; fecha: string; tiempo: string } | null = null;
-  let oido = false, guardado = 0, cambioHora = 0, ciguena = 8;
+  const manantial = o.sonido.chorro(520), corriente = o.sonido.chorro(1500), canos = o.sonido.chorro(2600);
+  let oido = false, ciguena = 8;
   const preparar = () => {
     const corre = abierta(partida);
     frente = corre ? 0 : total;
     sVecina = partida.pos ? Math.max(0, Math.min(total - 4, proyectar(partida.pos.x, partida.pos.z) + (fase(partida) === "seguir" ? 2.5 : -2.5))) : 0;
     if (fase(partida) === "llegada") sVecina = 0;
-    const p = partida.pos ?? SALIDA;
-    o.pie.x = p.x; o.pie.z = p.z; o.pie.rumbo = p.rumbo; o.pie.inclina = -0.05;
-    o.saltar();
-    o.ponerHora(HORAS[fase(partida)]);
     oido = false;
-    cola = [];
-    subs.hidden = panel.hidden = marcoFoto.hidden = true;
-    subs.style.visibility = "";
-    pintar();
+    pintarAgua();
     if (fase(partida) === "llegada") decir("(Vienes a fotografiar el pilar al atardecer. No se oye el agua.)");
-    anotar();
-  };
-  const entrar = () => {
-    if (activa) return;
-    o.sonido.activar();
-    o.aPie();
-    antes = { hora: o.hora(), fecha: o.fecha(), tiempo: o.tiempo() };
-    activa = true;
-    partida = { ...partida, activa: true };
-    o.ponerFecha(FECHA);
-    o.ponerTiempo("despejado");
-    grupo.visible = true;
-    document.body.classList.add("mision");
-    objetivo.hidden = arriba.hidden = false;
-    preparar();
-  };
-  const manantial = o.sonido.chorro(520), corriente = o.sonido.chorro(1500), canos = o.sonido.chorro(2600);
-  const salir = () => {
-    if (!activa) return;
-    partida = { ...partida, activa: false };
-    guardar(CLAVE, partida);
-    activa = false;
-    grupo.visible = false;
-    for (const c of o.chorros) c.visible = true;
-    for (const e of [objetivo, arriba, accion, subs, panel, marcoFoto]) e.hidden = true;
-    document.body.classList.remove("mision");
-    window.speechSynthesis?.cancel();
-    manantial(0, 0); corriente(0, 0); canos(0, 0);
-    if (antes) { o.ponerFecha(antes.fecha); o.ponerHora(antes.hora); o.ponerTiempo(antes.tiempo); }
-  };
-
-  let fasePaso = 0, amplitud = 0;
-  /** Cuánto sube la vista al andar (0 fuera de la misión o si se pide reducirlo). */
-  const balanceo = (andado: number) => {
-    if (!activa || ajustes.sinBalanceo) return 0;
-    fasePaso += (Math.min(andado, 0.5) / 0.75) * Math.PI;
-    amplitud += ((andado > 0.004 ? 0.03 : 0) - amplitud) * 0.12;
-    return Math.abs(Math.sin(fasePaso)) * amplitud;
   };
 
   const actualizar = (dt: number) => {
-    if (!activa) return;
     reloj += dt;
-    if (!subs.hidden && reloj > hasta) siguiente();
     const corre = abierta(partida);
     if (corre && frente > 0) { frente = Math.max(0, frente - 11 * dt); pintarAgua(); }
     if (corre) ondas.offset.y = (ondas.offset.y + dt * 0.9) % 1;
@@ -558,13 +323,6 @@ export function crearAventura(o: Entorno) {
     vecina.detalle.visible = true;
     vecina.posar(andados, anda, reloj < hablando, reloj);
 
-    const a = marcoFoto.hidden ? aMano() : null;
-    accion.hidden = !a;
-    if (a) {
-      const texto = matchMedia("(pointer:fine)").matches ? `F · ${a.texto}` : a.texto;
-      if (bAccion.textContent !== texto) bAccion.textContent = texto;
-    }
-
     // Sonido del agua: apagado tras la rejilla; suelta, sigue al frente y luego al punto mojado más cercano.
     const derecha: P = [Math.cos(o.pie.rumbo), -Math.sin(o.pie.rumbo)];
     const oir = (q: { x: number; z: number }, radio: number, maximo: number): [number, number] => {
@@ -574,40 +332,38 @@ export function crearAventura(o: Entorno) {
     manantial(...(corre ? [0, 0] as [number, number] : oir(reja, 30, 0.6)));
     corriente(...(corre ? oir(enAtarjea(frente > 0 ? frente : mio), 16, frente > 0 ? 0.5 : 0.22) : [0, 0] as [number, number]));
     canos(...(corre && frente <= 0 ? oir(atarjea[0], 18, 0.3) : [0, 0] as [number, number]));
-    if (!corre && !oido && !partida.sonido && Math.hypot(reja.x - o.pie.x, reja.z - o.pie.z) < 26 && subs.hidden) {
+    if (!corre && !oido && !partida.sonido && Math.hypot(reja.x - o.pie.x, reja.z - o.pie.z) < 26 && o.callado()) {
       oido = true;
-      const [, lado] = oir(reja, 40, 1), delante = (reja.x - o.pie.x) * -Math.sin(o.pie.rumbo) + (reja.z - o.pie.z) * -Math.cos(o.pie.rumbo);
-      decir(`(Se oye agua ${lado > 0.45 ? "a tu derecha" : lado < -0.45 ? "a tu izquierda" : delante > 0 ? "delante de ti" : "a tu espalda"}.)`);
+      decir(`(Se oye agua ${o.haciaDonde(reja)}.)`);
     }
     if ((ciguena -= dt) <= 0) {
       ciguena = 22 + Math.random() * 25;
       const [, lado] = oir(o.torre, 1e4, 1);
       o.sonido.crotorar(0.35, lado);
-      if (subs.hidden) decir("(Una cigüeña castañetea sobre los tejados.)");
+      if (o.callado()) decir("(Una cigüeña castañetea sobre los tejados.)");
     }
 
-    // La tarde avanza con la historia.
-    if ((cambioHora -= dt) <= 0) {
-      cambioHora = 0.5;
-      const falta = HORAS[f] - o.hora();
-      if (Math.abs(falta) > 0.02) o.ponerHora(o.hora() + Math.sign(falta) * Math.min(Math.abs(falta), 0.025));
-    }
-    if ((guardado -= dt) <= 0) {
-      guardado = 2;
-      partida = { ...partida, pos: { x: o.pie.x, z: o.pie.z, rumbo: o.pie.rumbo } };
-      anotar();
-    }
   };
 
-  pintarAgua();
   return {
-    entrar, salir, actualizar, interactuar, verFoto, balanceo,
-    get activa() { return activa; },
-    /** La partida guardada estaba a medias y en marcha: se retoma al cargar. */
-    pendiente: !!guardada?.activa && !guardada.fin,
-    get sensibilidad() { return activa ? ajustes.sensibilidad : 1; },
-    /** Para las comprobaciones. */
-    cotas: () => atarjea.filter((_, i) => i % 8 === 0).map((q) => +o.pisado(q.x, q.z).toFixed(2)),
-    estado: () => ({ fase: fase(partida), partida, frente, reja: { x: reja.x, z: reja.z }, humedad: enAtarjea(sHumedad), escucha: enAtarjea(total - 22), vecina: vecina.grupo.position, total }),
+    empezar: (g) => { partida = leer(g) ?? nueva(); imagen = ""; preparar(); },
+    reiniciar: () => { partida = nueva(); imagen = ""; preparar(); },
+    guardar: () => JSON.stringify({ ...partida, activa: true, pos: { x: o.pie.x, z: o.pie.z, rumbo: o.pie.rumbo } }),
+    salida: () => partida.pos ?? SALIDA,
+    objetivo: () => OBJETIVO[fase(partida)],
+    hora: () => HORAS[fase(partida)],
+    terminada: () => fase(partida) === "libre",
+    aMano, actualizar,
+    guia: () => (fase(partida) === "llegada" ? vecina.grupo.position : null), // lo demás se sigue con los ojos y el oído
+    hayFotos: () => partida.foto,
+    fotos: () => (partida.foto ? [{ url: foto(), pie: "«El agua bajaba por aquí.» Busca las puertas (son verdes) y la tapia con remate de teja. (Recreación: no es una fotografía histórica.)" }] : []),
+    salir: () => { manantial(0, 0); corriente(0, 0); canos(0, 0); for (const c of o.chorros) c.visible = true; },
   };
 }
+
+export const agua: Mision = {
+  id: "agua", titulo: "El agua que recuerda", fecha: "2026-09-20",
+  resumen: "El pilar ha dejado de correr. Sigue la atarjea y averigua por qué.",
+  estado: (g) => { const p = leer(g); return !p ? "nueva" : p.fin ? "hecha" : p.foto || p.retirado || p.rejilla ? "a medias" : "nueva"; },
+  crear,
+};

@@ -36,7 +36,7 @@ import { crearCementerioYCampo, enAmpliacion, SIN_ARBOLES_NORTE } from "./cement
 import { ZONA_SILO, crearZonaSilo, sustituido, HUELLAS_SILO, SIN_ARBOLES_SILO } from "./zona-silo";
 import { crearGente } from "./gente";
 import { agrupar, recortarInstancias } from "./vr-grupos";
-import { crearAventura } from "./aventura.ts";
+import { crearJuego } from "./juego.ts";
 import { suavizarCalles } from "./calzadas.ts";
 import { crearRecorrido, PARADAS_06139 } from "./recorrido";
 import { arbolesDeLaPiscina, crearPiscina } from "./piscina";
@@ -794,10 +794,10 @@ async function iniciar() {
   addEventListener("blur", () => teclas.clear());
   const lienzo = renderer.domElement;
   let arrastre: { id: number; x: number; y: number } | null = null;
-  let aventura: ReturnType<typeof crearAventura> | null = null; // «El agua que recuerda»
+  let juego: ReturnType<typeof crearJuego> | null = null; // misiones
   let vaiven = 0; // balanceo de la vista al andar, solo en la misión
   const mirar = (dx: number, dy: number) => {
-    const k = 0.0035 * (aventura?.sensibilidad ?? 1);
+    const k = 0.0035 * (juego?.sensibilidad ?? 1);
     pie.rumbo -= dx * k;
     pie.inclina = Math.min(1.2, Math.max(-1.2, pie.inclina - dy * k));
   };
@@ -1379,10 +1379,11 @@ async function iniciar() {
     if (volando !== null) { if (p.nuevo(BOTON.a) || p.nuevo(BOTON.b)) parar(); return; }
     if (p.nuevo(BOTON.menu)) sinMenu();
     if (p.nuevo(BOTON.vista)) lienzoMapa.click();
-    if (aventura?.activa) { // en la misión: X actúa, RB enseña la foto; sin coche, vuelo ni relojes
-      if (p.nuevo(BOTON.x)) aventura.interactuar();
-      if (p.nuevo(BOTON.rb)) aventura.verFoto();
-      if (p.nuevo(BOTON.a)) brinco.saltar();
+    if (juego?.activa) { // en una misión: X actúa, RB enseña la foto; sin vuelo ni relojes
+      if (p.nuevo(BOTON.x)) juego.interactuar();
+      if (p.nuevo(BOTON.rb)) juego.verFoto();
+      if (alVolante) { if (p.nuevo(BOTON.b) || p.nuevo(BOTON.lb)) cambiarMarcha(); }
+      else if (p.nuevo(BOTON.a)) brinco.saltar();
       mirar(p.giroX * 750 * dt, p.giroY * 550 * dt);
       return;
     }
@@ -1494,7 +1495,7 @@ async function iniciar() {
       if (teclas.has("Space") && !libre) brinco.saltar();
       const y = andado < 2 && Math.abs(meta - base) < 0.6 ? base + (meta - base) * Math.min(1, dt * 12) : meta;
       sonido.andar(andado, bajo?.firme ?? (calleEn(escena.ejes, pie.x, pie.z, 0.5) ? "calzada" : "tierra"));
-      vaiven = aventura?.balanceo(andado) ?? 0;
+      vaiven = juego?.balanceo(andado) ?? 0;
       camara.position.set(pie.x, y + brinco.avanzar(dt) + vaiven, pie.z);
       camara.rotation.set(pie.inclina, pie.rumbo, 0, "YXZ");
       $("estado").textContent = "";
@@ -1536,7 +1537,7 @@ async function iniciar() {
     trafico?.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, enVR ? vr.alcance : undefined, miHueco());
     gente?.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, enVR ? vr.alcance : undefined, miHueco());
     alpacas?.actualizar(dt);
-    if (!enVR) aventura?.actualizar(q.has("pausa") ? 0 : dt);
+    if (!enVR) juego?.actualizar(q.has("pausa") ? 0 : dt);
     cielo.position.copy(vista.position);
     tiempo.actualizar(q.has("pausa") ? 0 : dt, vista.position.y - suelo(vista.position.x, vista.position.z));
     andarReloj();
@@ -1595,14 +1596,16 @@ async function iniciar() {
   sombras?.moviles([trafico?.grupo, gente?.grupo, hitos?.vida.grupo, miCoche.grupo, alpacas?.grupo, vecindario?.grupo].filter((g): g is THREE.Group => !!g));
   // Acceso para las pruebas automáticas.
   autoRecorrido();
-  // «El agua que recuerda». En el visor no se ofrece: sus avisos son de pantalla.
+  // Misiones y paseo libre. En el visor no se ofrecen: sus avisos son de pantalla.
   if (ine === "06139" && modelos && !esQuest) {
     const chorros: THREE.Object3D[] = [];
     capaAgua.grupo.traverse((o) => { if (o.userData.chorro) chorros.push(o); });
-    aventura = crearAventura({
-      mundo, renderer, mat, suelo, pisado: alturaPisable, ocupado, persona: modelos.persona, pie, chorros, torre: TORRE, sonido,
+    juego = crearJuego({
+      mundo, renderer, mat, pisado: alturaPisable, ocupado, persona: modelos.persona, pie, chorros, torre: TORRE, sonido,
+      acercar: (x, z) => { obraCalle?.acercar(x, z); balcones.acercar(x, z); if (esQuest) lotes?.acercar(x, z, 1e9); },
       moviles: () => [trafico?.grupo, gente?.grupo, hitos?.vida.grupo, miCoche.grupo, alpacas?.grupo, vecindario?.grupo],
-      aPie: () => { parar(); cerrarRecorrido(); if (libre || !aPie) modo(true); else alCambiarModo(); },
+      aPie: () => { parar(); cerrarRecorrido(); if (miCoche.activo && aPie && !libre) bajarDelCoche(); else if (libre || !aPie) modo(true); else alCambiarModo(); },
+      alVolante: subirAlCoche,
       saltar: () => { destino = null; vaiven = 0; camara.position.set(pie.x, Math.max(suelo(pie.x, pie.z), alturaPisable(pie.x, pie.z)) + ojos, pie.z); },
       hora: () => horaActual, ponerHora: fijarHora,
       fecha: () => calendario.value, ponerFecha: (f) => { calendario.value = f; repintarHora(); },
@@ -1611,12 +1614,13 @@ async function iniciar() {
     });
     const boton = $<HTMLButtonElement>("aventura");
     boton.hidden = false;
-    boton.onclick = () => { boton.blur(); aventura!.entrar(); };
-    // Una partida a medias se retoma sola, salvo que el enlace pida un sitio o un modo concreto.
-    const enlaceConcreto = ["vista", "x", "z", "recorrido", "coche", "d", "vr", "captura"].some((k) => q.has(k));
-    if (q.get("mision") === "1" || (aventura.pendiente && !enlaceConcreto)) aventura.entrar();
+    boton.onclick = () => { boton.blur(); juego!.abrirMenu(); };
+    // ?mision=1 es el enlace ya publicado de la del agua; las demás, por su nombre.
+    const pedida = q.get("mision"), enlaceConcreto = ["vista", "x", "z", "recorrido", "coche", "d", "vr", "captura", "limpio"].some((k) => q.has(k));
+    if (pedida) juego.entrar(pedida === "1" ? "agua" : pedida);
+    else if (!enlaceConcreto) { const a = juego.pendiente(); if (a) juego.entrar(a); else juego.ofrecer(); }
   }
-  Object.assign(window, { replica: { aventura, vecindario, mundo, despegar, aterrizar, piso, subida, camara, volar, parar, irA: (t: number) => (volando = t), vuelo, geometria, apoyos, pisable, sonido, calle, arboles, irAAgua, agua, irAVia, bajarCercaDe, ocupado, pie, mover, cotaEn, get paredes() { return paredes; }, ambienteVivo, trigo, escena, renderer, balcones, vr, lotes, trafico, gente } });
+  Object.assign(window, { replica: { juego, vecindario, mundo, despegar, aterrizar, piso, subida, camara, volar, parar, irA: (t: number) => (volando = t), vuelo, geometria, apoyos, pisable, sonido, calle, arboles, irAAgua, agua, irAVia, bajarCercaDe, ocupado, pie, mover, cotaEn, get paredes() { return paredes; }, ambienteVivo, trigo, escena, renderer, balcones, vr, lotes, trafico, gente } });
 }
 
 // Cuánto se lleva descargado, para que se vea que avanza.

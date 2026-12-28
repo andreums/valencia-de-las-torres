@@ -37,18 +37,26 @@ A pie, «Ver foto real» abre Google Street View en el mismo punto y rumbo, en o
 
 Parámetros de URL: `?vista=pie&x=…&z=…&rumbo=…&municipio=06139`.
 
-## El agua que recuerda (aventura)
+## Juego: misiones y paseo libre
 
-Botón **«🕯️ El agua que recuerda»** o `?mision=1`. Al atardecer, el pilar ha dejado de correr: una vecina te da una foto y hay que seguir la atarjea Callejón del Pilar arriba, desatascar la rejilla y volver. **Los personajes, los diálogos, la atarjea, la rejilla y el incidente son ficticios**; el pilar y la calle son los del proyecto.
+Al entrar se elige **«🎮 Misiones»** o **«🚶 Paseo libre»**; el botón «Misiones» sigue en la cabecera. **Personajes, diálogos e incidentes son ficticios**; los lugares son los del proyecto. Enlaces directos: `?mision=agua` (o `1`), `fotos`, `cabra`, `encargo`.
+
+| Misión | Qué se hace |
+|---|---|
+| El agua que recuerda | Seguir la atarjea Callejón del Pilar arriba, desatascar la rejilla y volver al pilar |
+| Tres fotos | Encontrar desde dónde se tomaron tres vistas y repetirlas |
+| La cabra Lucera | De noche, seguir un cencerro, coger la cabra y devolverla |
+| El encargo | En coche y contrarreloj: carretera, Parque de la Presa y Plaza de España |
 
 | Acción | Teclado | Táctil | Mando |
 |---|---|---|---|
-| Hablar, mirar, limpiar | F | botón central | X |
-| Ver la foto | G | «📷 Foto» | RB |
+| Hablar, coger, hacer foto | F | botón central | X |
+| Ver las fotos | G | «📷 Foto» | RB |
+| Conducir | WASD o flechas | pedales | gatillos |
 
-En ⚙: sensibilidad, reducir el balanceo, voz leída, sonido, empezar de nuevo y salir. El progreso se guarda en el navegador y se retoma al recargar. No se ofrece en el visor (sus avisos son de pantalla).
+En ⚙: sensibilidad, reducir el balanceo, voz leída, sonido, empezar de nuevo y paseo libre. El progreso se guarda por misión en el navegador. No se ofrecen en el visor (sus avisos son de pantalla). Cada misión está en `src/misiones/`; lo común, en `src/juego.ts`.
 
-Recursos provisionales: la «foto antigua» es una captura de la propia escena virada a sepia; atarjea, rejilla, hojas y macetas son geometría dibujada por código; agua, cigüeña y demás sonidos se sintetizan; la voz es la del navegador.
+Recursos provisionales: las «fotos antiguas» son capturas de la propia escena en sepia; atarjea, rejilla, cabra y macetas son geometría dibujada por código; agua, cencerro, cigüeña y demás sonidos se sintetizan; la voz es la del navegador.
 
 ## Calles alisadas
 
