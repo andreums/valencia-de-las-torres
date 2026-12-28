@@ -31,6 +31,7 @@ const RETIRO = 2.8, ALTO_TAPIA = 2.4;
 
 export function crearCallejon(
   eje: number[][], volumenes: Volumen[], suelo: (x: number, z: number) => number, material: Material, otrasCalles: number[][][],
+  yaVestidas: [P, P][] = [],
 ) {
   const grupo = new THREE.Group(), paredes: [number, number, number, number][] = [], vestidas: [P, P][] = [];
   const lotes = new Map<string, THREE.BufferGeometry[]>();
@@ -74,7 +75,14 @@ export function crearCallejon(
     };
     /** Banda que sigue la pendiente. */
     const banda = (color: string, alto: number, z: number) => {
-      for (let k = 0, n = Math.ceil(largo / 0.2); k < n; k++) caja(color, ((k + 0.5) * largo) / n, -0.5, z, largo / n, piso(((k + 0.5) * largo) / n) + 0.5 + alto, 0.05);
+      const g = new THREE.BoxGeometry(largo, 1, 0.05, Math.max(1, Math.ceil(largo / 0.8)), 1, 1), pos = g.getAttribute("position");
+      for (let k = 0; k < pos.count; k++) {
+        const u = pos.getX(k) + largo / 2;
+        pos.setXYZ(k, u, pos.getY(k) > 0 ? piso(u) + alto : -0.5, z + pos.getZ(k));
+      }
+      g.computeVertexNormals();
+      g.applyMatrix4(marco);
+      (lotes.get(color) ?? lotes.set(color, []).get(color)!).push(g);
     };
     return { p, q, largo, piso, caja, banda };
   };
@@ -88,7 +96,7 @@ export function crearCallejon(
   // Fachadas de las casas que dan al callejón: pared lisa por delante de las ventanas genéricas.
   for (const v of volumenes) for (const [anillo] of v.niveles[0]) anillo.forEach((a, i) => {
     const b = anillo[(i + 1) % anillo.length], largo = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    if (largo < 1.2) return;
+    if (largo < 1.2 || yaVestidas.some(([p, q]) => Math.hypot((p[0] + q[0]) / 2 - (a[0] + b[0]) / 2, (p[1] + q[1]) / 2 - (a[1] + b[1]) / 2) < 0.5)) return;
     const mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, cerca = proyectar(mx, mz);
     if (cerca.d > 9 || cerca.s < 6 || cerca.s > acum.at(-1)! - 2) return;
     let nx = -(b[1] - a[1]) / largo, nz = (b[0] - a[0]) / largo;

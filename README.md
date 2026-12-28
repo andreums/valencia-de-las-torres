@@ -478,6 +478,9 @@ Si la dirección lleva `?x=&z=&rumbo=`, la VR empieza en ese punto en lugar de l
 ## Callejón del Pilar
 `src/callejon.ts`: paredes encaladas con zócalo, 21 portones de cochera y tapias de los corrales, anotados mirando Street View (septiembre de 2025). Posiciones, medidas y colores A OJO.
 
+## Calles revisadas
+`src/calles.ts`: fachadas por tramos (cal, zócalo, puertas, cocheras) y tapias de las calles restantes, anotadas en Street View (casi todas de septiembre de 2025). Es una muestra por calle, no casa a casa. Estado y notas en `REVISION-CALLES.md`.
+
 ## Conducir
 Botón «🚗 Conducir» (o «Coche» en el menú de las gafas): el coche aparece en la calle más cercana. El acelerador empuja según la marcha puesta (D adelante, R atrás); el freno solo detiene.
 

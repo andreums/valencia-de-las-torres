@@ -16,13 +16,13 @@ import { crearVia } from "./via";
 import { rotulo } from "./barsol";
 type Volumen = { edificio: string; niveles: P[][][][]; alturas: number[] };
 
-interface Estilo { muro: string; zocalo?: string; alto?: number; rugoso?: boolean; raya?: string; franja?: string; puerta: string; marco?: string; reja?: boolean; balcon?: boolean; porton?: boolean; vieja?: boolean; revoco?: boolean; obra?: boolean; acabado?: Acabado; cerco?: Acabado; persiana?: string; ciego?: boolean; acera?: number; bordillo?: number }
-type Tramos = [number, Estilo][];
+interface Estilo { muro: string; zocalo?: string; alto?: number; rugoso?: boolean; raya?: string; franja?: string; puerta: string; marco?: string; reja?: boolean; balcon?: boolean; porton?: boolean; vieja?: boolean; revoco?: boolean; obra?: boolean; acabado?: Acabado; cerco?: Acabado; persiana?: string; ciego?: boolean; acera?: number; bordillo?: number; cocheras?: boolean; ladrillo?: boolean }
+export type Tramos = [number, Estilo][];
 /** `izq` y `der` caminando por el eje desde su primer punto; cada tramo llega hasta esos metros. */
 interface Calle { eje: P[]; alcance: number; giro: number; izq: Tramos; der: Tramos }
 const blanco = "#f7f5ef", madera = "#5a3424", verde = "#1f4a38", roble = "#8a5a2c";
-const casa = (cambios: Partial<Estilo> = {}): Estilo => ({ muro: blanco, puerta: madera, reja: true, ...cambios });
-const zocalo = (color: string, alto = 1.1, mas: Partial<Estilo> = {}) => casa({ zocalo: color, alto, ...mas });
+export const casa = (cambios: Partial<Estilo> = {}): Estilo => ({ muro: blanco, puerta: madera, reja: true, ...cambios });
+export const zocalo = (color: string, alto = 1.1, mas: Partial<Estilo> = {}) => casa({ zocalo: color, alto, ...mas });
 const granito = (mas: Partial<Estilo> = {}) => zocalo("#8f9093", 1.25, { rugoso: true, marco: "#9a9b9d", ...mas });
 
 // La plaza va primero: una fachada que sirva para dos calles se queda con la primera.
@@ -119,7 +119,7 @@ const CALLES: Calle[] = [
 ];
 
 const ALZA_FUENTE = 0.24; // altura de las aceras de la calle de la Fuente (fuente.ts)
-const FUENTE_I = CALLES.length - 1;
+const FUENTE_I = 6; // posición fija: las calles que se añaden van detrás
 /** Índice en CALLES de las calles que admiten fachadas medidas. */
 const CALLE_DE = { fuente: FUENTE_I, castillo1: 2, castillo2: 1, iglesia: 4, centro: 5 };
 /** En estas calles `s` reparte la fachada entre sus medianeras, aunque vaya sesgada respecto al eje. */
@@ -193,7 +193,9 @@ const sinAlineados = (anillo: P[]) => anillo.filter((p, i) => {
   return Math.abs(Math.atan2(Math.sin(giro), Math.cos(giro))) > 0.1;
 });
 
-export function crearCastillo(volumenes: Volumen[], suelo: (x: number, z: number) => number, material: Material, omitir: string[], fichas: Ficha[] = []) {
+export function crearCastillo(volumenes: Volumen[], suelo: (x: number, z: number) => number, material: Material, omitir: string[], fichas: Ficha[] = [],
+  /** Calles revisadas después: solo visten lo que no tenga ya fachada, y respetan los edificios modelados aparte. */
+  nuevas: (Calle & { omitir?: string[] })[] = []) {
   const cargar = (nombre: string) => {
     const t = new THREE.TextureLoader().load(`./texturas/${nombre}.jpg`);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -229,8 +231,8 @@ export function crearCastillo(volumenes: Volumen[], suelo: (x: number, z: number
   const colocados = new Set<string>();
   const sueltos: THREE.Mesh[] = [];
   const hechas = new Set<string>(), faroles: THREE.Mesh[] = [], vestidas: [P, P][] = [];
-  for (const calle of CALLES) for (const v of volumenes) {
-    if (omitir.includes(v.edificio)) continue;
+  for (const calle of [...CALLES, ...nuevas]) for (const v of volumenes) {
+    if (omitir.includes(v.edificio) || (calle as { omitir?: string[] }).omitir?.includes(v.edificio)) continue;
     for (const [entero] of v.niveles[0]) {
       // En las casas medidas, los tramos casi alineados del Catastro son una sola fachada (una puerta no se parte en dos).
       const anillo = fichas.some((f) => f.edificio === v.edificio && PROPORCIONAL.includes(f.calle!)) ? sinAlineados(entero) : entero;
@@ -393,17 +395,28 @@ export function crearCastillo(volumenes: Volumen[], suelo: (x: number, z: number
         }
 
         if (!ficha) ponerAcera();
-        caja(mat(estilo.muro, estilo.obra ? ladrillo : cal), largo / 2, -0.5, 0.07, largo, altura + 0.5, 0.08);
+        caja(mat(estilo.muro, estilo.obra || estilo.ladrillo ? ladrillo : cal), largo / 2, -0.5, 0.07, largo, altura + 0.5, 0.08);
         if (estilo.franja) caja(mat(estilo.franja), largo / 2, altura - 0.22, 0.13, largo, 0.2, 0.08);
-        if (estilo.zocalo) // a trozos, para seguir la pendiente
-          for (let k = 0, n = Math.ceil(largo / 1.5); k < n; k++) {
-            const u = ((k + 0.5) * largo) / n, y = piso(u);
-            caja(mat(estilo.zocalo, estilo.acabado ? acabado(estilo.acabado) : estilo.rugoso ? rugoso : cal), u, -0.5, 0.13, largo / n, y + 0.5 + estilo.alto!, 0.05);
-            if (estilo.raya) caja(mat(estilo.raya), u, y + estilo.alto!, 0.165, largo / n, 0.12, 0.02);
-          }
+        if (estilo.zocalo) { // una sola cinta que sigue la pendiente
+          const cinta = (m: THREE.MeshStandardMaterial, abajo: (u: number) => number, arriba: (u: number) => number, z: number, d: number) => {
+            const n = Math.max(1, Math.ceil(largo / 0.8)), g = new THREE.BoxGeometry(largo, 1, d, n, 1, 1), pos = g.getAttribute("position"), uv = g.getAttribute("uv"), nor = g.getAttribute("normal");
+            for (let k = 0; k < pos.count; k++) {
+              const u = pos.getX(k) + largo / 2, y = pos.getY(k) > 0 ? arriba(u) : abajo(u);
+              pos.setXYZ(k, u, y, z + pos.getZ(k));
+              uv.setXY(k, (Math.abs(nor.getX(k)) > 0.5 ? pos.getZ(k) : u) / 1.6, (Math.abs(nor.getY(k)) > 0.5 ? pos.getZ(k) : y) / 1.6);
+            }
+            g.computeVertexNormals();
+            g.applyMatrix4(marco);
+            if (!piezas.has(m)) piezas.set(m, []);
+            piezas.get(m)!.push(g);
+          };
+          cinta(mat(estilo.zocalo, estilo.acabado ? acabado(estilo.acabado) : estilo.rugoso ? rugoso : cal), () => -0.5, (u) => piso(u) + estilo.alto!, 0.13, 0.05);
+          if (estilo.raya) cinta(mat(estilo.raya), (u) => piso(u) + estilo.alto! - 0.06, (u) => piso(u) + estilo.alto! + 0.06, 0.165, 0.02);
+        }
 
         const huecos = estilo.ciego ? 0 : largo < 2.4 ? 1 : Math.max(2, Math.round(largo / 2.7));
         const puerta = huecos === 1 ? 0 : (Math.abs(Math.round(mx)) % huecos);
+        const porton = (k: number) => estilo.porton && (k === puerta || (estilo.cocheras && k % 2 === puerta % 2));
         const borde = estilo.cerco ? mat("#efe8dc", acabado(estilo.cerco)) : mat(estilo.marco ?? "#f1eee6");
         const ventana = (u: number, abajo: number, w: number, h: number, reja: boolean) => {
           caja(borde, u, abajo - 0.09, 0.14, w + 0.2, h + 0.18, 0.06);
@@ -423,11 +436,11 @@ export function crearCastillo(volumenes: Volumen[], suelo: (x: number, z: number
             for (let y2 = y; y2 < y + altura - 2; y2 += 3.2) caja(mat("#2a2420"), u, y2 + (y2 > y ? 0.4 : 0), 0.125, Math.min(1.6, largo / huecos - 0.4), 2.2, 0.02);
             continue;
           }
-          if (k === puerta) {
-            const w = estilo.porton ? Math.min(2.6, largo - 0.4) : 1.05, h = estilo.porton ? 2.5 : 2.25;
+          if (k === puerta || porton(k)) {
+            const w = porton(k) ? Math.min(2.6, largo / (estilo.cocheras ? huecos : 1) - 0.3) : 1.05, h = porton(k) ? 2.5 : 2.25;
             caja(borde, u, y, 0.14, w + 0.24, h + 0.12, 0.07);
             caja(mat(estilo.puerta), u, y, 0.18, w, h, 0.03);
-            for (let j = 1; j < (estilo.porton ? 9 : 4); j++) caja(mat("#2e1c12"), u - w / 2 + (j * w) / (estilo.porton ? 9 : 4), y + 0.08, 0.2, 0.02, h - 0.16, 0.01);
+            for (let j = 1; j < (porton(k) ? 9 : 4); j++) caja(mat("#2e1c12"), u - w / 2 + (j * w) / (porton(k) ? 9 : 4), y + 0.08, 0.2, 0.02, h - 0.16, 0.01);
             caja(piedra, u, y - 0.2, 0.28, w + 0.4, 0.26, 0.34); // escalón
           } else ventana(u, y + 1.05, Math.min(0.85, largo / huecos - 0.5), 1.05, !!estilo.reja);
           // Planta alta: hace falta alero para una puerta de balcón (las alturas medidas rondan los 5 m).
@@ -435,7 +448,7 @@ export function crearCastillo(volumenes: Volumen[], suelo: (x: number, z: number
           if (disponible < 4.6) continue;
           const f = Math.min(3.1, disponible - 2.1), alto = y + f;
           // Balcones: en las casas que los llevan, y alguno suelto sobre la puerta de otras.
-          const balcon = (estilo.balcon || (k === puerta && fachadas % 3 === 0)) && !(k === puerta && estilo.porton && f < 2.8 /* el portón llega a 2,62 m */);
+          const balcon = (estilo.balcon ?? (k === puerta && fachadas % 3 === 0)) && !(k === puerta && estilo.porton && f < 2.8 /* el portón llega a 2,62 m */);
           if (!balcon) {
             ventana(u, alto + 0.45, 0.85, 1.1, false);
             caja(mat("#e4e2dc"), u, alto + 1.15, 0.2, 0.87, 0.4, 0.03);

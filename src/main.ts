@@ -26,6 +26,7 @@ import { arbolesDeLaRibera } from "./ribera";
 import { crearAlpacas } from "./alpacas";
 import { crearCoche } from "./conducir";
 import { crearCamino } from "./camino";
+import { NUEVAS, crearTapias } from "./calles";
 import { crearCallejon } from "./callejon";
 import { TIPOS, type Tipo } from "./movimiento";
 import { apartar, rejillaSolidos, vehiculo, type Ocupante, type Solido } from "./colisiones";
@@ -514,15 +515,21 @@ async function iniciar() {
   const alzaCapas = crearPisableCapas([...Object.entries(escena.superficies).flatMap(([clase, piezas]) =>
     piezas.map((anillos) => ({ anillos, alza: colores[clase][1] }))), ...(ine === "06139" ? LOSAS : [])]);
   const alturaPisable = (x: number, z: number) => suelo(x, z) + Math.max(alzaCapas(x, z), alzaAceras(x, z), pisable(x, z)?.alza ?? 0);
-  const castillo = ine === "06139" ? crearCastillo(escena.envolventes, suelo, mat, [IGLESIA, BAR_SOL.edificio, MARQUESINA.edificio, HOSTAL, "1749701QC6514N", "1951213QC6515S", OBRA, ...ZONA_SILO], fachadasMedidas) : null; // antes que la vida: pone sus aceras
+  // Edificios que ya tienen modelo propio en otro módulo: las calles nuevas no les ponen fachada.
+  const EDIFICIOS_APARTE = ["1545901QC6514N", "1551203QC6515S", "1653801QC6515S", "1749701QC6514N", "1750504QC6515S", "1750505QC6515S", "1750507QC6515S", "1753201QC6515S", "1753303QC6515S", "1851401QC6515S", "1854701QC6515S", "1950820QC6515S", "1951213QC6515S", "1953701QC6515S", "1953704QC6515S", "2053402QC6525S", "2054901QC6525S"];
+  const castillo = ine === "06139" ? crearCastillo(escena.envolventes, suelo, mat, [IGLESIA, BAR_SOL.edificio, MARQUESINA.edificio, HOSTAL, "1749701QC6514N", "1951213QC6515S", OBRA, ...ZONA_SILO], fachadasMedidas,
+    NUEVAS.map((n) => ({ eje: n.eje ?? (escena.ejes.filter((e) => e.nombre === n.nombre).sort((a, b) => b.pts.length - a.pts.length)[0].pts as [number, number][]), alcance: 8.5, giro: 0.75, izq: n.izq, der: n.der,
+      omitir: EDIFICIOS_APARTE }))) : null; // antes que la vida: pone sus aceras
   if (castillo) alzaAceras = castillo.alzaEn;
   const hitos = ine === "06139" ? { gasolinera: crearGasolinera(suelo, mat), silo: crearSilo(suelo, mat), hostal: crearHostal(suelo, mat), vieja: crearViejaEscuela(suelo, mat), plaza: crearPlaza(suelo, mat), castillo: castillo!, vida: crearVida(escena.ejes, escena.envolventes, alturaPisable, mat, movimiento, modelos), piscina: crearPiscina(suelo, mat), consultorio: crearConsultorio(suelo, mat), cuartel: crearCuartel(suelo, mat), fuente: crearFuente(escena.envolventes, suelo, mat), arroyo: crearArroyo(escena.ejes, suelo, mat), garay: crearGaray(escena.envolventes, suelo, mat)!, bares: crearBaresPlaza(escena.envolventes, suelo, mat), presa: crearPresa(suelo, mat), obra: crearObra(escena.envolventes, suelo, mat) } : null;
   if (hitos) { const antes = alzaAceras, { presa, fuente } = hitos; alzaAceras = (x, z) => Math.max(antes(x, z), presa.alzaEn(x, z), fuente.alzaEn(x, z)); } // pasarela y aceras
   // ?t=segundos adelanta la simulación y ?pausa la congela: escenas repetibles.
   for (let t = Number(q.get("t")) || 0; t > 0; t -= 0.25) hitos?.vida.sim?.avanzar(Math.min(t, 0.25));
   const ejeCallejon = ine === "06139" ? escena.ejes.find((e) => e.nombre === "Callejón del Pilar") : undefined;
-  const callejon = ejeCallejon ? crearCallejon(ejeCallejon.pts, escena.envolventes, suelo, mat, escena.ejes.filter((e) => e !== ejeCallejon).map((e) => e.pts)) : null;
+  const callejon = ejeCallejon ? crearCallejon(ejeCallejon.pts, escena.envolventes, suelo, mat, escena.ejes.filter((e) => e !== ejeCallejon).map((e) => e.pts), hitos?.castillo.vestidas) : null;
   if (callejon) { mundo.add(callejon.grupo); for (const obra of [nueva, anterior]) obra.paredes.push(...callejon.paredes); callejon.grupo.userData.portones = `${callejon.puestos}/${callejon.pedidos}`; callejon.grupo.name = "callejon"; }
+  const tapias = ine === "06139" ? crearTapias(escena.ejes, escena.envolventes.flatMap((v) => v.niveles[0].map((pol) => pol[0])), suelo, mat) : null;
+  if (tapias) { mundo.add(tapias.grupo); for (const obra of [nueva, anterior]) obra.paredes.push(...tapias.paredes); }
   // Las calles en relieve ya traen sus balcones: ahí no se repiten.
   const yaVestida = ({ a, b }: Pared) => {
     const x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2;
@@ -1073,7 +1080,7 @@ async function iniciar() {
   }));
 
   // Perfil Quest (navegador del visor, ?perfil=quest o ?vr=sim): los modelos quietos se agrupan por material y zona.
-  const lotes = esQuest ? agrupar([...Object.entries(hitos ?? {}).filter(([k]) => k !== "vida").map(([, h]) => h.grupo), capaAgua.grupo, ...(bordes ? [bordes.grupo] : []), ...(barSol ? [barSol.grupo] : []), ...(pilar ? [pilar.grupo] : []), ...(zonaSilo ? [zonaSilo.grupo] : []), ...(camposanto ? [camposanto.grupo] : [])]) : null;
+  const lotes = esQuest ? agrupar([...Object.entries(hitos ?? {}).filter(([k]) => k !== "vida").map(([, h]) => h.grupo), capaAgua.grupo, ...(bordes ? [bordes.grupo] : []), ...(barSol ? [barSol.grupo] : []), ...(pilar ? [pilar.grupo] : []), ...(zonaSilo ? [zonaSilo.grupo] : []), ...(camposanto ? [camposanto.grupo] : []), ...(callejon ? [callejon.grupo] : []), ...(tapias ? [tapias.grupo] : [])]) : null;
   if (lotes) console.log(`[quest] ${lotes.antes} mallas agrupadas en ${lotes.despues}`);
 
   // Acabado de superficies (ruido, relieve, rugosidad y oclusión); ?detalle=0 lo quita.
