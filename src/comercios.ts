@@ -53,7 +53,7 @@ export function piezas(F: Frente) {
 
 type Volumen = { edificio: string; niveles: P[][][][]; alturas: number[] };
 /** Edificios cuya fachada se dibuja aquí: sin balcones ni huecos automáticos. */
-export const COMERCIOS = ["1750504QC6515S", "1750505QC6515S", "1551203QC6515S"];
+export const COMERCIOS = ["1750504QC6515S", "1750505QC6515S", "1551203QC6515S", "1749420QC6514N", "1749708QC6514N"]; // los dos últimos: farmacia y banco
 
 export function crearBaresPlaza(volumenes: Volumen[], suelo: Suelo, material: Material) {
   const grupo = new THREE.Group();
@@ -183,6 +183,53 @@ export function crearBaresPlaza(volumenes: Volumen[], suelo: Suelo, material: Ma
     }
   }
 
+  { // Farmacia, calle Sierpes 15 (sep. 2025): de izquierda a derecha, escaparate, puerta de ladrillo y cochera; balcones arriba.
+    const a: P = [-3577.11, 4547], b: P = [-3575.44, 4558.64];
+    const { F, L, reja, balcon } = frente(a, b);
+    const techo = alero("1749420QC6514N", F, a, b), verde = "#1f8a4c", y = F.piso(L * 0.3);
+    F.caja("#f4f2ec", L / 2, -0.6, 0.06, L, techo + 0.6, 0.1);
+    // Puerta de cristal y escaparate con el nombre.
+    F.caja("#d8d9d6", 2.35, y, 0.13, 1.25, 2.6, 0.04);
+    F.caja("#6f8690", 2.35, y + 0.06, 0.16, 1.05, 2.1, 0.02);
+    F.caja("#d8d9d6", 2.75, y + 0.95, 0.19, 0.04, 0.45, 0.03);
+    F.caja("#d8d9d6", 4.3, y + 0.15, 0.13, 2.55, 2.75, 0.04);
+    F.caja("#8ea6ae", 4.3, y + 0.23, 0.16, 2.4, 2.59, 0.02);
+    F.cartel(rotulo(512, 96, [["FARMACIA", 50, 84]], "#dfe7e6", verde), 2.3, 0.43, 4.3, y + 2.52, 0.18);
+    F.cartel(rotulo(256, 128, [["Ortopedia", 30, 34], ["Nutrición", 70, 34], ["SPD gratis", 108, 30]], "#dfe7e6", verde), 0.8, 0.4, 3.55, y + 1.5, 0.18);
+    F.caja(verde, 1.15, y + 1.2, 0.22, 0.55, 0.45, 0.22); // caja verde de la pared
+    F.caja("#dcd9d0", 1.25, y + 0.55, 0.14, 0.35, 0.6, 0.05);
+    for (const [w, h] of [[0.75, 0.25], [0.25, 0.75]]) { // cruz en banderola
+      F.caja(verde, 1.2, y + 3.35 - h / 2, 0.55, 0.1, h, w);
+      F.caja("#8ff0b4", 1.2, y + 3.35 - h * 0.3, 0.55, 0.12, h * 0.6, w * 0.6);
+    }
+    F.caja("#3a3d42", 1.2, y + 3.33, 0.16, 0.05, 0.05, 0.2);
+    // Puerta oscura con cerco de ladrillo y cochera blanca.
+    const y2 = F.piso(7);
+    F.caja("#a4603f", 7, y2, 0.13, 2.1, 2.95, 0.05);
+    F.caja("#3a241c", 7, y2, 0.17, 1.55, 2.6, 0.03);
+    for (let u = 6.35; u < 7.7; u += 0.22) F.caja("#2a1812", u, y2, 0.19, 0.03, 2.6, 0.01);
+    const y3 = F.piso(9.9);
+    F.caja("#ecebe6", 9.9, y3, 0.14, 2.5, 2.5, 0.04);
+    for (let h = 0.2; h < 2.5; h += 0.2) F.caja("#c9c8c2", 9.9, y3 + h, 0.17, 2.5, 0.015, 0.01);
+    for (const u of [3.2, 8.4]) { F.caja("#5a4636", u, y + 3.35, 0.13, 1.1, 1.3, 0.04); balcon(u, y + 3.3, 2.1); reja(u, y + 3.4, 1, 1.2, 0.18); }
+  }
+
+  { // Banca Pueyo, calle Sierpes (sep. 2025): local encalado con la banda azul del nombre.
+    const a: P = [-3581.1, 4514.46], b: P = [-3580.65, 4509.77];
+    const { F, L } = frente(a, b);
+    const techo = alero("1749708QC6514N", F, a, b), azul = "#1d3f8f", y = F.piso(L / 2);
+    F.caja("#f4f2ec", L / 2, -0.6, 0.06, L, techo + 0.6, 0.1);
+    F.caja("#c9c2b2", L / 2, -0.6, 0.12, L, y + 0.95, 0.03); // zócalo
+    F.caja("#dedbd2", 2.2, y, 0.14, 1.35, 2.5, 0.05); // puerta con persiana verde
+    F.caja("#5f8f7a", 2.2, y + 0.05, 0.18, 1.15, 2.35, 0.02);
+    for (let h = 0.15; h < 2.35; h += 0.09) F.caja("#4a7260", 2.2, y + h, 0.195, 1.15, 0.015, 0.01);
+    F.caja("#c4c7c9", 3.9, y + 0.75, 0.16, 0.95, 0.7, 0.1); // armario del contador
+    for (const u of [3.7, 4.1]) for (let h = 0.95; h < 1.35; h += 0.09) F.caja("#7d8286", u, y + h, 0.22, 0.25, 0.02, 0.01);
+    F.caja(azul, L / 2, y + 2.75, 0.18, L, 0.72, 0.14);
+    F.cartel(rotulo(1024, 140, [["BANCA PUEYO", 56, 92], ["FUNDADA EN 1890", 118, 30]], azul), L - 0.2, (L - 0.2) * (140 / 1024), L / 2, y + 3.11, 0.26);
+    F.caja("#e8e6df", L - 0.5, y + 3.6, 0.2, 0.45, 0.3, 0.16); // alarma
+  }
+
   grupo.traverse((o) => (o.userData.hito = "bares"));
-  return { grupo, ficha: "Bares: El Casino y el de los pensionistas (plaza de España) y Lagartino (carretera) · Fachadas APROXIMADAS, a ojo" };
+  return { grupo, ficha: "Bares y comercios: El Casino, el de los pensionistas, Lagartino, la farmacia y Banca Pueyo · Fachadas APROXIMADAS, a ojo" };
 }

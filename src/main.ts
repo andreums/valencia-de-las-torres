@@ -517,8 +517,8 @@ async function iniciar() {
     piezas.map((anillos) => ({ anillos, alza: colores[clase][1] }))), ...(ine === "06139" ? LOSAS : [])]);
   const alturaPisable = (x: number, z: number) => suelo(x, z) + Math.max(alzaCapas(x, z), alzaAceras(x, z), pisable(x, z)?.alza ?? 0);
   // Edificios que ya tienen modelo propio en otro módulo: las calles nuevas no les ponen fachada.
-  const EDIFICIOS_APARTE = ["1545901QC6514N", "1551203QC6515S", "1653801QC6515S", "1749701QC6514N", "1750504QC6515S", "1750505QC6515S", "1750507QC6515S", "1753201QC6515S", "1753303QC6515S", "1851401QC6515S", "1854701QC6515S", "1950820QC6515S", "1951213QC6515S", EDIFICIO_PARADA, "1953701QC6515S", "1953704QC6515S", "2053402QC6525S", "2054901QC6525S"];
-  const castillo = ine === "06139" ? crearCastillo(escena.envolventes, suelo, mat, [IGLESIA, BAR_SOL.edificio, MARQUESINA.edificio, EDIFICIO_PARADA, HOSTAL, "1749701QC6514N", "1951213QC6515S", OBRA, ...ZONA_SILO], fachadasMedidas,
+  const EDIFICIOS_APARTE = ["1545901QC6514N", "1551203QC6515S", "1653801QC6515S", "1749420QC6514N", "1749701QC6514N", "1749708QC6514N", "1750504QC6515S", "1750505QC6515S", "1750507QC6515S", "1753201QC6515S", "1753303QC6515S", "1851401QC6515S", "1854701QC6515S", "1950820QC6515S", "1951213QC6515S", EDIFICIO_PARADA, "1953701QC6515S", "1953704QC6515S", "2053402QC6525S", "2054901QC6525S"];
+  const castillo = ine === "06139" ? crearCastillo(escena.envolventes, suelo, mat, [IGLESIA, BAR_SOL.edificio, MARQUESINA.edificio, EDIFICIO_PARADA, HOSTAL, "1749420QC6514N", "1749701QC6514N", "1749708QC6514N", "1951213QC6515S", OBRA, ...ZONA_SILO], fachadasMedidas,
     NUEVAS.map((n) => ({ eje: n.eje ?? (escena.ejes.filter((e) => e.nombre === n.nombre).sort((a, b) => b.pts.length - a.pts.length)[0].pts as [number, number][]), alcance: 8.5, giro: 0.75, izq: n.izq, der: n.der,
       omitir: EDIFICIOS_APARTE }))) : null; // antes que la vida: pone sus aceras
   if (castillo) alzaAceras = castillo.alzaEn;

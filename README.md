@@ -521,6 +521,9 @@ Todo se sintetiza en `src/sonido.ts` (sin archivos): pasos, viento, pájaros cer
 
 APROXIMADO. Se anotaron mirando Street View (marzo de 2026 en la EX-103, septiembre de 2025 en las otras dos) en puntos sueltos, cada 40-100 m y no siempre a los dos lados: el principio y el final de cada tramo pueden fallar en varios metros y puede faltar algo entre puntos. Los campos se han dejado como en verano (ortofoto PNOA), aunque en la EX-103 esas imágenes los muestran verdes. Sin hacer: rótulos comerciales, las demás señales (prohibiciones, stop, cedas), farolas de la carretera, las paredes de piedra de los olivares, el talud del tramo sur como tal (solo su relieve) y los tejados de las naves.
 
+## Farmacia y banco
+`src/comercios.ts`: la farmacia (Sierpes, 15) y la oficina de Banca Pueyo, dibujadas a ojo a partir de Street View (septiembre de 2025), sin teléfonos ni imágenes.
+
 ## Paradas de autobús
 `src/parada.ts` dibuja las dos paradas reales, a ojo a partir de Street View (septiembre de 2025): la de la esquina de Cartuja con la EX-103 (postes verdes y cubierta curva) y la de la calle de la Fuente, 20 (obra encalada de la Junta de Extremadura, sin el escudo). Posiciones en `PARADAS`. El tráfico no para en ellas.
 
