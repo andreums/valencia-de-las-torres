@@ -14,7 +14,7 @@ const TIMBRE: Record<Firme, { frecuencia: number; tipo: BiquadFilterType; volume
 export function crearSonido() {
   let analizador: AnalyserNode | null = null, fondo: ReturnType<typeof crearFondo> | null = null, lejano = 2, grillo = 0, arrullo = 9;
   let ctx: AudioContext | null = null, salida: GainNode | null = null, ruido: AudioBuffer | null = null, acumulado = 0, pie = 0;
-  const estado = { lluvia: 0, silencio: false, cantos: 0, pasos: 0, motores: 0, ultimo: "" as Firme | "" };
+  const estado = { lluvia: 0, silencio: false, cantos: 0, campanadas: 0, pasos: 0, motores: 0, ultimo: "" as Firme | "" };
   const activar = () => {
     if (!ctx) {
       ctx = new AudioContext();
@@ -180,6 +180,31 @@ export function crearSonido() {
     f.start(t);
     f.stop(t + dura);
   };
+  /** Las horas: `golpes` campanadas. Cada una son parciales inarmónicos que se apagan despacio. Llamarla otra vez
+   *  corta las que estuvieran sonando. */
+  let badajo: GainNode | null = null;
+  const campanadas = (golpes: number, volumen: number, lado: number, retraso: number) => {
+    estado.campanadas = golpes;
+    badajo?.disconnect();
+    if (!ctx || ctx.state !== "running" || estado.silencio) return;
+    const panorama = ctx.createStereoPanner();
+    badajo = ctx.createGain();
+    panorama.pan.value = lado;
+    badajo.gain.value = volumen;
+    badajo.connect(panorama).connect(salida!);
+    for (let i = 0; i < golpes; i++) {
+      const t = ctx.currentTime + retraso + i * 2.1;
+      for (const [razon, fuerza, dura] of [[0.5, 0.25, 5], [1, 0.4, 3.6], [1.19, 0.25, 2.6], [1.5, 0.12, 1.8], [2, 0.2, 1.4], [2.74, 0.1, 0.8]]) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 392 * razon;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(fuerza, t + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
+        o.connect(g).connect(badajo);
+        o.start(t); o.stop(t + dura + 0.05);
+      }
+    }
+  };
   const dormir = (si: boolean) => { if (ctx) void (si ? ctx.suspend() : ctx.resume()); };
   /** Volumen eficaz de lo que está sonando (para las comprobaciones). */
   const nivel = () => {
@@ -188,5 +213,5 @@ export function crearSonido() {
     analizador.getFloatTimeDomainData(d);
     return Math.sqrt(d.reduce((s, x) => s + x * x, 0) / d.length);
   };
-  return { trueno, activar, andar, cantar, ambiente, dormir, nivel, silenciar, estado };
+  return { trueno, campanadas, activar, andar, cantar, ambiente, dormir, nivel, silenciar, estado };
 }

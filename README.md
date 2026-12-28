@@ -550,6 +550,13 @@ Todo generado por código; **es ambientación, no datos**.
 - **Colinas** (`src/relieve.ts`): horizonte y encinas inventados alrededor del terreno real; no son el relieve de los alrededores.
 - **Relieve del campo** (`src/relieve.ts`): junto a la cámara, surcos y terrones desplazados en la geometría, piedras y matas secas. Solo en campo abierto, lejos de casas y caminos. En las Quest no se dibuja el desplazamiento, solo las piedras. `?relieve=0` lo quita junto con las colinas.
 
+## Sombras, sol según la fecha y campanas
+
+- **Sol** (`src/sol.ts`): posición calculada para la fecha elegida (hoy por defecto, o `?fecha=2026-06-21`) y la hora oficial de la península, con cambio de verano. Se comprueba en `pruebas/probar-sol.ts`.
+- **Reloj**: la hora de la escena avanza en tiempo real desde la elegida; `?pausa` la detiene.
+- **Sombras** (`src/sombras.ts`): las casas y los árboles las proyectan con una maqueta invisible; la iglesia, la gente, los coches y las pacas, con sus mallas. Fuentes, farolas, rejas y demás mobiliario no dan sombra. No se hacen en las Quest ni en VR. `?sombras=0` las quita. La ortofoto trae además sus propias sombras.
+- **Campanas**: dan la hora en punto desde la torre, y también al soltar el deslizador en una hora exacta. El sonido es sintético y el toque, inventado: no son las campanas reales.
+
 ## Tiempo atmosférico
 
 Selector de la cabecera, botón «Tiempo» del menú en las gafas o `?tiempo=nublado|lluvia|tormenta` (`src/tiempo.ts`). Cambia el cielo, la luz, la calima y el viento; con lluvia caen gotas, el suelo se oscurece, los pájaros callan y suena el agua; en tormenta hay relámpagos y truenos. Todo se genera por código y **no es el tiempo real**. Los relámpagos son destellos de luz: quien sea sensible a ellos puede quedarse en «Lluvia».

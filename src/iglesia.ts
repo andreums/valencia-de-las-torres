@@ -6,6 +6,8 @@ import * as THREE from "three";
 
 export const IGLESIA = "1851401QC6515S";
 const ORIGEN = { x: -3410, z: 4332.5 }, GIRO = 0.108;
+/** Dónde está el campanario (ejes de la escena), para que las campanas suenen desde allí. */
+export const TORRE = { x: ORIGEN.x - 19.1 * Math.cos(GIRO) + 3.9 * Math.sin(GIRO), z: ORIGEN.z + 19.1 * Math.sin(GIRO) + 3.9 * Math.cos(GIRO) };
 
 function ladrillo() {
   const c = document.createElement("canvas"), g = c.getContext("2d")!;

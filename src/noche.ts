@@ -1,16 +1,16 @@
-/** Día y noche. La hora es orientativa, con horario de invierno aproximado (amanece hacia las 8:30 y anochece hacia
- *  las 18:30). Las ventanas encendidas y la luz de los faroles son ambientación, no datos. */
+/** Día y noche. El sol está donde le toca según la fecha y la hora oficial (`sol.ts`). Las ventanas encendidas y la
+ *  luz de los faroles son ambientación, no datos. */
 import * as THREE from "three";
 import { colorNiebla } from "./atmosfera";
+import { posicionSol } from "./sol";
 import { clima } from "./tiempo";
 
-const SALE = 8.5, PONE = 18.5;
 const FAROL = new Set(["efe6c8"]), VENTANA_ENCENDIDA = "27323c";
 
 export function crearNoche(
   mundo: THREE.Scene, cielo: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>,
   ambiente: THREE.HemisphereLight, sol: THREE.DirectionalLight, suelo: (x: number, z: number) => number,
-  ahorrar = false,
+  ahorrar = false, lugar: [number, number] = [38.4, -6], conSombras = false,
 ) {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
@@ -91,23 +91,24 @@ export function crearNoche(
     materiales = [...vistos];
   };
 
-  const poner = (hora: number) => {
+  const poner = (hora: number, fecha: string) => {
     if (!materiales) preparar();
-    const deDia = hora >= SALE && hora <= PONE;
-    const altura = deDia ? Math.sin((Math.PI * (hora - SALE)) / (PONE - SALE)) : -Math.sin((Math.PI * ((hora - PONE + 24) % 24)) / (24 - PONE + SALE));
+    const astro = posicionSol(fecha, hora, ...lugar);
+    const altura = THREE.MathUtils.clamp(astro.dir[1] * 1.8, -1, 1); // pleno día por encima de unos 7°
     const n = 1 - THREE.MathUtils.smoothstep(altura, -0.22, 0.22), ocaso = Math.exp(-((altura / 0.28) ** 2));
     cielo.material.uniforms.noche.value = n;
     cielo.material.uniforms.ocaso.value = ocaso;
-    const giroSol = (Math.PI * (THREE.MathUtils.clamp(hora, SALE, PONE) - SALE)) / (PONE - SALE);
     const haciaSol = cielo.material.uniforms.sol.value as THREE.Vector3; // con signo: de noche está bajo el horizonte
-    haciaSol.set(Math.cos(giroSol) * 600, altura * 600, 300).normalize();
+    haciaSol.fromArray(astro.dir); // con signo
     if (mundo.fog) mundo.fog.color.setRGB(...colorNiebla([haciaSol.x, haciaSol.y, haciaSol.z], n), THREE.SRGBColorSpace);
     ambiente.intensity = THREE.MathUtils.lerp(1.7, 0.42, n);
     ambiente.color.set("#ffffff").lerp(new THREE.Color("#7d92c8"), n);
     sol.intensity = THREE.MathUtils.lerp(1.6, 0.18, n);
     sol.color.set("#fff8ec").lerp(new THREE.Color("#ff9a4d"), ocaso * 0.8).lerp(new THREE.Color("#aebfe8"), n * n);
-    const giro = (Math.PI * (THREE.MathUtils.clamp(hora, SALE, PONE) - SALE)) / (PONE - SALE);
-    sol.position.set(Math.cos(giro) * 600, Math.max(0.12, Math.abs(altura)) * 600, 300);
+    // La luz nunca llega desde debajo del horizonte: de noche hace de luna.
+    const direccion = new THREE.Vector3(astro.dir[0], Math.max(0.1, Math.abs(astro.dir[1])), astro.dir[2]).normalize();
+    sol.userData.direccion = direccion;
+    sol.position.copy(direccion).multiplyScalar(700);
     for (const m of materiales!) {
       const hex = m.color.getHexString();
       if (FAROL.has(hex)) { m.emissive.set("#ffd38a"); m.emissiveIntensity = Math.max(n, clima.tormenta.value * 0.7) * 0.9; }
@@ -120,6 +121,11 @@ export function crearNoche(
     ambiente.intensity *= 1 - 0.1 * cubierto - 0.25 * tormenta;
     ambiente.color.lerp(new THREE.Color("#c3ccd8").lerp(new THREE.Color("#7d92c8"), n), cubierto * 0.7);
     ambiente.intensity += clima.relampago.value * 2.2;
+    if (conSombras) { // más contraste entre sol y sombra, solo cuando hay sol
+      const claro = (1 - n) * (1 - cubierto);
+      sol.intensity *= 1 + 0.45 * claro;
+      ambiente.intensity *= 1 - 0.22 * claro;
+    }
     if (mundo.fog) mundo.fog.color.lerp(new THREE.Color("#a3aab2").lerp(new THREE.Color("#5b626d"), tormenta).lerp(new THREE.Color("#0d1015"), n), cubierto);
     // Con tormenta se encienden las farolas aunque sea de día; el agua en el aire hace más visible su cono de luz.
     const farolas = Math.max(n, tormenta * 0.7);

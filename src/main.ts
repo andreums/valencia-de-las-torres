@@ -58,7 +58,8 @@ import { crearCampo, crearColinas } from "./relieve";
 import type { ConfigAmbiente } from "./aves";
 import { aplicarDetalle } from "./detalle";
 import { crearNoche } from "./noche";
-import { IGLESIA, iglesia, materiales, type Material } from "./iglesia";
+import { IGLESIA, TORRE, iglesia, materiales, type Material } from "./iglesia";
+import { crearSombras } from "./sombras";
 import { crearVuelo, type Parada } from "./vuelo";
 import { texturaFirme, texturasFachada } from "./fachadas";
 import { aGrados, apoyo, calleEn, crearMuestreo, NODATA, murosDe, portalEn, type Rejilla } from "./terreno";
@@ -521,6 +522,10 @@ async function iniciar() {
     iglesia(base, mayor, suelo).forEach((lista: THREE.BufferGeometry[], m: Material) =>
       unir(m === "teja" ? lista.map((g) => vestir(conOrto(g))) : lista, m === "teja" ? matTejado : propios[m]));
     obras.envolvente.mallas.push(...mundo.children.slice(antes));
+    for (const o of mundo.children.slice(antes) as THREE.Mesh<THREE.BufferGeometry, THREE.Material>[]) { // la torre hace su sombra
+      o.castShadow = true;
+      o.material.shadowSide = THREE.BackSide;
+    }
   }
   const barSol = ine === "06139" ? crearBarSol(suelo, mat) : null;
   if (barSol) mundo.add(barSol.grupo);
@@ -1104,15 +1109,54 @@ async function iniciar() {
     aplicarDetalle(mundo, { x0: t.x0, z0: t.z0, ancho: (t.ancho - 1) * t.paso, fondo: (t.alto - 1) * t.paso }, suelo, escena.envolventes);
   }
   // Día y noche: el control de la cabecera o ?hora=22.
-  const noche = crearNoche(mundo, cielo, ambiente, sol, suelo, esQuest);
-  const deslizador = $<HTMLInputElement>("hora");
+  // Sombras del sol; ?sombras=0 las quita. En las Quest no se hacen.
+  const sombras = !esQuest && q.get("sombras") !== "0" ? crearSombras({
+    renderer, mundo, sol, apoyos, arboles: arboles.todos, suelo,
+    volumenes: escena.envolventes.map((v) => (v.edificio === EDIFICIO_PARADA || (modeloIglesia >= 0 && v.edificio === IGLESIA) ? { ...v, niveles: [] } : v)),
+  }) : null;
+  const noche = crearNoche(mundo, cielo, ambiente, sol, suelo, esQuest, aGrados(rej, escena.geo, TORRE.x, TORRE.z), !!sombras);
+  const deslizador = $<HTMLInputElement>("hora"), calendario = $<HTMLInputElement>("fecha");
+  const hoy = new Date(), pad = (v: number) => String(v).padStart(2, "0");
+  const fechaPedida = q.get("fecha") ?? "";
+  calendario.value = /^\d{4}-\d\d-\d\d$/.test(fechaPedida) ? fechaPedida : "";
+  const fechaDeHoy = `${hoy.getFullYear()}-${pad(hoy.getMonth() + 1)}-${pad(hoy.getDate())}`;
+  if (!calendario.value) calendario.value = fechaDeHoy;
+  let horaActual = Number(deslizador.value), sinRepintar = 0, ultimoTic = performance.now(), aviso = 0;
+  const repintarHora = () => {
+    const minutos = Math.floor(horaActual * 60 + 1e-6);
+    $("hora-texto").textContent = `${Math.floor(minutos / 60) % 24}:${pad(minutos % 60)}`;
+    noche.poner(horaActual, calendario.value || fechaDeHoy);
+  };
   const fijarHora = (h: number) => {
+    horaActual = h;
     deslizador.value = String(h);
-    $("hora-texto").textContent = `${Math.floor(h) % 24}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`;
-    noche.poner(h);
+    repintarHora();
+  };
+  /** Las campanas de la torre, atenuadas y retrasadas según lo lejos que se esté. */
+  const tocar = (hora: number) => {
+    const ojo = renderer.xr.isPresenting ? renderer.xr.getCamera() : camara;
+    const dx = TORRE.x - ojo.matrixWorld.elements[12], dz = TORRE.z - ojo.matrixWorld.elements[14], d = Math.hypot(dx, dz);
+    const lado = (dx * ojo.matrixWorld.elements[0] + dz * ojo.matrixWorld.elements[2]) / Math.max(d, 1);
+    sonido.campanadas(hora % 12 || 12, Math.min(0.5, Math.max(0.06, 25 / (d + 30))), Math.max(-1, Math.min(1, lado)), d / 343);
+  };
+  /** El reloj de la escena anda a la velocidad real desde la hora elegida; ?pausa lo para. */
+  const andarReloj = () => {
+    const ahora = performance.now(), dt = (ahora - ultimoTic) / 1000;
+    ultimoTic = ahora;
+    if (q.has("pausa")) return;
+    const antes = horaActual;
+    horaActual = (horaActual + dt / 3600) % 24;
+    if (Math.floor(antes) !== Math.floor(horaActual) && dt < 5) tocar(Math.floor(horaActual));
+    if ((sinRepintar += dt) > 10) { sinRepintar = 0; deslizador.value = String(horaActual); repintarHora(); }
   };
   deslizador.addEventListener("input", () => fijarHora(Number(deslizador.value)));
-  if (q.has("hora")) fijarHora(Math.min(24, Math.max(0, Number(q.get("hora")) || 0)));
+  deslizador.addEventListener("change", () => { // al soltar en una hora en punto, la da
+    clearTimeout(aviso);
+    const h = Number(deslizador.value);
+    if (Number.isInteger(h)) aviso = window.setTimeout(() => tocar(h), 600);
+  });
+  calendario.addEventListener("change", () => { repintarHora(); calendario.blur(); });
+  fijarHora(q.has("hora") ? Math.min(24, Math.max(0, Number(q.get("hora")) || 0)) : horaActual);
   // Tiempo atmosférico: el selector de la cabecera o ?tiempo=despejado|nublado|lluvia|tormenta.
   const rumboViento = ((cfgAmbiente?.viento.hacia ?? 110) * Math.PI) / 180;
   // Rayos de sol (luz volumétrica); ?volumen=0 los quita.
@@ -1122,7 +1166,7 @@ async function iniciar() {
   })) : null;
   const tiempo = crearTiempo({
     mundo, ligero: esQuest, hacia: new THREE.Vector2(Math.sin(rumboViento), -Math.cos(rumboViento)),
-    repintar: () => noche.poner(Number(deslizador.value)), trueno: sonido.trueno,
+    repintar: repintarHora, trueno: sonido.trueno,
   });
   const selectorTiempo = $<HTMLSelectElement>("tiempo");
   const fijarTiempo = (t: Tiempo, yaMismo = false) => { selectorTiempo.value = t; tiempo.poner(t, yaMismo); };
@@ -1412,6 +1456,12 @@ async function iniciar() {
     alpacas?.actualizar(dt);
     cielo.position.copy(vista.position);
     tiempo.actualizar(q.has("pausa") ? 0 : dt, vista.position.y - suelo(vista.position.x, vista.position.z));
+    andarReloj();
+    if (sombras) { // a pie, alrededor del visitante; desde el aire, alrededor de lo que se mira y más amplio
+      const desdeArriba = !enVR && !aPie && !libre && volando === null, c = desdeArriba ? orbita.target : vista.position;
+      const alcance = (desdeArriba ? camara.position.distanceTo(orbita.target) * 0.7 : (vista.position.y - suelo(vista.position.x, vista.position.z)) * 1.5);
+      sombras.seguir(dt, c.x, c.z, Math.min(560, alcance), enVR ? 0 : (1 - cielo.material.uniforms.noche.value) * (1 - 0.95 * clima.cubierto.value));
+    }
     sonido.estado.lluvia = clima.lluvia.value;
     trigo?.acercar(vista.position);
     labranza?.acercar(vista.position);
@@ -1442,6 +1492,7 @@ async function iniciar() {
     renderer.render(mundo, enVR ? vr.camara : camara);
     if (rayos && !enVR) rayos.dibujar(camara, cielo.material.uniforms.sol.value, 0.6 * (1 - clima.cubierto.value) * (1 - cielo.material.uniforms.noche.value));
   });
+  sombras?.moviles([trafico?.grupo, gente?.grupo, hitos?.vida.grupo, miCoche.grupo, alpacas?.grupo].filter((g): g is THREE.Group => !!g));
   // Acceso para las pruebas automáticas.
   Object.assign(window, { replica: { mundo, despegar, aterrizar, piso, subida, camara, volar, parar, irA: (t: number) => (volando = t), vuelo, geometria, apoyos, pisable, sonido, calle, arboles, irAAgua, agua, irAVia, bajarCercaDe, ocupado, pie, mover, cotaEn, get paredes() { return paredes; }, ambienteVivo, trigo, escena, renderer, balcones, vr, lotes, trafico, gente } });
 }
