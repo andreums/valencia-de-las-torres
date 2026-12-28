@@ -422,6 +422,7 @@ El botón **Entrar en VR** solo sale si el navegador admite `immersive-vr` (WebX
 | Acción | Control |
 | --- | --- |
 | Teletransporte | Mantén el gatillo (o el joystick derecho hacia delante), apunta y suelta. Verde: se puede; rojo: no, y la placa dice por qué. |
+| Paso atrás | Tira del joystick hacia atrás: 80 cm por cada tirón |
 | Girar | Joystick derecho a los lados (30° por paso) |
 | Cambiar el ángulo | Botón **A** (30° → 45° → 15°); o «Giro VR» en la barra antes de entrar |
 | Marcha continua | Botón **X** la activa; se anda con el joystick izquierdo. O la casilla de la barra |

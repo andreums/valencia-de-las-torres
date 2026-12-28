@@ -7,6 +7,8 @@ import { XRControllerModelFactory } from "three/examples/jsm/webxr/XRControllerM
 import { XRHandModelFactory } from "three/examples/jsm/webxr/XRHandModelFactory.js";
 import { formaMano, ANGULOS, ajustarNivel, apuntar, cabezaEn, grupoPara, pasoGiro, gestos, crearSalto, validarDestino, type EstadoCoche, type Motivo, type Terreno } from "./vr-logica.ts";
 
+const PASO_ATRAS = 0.8; // m
+
 export interface Mando { mano: string; origen: THREE.Vector3; direccion: THREE.Vector3; ejes: readonly number[]; botones: boolean[]; medio?: boolean; menu?: boolean; agarra?: boolean; palma?: boolean }
 export interface Accion { texto: string; hacer?: () => void; ir?: { x: number; z: number; mirando: [number, number] } }
 interface Opciones {
@@ -346,6 +348,17 @@ export function crearVR(o: Opciones) {
         const c = cabeza(), n = o.andar(c, ((d.x / L) * -ey - (d.z / L) * ex) * v, ((d.z / L) * -ey + (d.x / L) * ex) * v);
         if (Math.hypot(n.x - c.x, n.z - c.z) < 0.4 * v * Math.hypot(ex, ey)) vibrar(m.mano, 0.3, 20); // topa con algo
         ponerCabeza(n.x, n.z);
+      }
+      { // Paso atrás: tirar del joystick. Con marcha continua, el izquierdo ya retrocede solo.
+        const k = `${m.mano}r`;
+        if (ey < 0.3) pulsados.delete(k);
+        else if (ey > 0.7 && Math.abs(ex) < 0.5 && (derecha || !continua) && !panel.visible && !pulsados.has(k)) {
+          pulsados.add(k);
+          const d = camara.getWorldDirection(new THREE.Vector3()), L = Math.hypot(d.x, d.z) || 1, c = cabeza();
+          const n = o.andar(c, (-d.x / L) * PASO_ATRAS, (-d.z / L) * PASO_ATRAS);
+          if (Math.hypot(n.x - c.x, n.z - c.z) < 0.4 * PASO_ATRAS) vibrar(m.mano, 0.3, 20); // topa con algo
+          ponerCabeza(n.x, n.z);
+        }
       }
       // Apuntar: gatillo, o joystick derecho hacia delante. Al soltar, salta.
       if (!panel.visible && !bloqueado.has(m.mano) && (m.botones[0] || (derecha && ey < -0.7 && Math.abs(ex) < 0.5)) && (!quiere || apuntando?.mano === m.mano)) quiere = { mano: m.mano, m };
