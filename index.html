@@ -63,6 +63,9 @@
   #giro-vr{font:inherit;font-size:14px}
   /* El botón de VRButton, arriba de la placa de calle y de los créditos. */
   #vr{position:fixed!important;left:50%!important;transform:translateX(-50%);bottom:calc(var(--pie-creditos,40px) + 56px + env(safe-area-inset-bottom))!important;width:auto!important;padding:10px 22px!important;border:2px solid #fff!important;border-radius:10px!important;background:#1d4ed8!important;color:#fff!important;font:600 16px system-ui,sans-serif!important;opacity:1!important;z-index:6!important}
+  #recorrido{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--pie-creditos,40px) + 56px + env(safe-area-inset-bottom));width:min(440px,92vw);padding:10px 14px;border-radius:12px;background:#fffffff2;box-shadow:0 4px 18px rgba(0,0,0,.25);font-size:14px;z-index:6}
+  @media (max-width:600px){#recorrido{bottom:auto;top:104px;width:min(250px,64vw);left:8px;transform:none;font-size:13px}}
+  #recorrido p{margin:6px 0 8px} #recorrido div{display:flex;gap:6px;align-items:center;flex-wrap:wrap} #recorrido button{margin:0}
   #ocultar{margin-left:4px} #mostrar{position:fixed;top:10px;left:10px;width:40px;height:40px;font-size:20px;border:0;border-radius:10px;background:#ffffffb3;z-index:5}
   body.sin-menu #cabecera, body:not(.sin-menu) #mostrar{display:none}
   body:not(.a-pie) #ayuda .pie, body.a-pie #ayuda .aire{display:none}
@@ -92,6 +95,7 @@
   <button id="foto" type="button" hidden>Ver maqueta</button>
   <button id="libre" type="button">Volar</button>
   <button id="vuelo" type="button">Vuelo virtual</button>
+  <button id="guiado" type="button" hidden>🚶 Recorrido guiado</button>
   <select id="geometria" aria-label="Geometría de los edificios (depuración)"><option value="envolvente">Por niveles</option><option value="anterior">Anterior</option></select>
   <select id="arboles" aria-label="Árboles y origen de sus posiciones (depuración)" hidden><option value="cartografiados">Árboles: OSM</option><option value="todos">+ inferidos</option><option value="origen">Ver origen</option><option value="no">Sin árboles</option></select>
   <select id="agua" aria-label="Patrimonio del agua" hidden><option value="">Agua…</option></select>

@@ -552,7 +552,15 @@ Todo generado por código; **es ambientación, no datos**.
 
 ## Vecinos realistas
 
-En ordenador y móvil la gente usa seis personajes de [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (licencia MIT, `public/modelos/realistas/LICENSE.txt`). Son **genéricos**: no representan a nadie del pueblo. En las Quest y a lo lejos quedan las figuras sencillas. `?personas=simples` vuelve a las anteriores.
+En ordenador y móvil la gente usa catorce personajes (diez adultos y cuatro niños) de [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) (licencia MIT, `public/modelos/realistas/LICENSE.txt`). Son **genéricos**: no representan a nadie del pueblo. A lo lejos, y mientras se descargan, se ven las figuras sencillas; las Quest usan las de Quaternius. `?personas=simples` vuelve a las anteriores.
+
+## Recorrido guiado
+
+El botón «🚶 Recorrido guiado» (o `?recorrido=1`) lleva por ocho paradas a pie con un texto en cada una; «🔈 Voz» lo lee con la voz del navegador.
+
+## Coches y rendimiento
+
+En ordenador y móvil los coches se dibujan en código (`src/coches.ts`); en las Quest siguen los de Kenney. Las mallas quietas se juntan por material y zona (`?lotes=0` lo quita).
 
 ## Mando de consola
 

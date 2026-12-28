@@ -2,7 +2,8 @@
 const CACHE = "valencia-3d-v1"; // el mismo nombre que en public/sw.js
 const HECHA = "sin-conexion";
 
-export function sinConexion(boton: HTMLButtonElement) {
+/** `omitir`: lo que este aparato no usa y no merece la pena descargar. */
+export function sinConexion(boton: HTMLButtonElement, omitir?: RegExp) {
   if (!("serviceWorker" in navigator) || !("caches" in window)) return;
   let ocupada = false;
   const descargar = async (aviso: boolean) => {
@@ -13,7 +14,7 @@ export function sinConexion(boton: HTMLButtonElement) {
       if (localStorage.getItem(HECHA) === version && (await caches.has(CACHE))) { boton.textContent = "✓ Disponible sin conexión"; return; }
       await navigator.serviceWorker.ready;
       await navigator.storage?.persist?.(); // que el navegador no lo borre si le falta sitio
-      const cache = await caches.open(CACHE), urls = ficheros.map((f) => new URL(f, location.href.split("?")[0]).href);
+      const cache = await caches.open(CACHE), urls = ficheros.filter((f) => !omitir?.test(f)).map((f) => new URL(f, location.href.split("?")[0]).href);
       let hechos = 0;
       const cola = [...urls];
       await Promise.all(Array.from({ length: 4 }, async () => {

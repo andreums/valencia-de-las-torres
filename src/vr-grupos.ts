@@ -1,5 +1,5 @@
-/** Perfil Quest: junta las mallas quietas de cada modelo por material y por cuadrícula, para hacer pocas llamadas de dibujo
- *  y poder ocultar lo lejano. */
+/** Junta las mallas quietas de cada modelo por material y por cuadrícula, para hacer pocas llamadas de dibujo
+ *  y en las Quest poder ocultar lo lejano. */
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -20,25 +20,26 @@ export function agrupar(raices: THREE.Object3D[]) {
   for (const raiz of raices) {
     raiz.updateMatrixWorld(true);
     const inversa = raiz.matrixWorld.clone().invert();
-    const lotes = new Map<string, { material: THREE.Material; hito: unknown; mallas: THREE.Mesh[]; formas: THREE.BufferGeometry[] }>();
+    const lotes = new Map<string, { material: THREE.Material; datos: THREE.Object3D["userData"]; mallas: THREE.Mesh[]; formas: THREE.BufferGeometry[] }>();
     raiz.traverseVisible((o) => {
       if (!(o instanceof THREE.Mesh) || o instanceof THREE.InstancedMesh || o instanceof THREE.SkinnedMesh || Array.isArray(o.material) || o.children.length) return;
       const base = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
       base.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inversa, o.matrixWorld));
       base.computeBoundingSphere();
       const c = base.boundingSphere!.center, atributos = Object.keys(base.attributes).sort().join();
-      const clave = `${firma(o.material)}|${atributos}|${Math.floor(c.x / LADO)},${Math.floor(c.z / LADO)}`;
-      const lote = lotes.get(clave) ?? lotes.set(clave, { material: o.material, hito: o.userData.hito, mallas: [], formas: [] }).get(clave)!;
+      const clave = `${o.userData.barSol ?? ""}|${o.userData.pilar ?? ""}|${o.userData.hito ?? ""}|${firma(o.material)}|${atributos}|${Math.floor(c.x / LADO)},${Math.floor(c.z / LADO)}`;
+      const lote = lotes.get(clave) ?? lotes.set(clave, { material: o.material, datos: o.userData, mallas: [], formas: [] }).get(clave)!;
       lote.mallas.push(o);
       lote.formas.push(base);
     });
-    for (const { material, hito, mallas, formas } of lotes.values()) {
+    for (const { material, datos, mallas, formas } of lotes.values()) {
       const unida = mergeGeometries(formas);
       if (!unida) continue; // atributos incompatibles: se quedan como estaban
       antes += mallas.length;
       for (const m of mallas) m.removeFromParent();
       const malla = new THREE.Mesh(unida, material);
-      malla.userData.hito = hito;
+      const { hito, barSol, pilar } = datos; // lo que mira la ficha al pulsar
+      Object.assign(malla.userData, { hito, barSol, pilar });
       unida.computeBoundingSphere();
       // En coordenadas de mundo: hay modelos (Bar Sol) con posición y giro propios.
       malla.userData.centro = unida.boundingSphere!.center.clone().applyMatrix4(raiz.matrixWorld);

@@ -1,5 +1,6 @@
 /** Personas (Quaternius) y coches (Kenney) en GLB, CC0: ver public/modelos/PROCEDENCIA.md.
  *  Devuelve las mismas funciones que `fabrica` (figuras.ts), que queda como reserva y para la distancia. */
+import { fabricaCoches } from "./coches.ts";
 import * as THREE from "three";
 import { GLTFLoader, type GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
@@ -39,10 +40,16 @@ export function animar(raiz: THREE.Object3D, clips: THREE.AnimationClip[], escal
 }
 
 /** Personas realistas (Microsoft Rocketbox, MIT): malla propia de cada una y animaciones compartidas por sexo. */
-const REALISTAS = ["mujer_1", "hombre_1", "mujer_2", "hombre_2", "mujer_3", "hombre_3"];
+const ADULTOS = ["mujer_1", "hombre_1", "mujer_2", "hombre_2", "mujer_3", "hombre_3", "mujer_4", "hombre_4", "mujer_5", "hombre_5"];
+const REALISTAS = [...ADULTOS, "nina_1", "nino_1", "nina_2", "nino_2"]; // los niños, al final: nunca se sientan
+const deMujer = (nombre: string) => /^(mujer|nina)/.test(nombre);
 async function cargarRealistas(cargador: GLTFLoader, base: string) {
   const [mallas, animaciones] = await Promise.all([
-    Promise.all(REALISTAS.map((n) => cargador.loadAsync(`${base}realistas/${n}.glb`))),
+    Promise.all(REALISTAS.map(async (n) => {
+      const modelo = await cargador.loadAsync(`${base}realistas/${n}.glb`);
+      modelo.scene.traverse((o) => { if (o instanceof THREE.Mesh) Object.assign(o.material, { metalness: 0, roughness: 0.9 }); });
+      return modelo;
+    })),
     Promise.all(["mujer", "hombre"].map(async (sexo) => {
       const r = await fetch(`${base}realistas/animaciones_${sexo}.json`);
       if (!r.ok) throw new Error(`animaciones_${sexo}: ${r.status}`);
@@ -54,9 +61,28 @@ async function cargarRealistas(cargador: GLTFLoader, base: string) {
       }) };
     })),
   ]);
-  return (semilla: number) => {
-    const k = semilla % REALISTAS.length, figura = SkeletonUtils.clone(mallas[k].scene);
-    const { clips, velocidad } = animaciones[REALISTAS[k].startsWith("mujer") ? 0 : 1];
+  // Las animaciones son de adultos: a los niños se les encogen según la altura de su cadera.
+  const esqueleto = (k: number) => (mallas[k].scene.getObjectByName("Bip02") ? "Bip02" : "Bip01"); // los niños usan otro nombre
+  const cadera = (k: number) => (mallas[k].scene.updateMatrixWorld(true), mallas[k].scene.getObjectByName(esqueleto(k))!.getWorldPosition(new THREE.Vector3()).y);
+  const propias = REALISTAS.map((nombre, k) => {
+    const { clips, velocidad } = animaciones[deMujer(nombre) ? 0 : 1];
+    if (k < ADULTOS.length) return { clips, velocidad, talla: 1 };
+    const talla = cadera(k) / cadera(deMujer(nombre) ? 0 : 1);
+    return {
+      talla, velocidad: velocidad * talla,
+      clips: clips.map((original) => {
+        const clip = original.clone();
+        for (const t of clip.tracks) {
+          t.name = t.name.replace(/^Bip01/, esqueleto(k));
+          if (t.name.endsWith(".position")) t.values = t.values.map((v) => v * talla);
+        }
+        return clip;
+      }),
+    };
+  });
+  return (semilla: number, seSienta = false) => {
+    const n = semilla % REALISTAS.length, k = seSienta && n >= ADULTOS.length ? semilla % ADULTOS.length : n;
+    const figura = SkeletonUtils.clone(mallas[k].scene), { clips, velocidad, talla } = propias[k];
     const escala = 0.98 + (semilla % 5) * 0.01;
     figura.scale.setScalar(0.01 * escala); // vienen en centímetros
     figura.rotation.y = Math.PI / 2; // miran a +z; aquí se anda hacia +x
@@ -78,26 +104,40 @@ async function cargarRealistas(cargador: GLTFLoader, base: string) {
       mezclador.update(0);
     };
     posar(0, false, false, 0);
-    return { figura, posar, sentar: () => { sentado = true; posar(0, false, false, 0); } };
+    return { figura, talla, posar, sentar: () => { sentado = true; posar(0, false, false, 0); } };
   };
 }
 
-export async function cargarModelos(material: Material, conRealistas = false) {
+export async function cargarModelos(material: Material, conRealistas = false, visto: Promise<unknown> = Promise.resolve()) {
   const cargador = new GLTFLoader(), base = "modelos/";
-  const gente = await Promise.all(PERSONAS.map((n) => cargador.loadAsync(`${base}gente/${n}.glb`)));
-  const coches = Object.fromEntries(await Promise.all(Object.entries(COCHES).map(async ([tipo, n]) => [tipo, await cargador.loadAsync(`${base}coches/${n}.glb`)]))) as Record<Tipo, GLTF>;
+  const gente = conRealistas ? [] : await Promise.all(PERSONAS.map((n) => cargador.loadAsync(`${base}gente/${n}.glb`)));
+  const coches = conRealistas ? ({} as never) : Object.fromEntries(await Promise.all(Object.entries(COCHES).map(async ([tipo, n]) => [tipo, await cargador.loadAsync(`${base}coches/${n}.glb`)]))) as Record<Tipo, GLTF>;
   const reserva = fabrica(material);
-  // Si faltan las realistas, quedan las sencillas.
-  const realista = conRealistas ? await cargarRealistas(cargador, base).catch((e) => (console.warn("Sin personas realistas:", e.message), null)) : null;
+  // Las realistas pesan: no se esperan. Entretanto (y si fallan) se ven las figuras sencillas.
+  const realistas = conRealistas ? visto.then(() => cargarRealistas(cargador, base)).catch((e) => (console.warn("Sin personas realistas:", e.message), null)) : null;
 
   function persona(ropa: string, semilla: number) {
-    if (realista) {
-      const r = realista(semilla), lejos = reserva.persona(ropa, semilla), grupo = new THREE.Group(), detalle = new THREE.Group(), simple = lejos.simple;
-      detalle.add(r.figura);
-      simple.visible = false;
-      grupo.add(detalle, simple);
-      grupo.userData.sentar = r.sentar;
-      return { grupo, detalle, simple, posar: r.posar };
+    if (realistas) {
+      const persona = reserva.persona(ropa, semilla), sencillo = persona.grupo.userData.sentar as () => void;
+      let sentar = sencillo, sentado = false;
+      persona.grupo.userData.sentar = () => { sentado = true; sentar(); };
+      void realistas.then((crear) => {
+        if (!crear) return;
+        const r = crear(semilla, sentado);
+        persona.simple.scale.setScalar(r.talla); // de lejos, un niño también es más bajo
+        // Lo que ya se le hubiera puesto a la figura sencilla (sombras, ficha) pasa a la nueva.
+        const vieja = persona.detalle.getObjectByProperty("type", "Mesh");
+        r.figura.traverse((o) => {
+          o.userData.hito = persona.grupo.userData.hito;
+          if (o instanceof THREE.Mesh) { o.castShadow = vieja?.castShadow ?? false; o.receiveShadow = vieja?.receiveShadow ?? false; }
+        });
+        persona.detalle.clear();
+        persona.detalle.add(r.figura);
+        persona.posar = r.posar;
+        sentar = r.sentar;
+        if (sentado) r.sentar();
+      });
+      return persona;
     }
     const modelo = gente[semilla % gente.length], figura = SkeletonUtils.clone(modelo.scene);
     const escala = (1.72 / ALTURA_MODELO) * (0.96 + (semilla % 5) * 0.02);
@@ -204,7 +244,9 @@ export async function cargarModelos(material: Material, conRealistas = false) {
   const comun = (color: string, extra: THREE.MeshStandardMaterialParameters) =>
     comunes.get(color) ?? comunes.set(color, material(color, { side: THREE.FrontSide, ...extra })).get(color)!;
 
+  const dibujado = conRealistas ? fabricaCoches(material) : null;
   function coche(tipo: Tipo, color: string, matricula?: THREE.Material) {
+    if (dibujado) return conLejos(tipo, color, dibujado(tipo, color, matricula));
     const escena = coches[tipo].scene, { largo, ancho, alto, batalla, rueda } = TIPOS[tipo];
     const pieza = (n: string) => escena.getObjectByName(n) as THREE.Mesh;
     const cuerpo = pieza("body"), trasera = pieza("wheel-back-left").position.z;
@@ -242,18 +284,23 @@ export async function cargarModelos(material: Material, conRealistas = false) {
       giro.add(malla); direccion.add(giro); g.add(direccion);
       return { direccion, giro, delantera: eje === "front" };
     }));
+    return conLejos(tipo, color, { grupo: g, carroceria, ruedas });
+  }
+
+  /** Añade las dos cajas de lejos a un coche detallado. */
+  function conLejos(tipo: Tipo, color: string, c: ReturnType<ReturnType<typeof fabricaCoches>>) {
     const lejos = reserva.coche(tipo, color);
     lejos.detallar(false);
     lejos.carroceria.removeFromParent();
     for (const r of lejos.ruedas) r.direccion.removeFromParent();
-    g.add(lejos.grupo);
+    c.grupo.add(lejos.grupo);
     const detallar = (cerca: boolean) => {
-      carroceria.visible = cerca;
-      for (const r of ruedas) r.direccion.visible = cerca;
+      c.carroceria.visible = cerca;
+      for (const r of c.ruedas) r.direccion.visible = cerca;
       lejos.grupo.visible = !cerca;
     };
     detallar(true);
-    return { grupo: g, carroceria, ruedas, detallar };
+    return { ...c, detallar };
   }
   return { persona, coche };
 }

@@ -36,6 +36,7 @@ import { crearCementerioYCampo, enAmpliacion, SIN_ARBOLES_NORTE } from "./cement
 import { ZONA_SILO, crearZonaSilo, sustituido, HUELLAS_SILO, SIN_ARBOLES_SILO } from "./zona-silo";
 import { crearGente } from "./gente";
 import { agrupar, recortarInstancias } from "./vr-grupos";
+import { crearRecorrido, PARADAS_06139 } from "./recorrido";
 import { arbolesDeLaPiscina, crearPiscina } from "./piscina";
 import { crearFuente } from "./fuente";
 import { crearObra, cuerpoObra, OBRA } from "./obra";
@@ -130,6 +131,8 @@ async function iniciar() {
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: q.has("captura") });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  let avisarVisto = () => {};
+  const puebloVisto = new Promise<void>((r) => (avisarVisto = r));
   const esQuest = q.get("perfil") === "quest" || q.get("vr") === "sim" || /OculusBrowser/.test(navigator.userAgent);
   document.body.appendChild(renderer.domElement);
   const mundo = new THREE.Scene();
@@ -532,7 +535,7 @@ async function iniciar() {
   const barSol = ine === "06139" ? crearBarSol(suelo, mat) : null;
   if (barSol) mundo.add(barSol.grupo);
   const movimiento: Movimiento | undefined = await pedir(`ajustes/${ine}-movimiento.json`).then((r) => r.json()).catch(() => undefined);
-  const modelos = ine === "06139" ? await cargarModelos(mat, !esQuest && q.get("personas") !== "simples").catch((e) => (console.warn("Sin modelos GLB:", e.message), undefined)) : undefined;
+  const modelos = ine === "06139" ? await cargarModelos(mat, !esQuest && q.get("personas") !== "simples", puebloVisto).catch((e) => (console.warn("Sin modelos GLB:", e.message), undefined)) : undefined;
   let alzaAceras = (_x: number, _z: number) => 0; // la pone la calle Extremadura, que se crea a la vez que la vida
   const alzaCapas = crearPisableCapas([...Object.entries(escena.superficies).flatMap(([clase, piezas]) =>
     piezas.map((anillos) => ({ anillos, alza: colores[clase][1] }))), ...(ine === "06139" ? LOSAS : [])]);
@@ -838,9 +841,13 @@ async function iniciar() {
   lienzo.addEventListener("pointerup", (e) => {
     if (!toque || Math.hypot(e.clientX - toque.x, e.clientY - toque.y) > 6) return;
     rayo.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2), camara);
+    // A pie se mira dentro de los grupos (los sitios). Los que cubren calles enteras, no: ahí vale la ficha de la casa.
+    const extensos = new Set(["castillo", "fuente", "carretera", "camino"]);
+    const seVe = (o: THREE.Object3D | null): boolean => !o || (o.visible && seVe(o.parent));
     const golpe = rayo.intersectObjects([...mundo.children.filter((o) => o instanceof THREE.Mesh), ...arboles.grupo.children, ...capaAgua.grupo.children, ...(barSol ? [barSol.grupo] : []), ...(zonaSilo ? [zonaSilo.grupo] : []), ...(camposanto ? [camposanto.grupo] : []), ...Object.values(hitos ?? {}).map((h) => h.grupo), ...(pilar ? [pilar.grupo] : []),
       ...(obraCalle && obraCalle.grupo.visible && obraCalle.detalle.visible ? obraCalle.tocables : [])]
-      .filter((o) => o.visible), false)[0];
+      .filter((o) => o.visible), aPie)
+      .find((g) => seVe(g.object) && !(aPie && g.object.parent !== mundo && extensos.has(g.object.userData.hito as string)));
     ficha.hidden = true;
     if (!golpe || libre || document.pointerLockElement === lienzo) return;
     const punto = golpe.object.userData.agua as ElementoAgua | undefined;
@@ -950,6 +957,23 @@ async function iniciar() {
     ficha.replaceChildren(...capaAgua.ficha(e));
     ficha.hidden = false;
   };
+  // --- Recorrido guiado ---
+  let cerrarRecorrido = () => {}; // al subir al coche: taparía el salpicadero
+  let autoRecorrido = () => {}; // ?recorrido=1: se lanza cuando todo está montado
+  if (ine === "06139") {
+    const recorrido = crearRecorrido(PARADAS_06139, (p) => {
+      parar();
+      alCambiarModo(); // si se iba en coche, se baja
+      colocar(p.x, p.z, p.mira[0] - p.x, p.mira[1] - p.z);
+      ficha.hidden = true;
+    });
+    const boton = $("guiado");
+    boton.hidden = false;
+    cerrarRecorrido = recorrido.cerrar;
+    boton.onclick = () => { boton.blur(); recorrido.empezar(); };
+    if (q.get("recorrido") === "1") autoRecorrido = recorrido.empezar;
+  }
+
   selectorAgua.onchange = () => { irAAgua(selectorAgua.value); selectorAgua.value = ""; selectorAgua.blur(); };
 
   // --- Cabecera plegable (plegada de inicio en pantallas estrechas) ---
@@ -1101,9 +1125,9 @@ async function iniciar() {
     return i ? [" · ", a] : [a];
   }));
 
-  // Perfil Quest (navegador del visor, ?perfil=quest o ?vr=sim): los modelos quietos se agrupan por material y zona.
-  const lotes = esQuest ? agrupar([...Object.entries(hitos ?? {}).filter(([k]) => k !== "vida").map(([, h]) => h.grupo), capaAgua.grupo, ...(bordes ? [bordes.grupo] : []), ...(barSol ? [barSol.grupo] : []), ...(pilar ? [pilar.grupo] : []), ...(zonaSilo ? [zonaSilo.grupo] : []), ...(camposanto ? [camposanto.grupo] : []), ...(callejon ? [callejon.grupo] : []), ...(tapias ? [tapias.grupo] : [])]) : null;
-  if (lotes) console.log(`[quest] ${lotes.antes} mallas agrupadas en ${lotes.despues}`);
+  // Los modelos quietos se agrupan por material y zona: muchas menos llamadas de dibujo. ?lotes=0 lo quita.
+  const lotes = q.get("lotes") !== "0" ? agrupar([...Object.entries(hitos ?? {}).filter(([k]) => k !== "vida").map(([, h]) => h.grupo), ...(esQuest ? [capaAgua.grupo] : []), ...(bordes ? [bordes.grupo] : []), ...(barSol ? [barSol.grupo] : []), ...(pilar ? [pilar.grupo] : []), ...(zonaSilo ? [zonaSilo.grupo] : []), ...(camposanto ? [camposanto.grupo] : []), ...(callejon ? [callejon.grupo] : []), ...(tapias ? [tapias.grupo] : [])]) : null;
+  if (lotes) console.log(`[lotes] ${lotes.antes} mallas agrupadas en ${lotes.despues}`);
 
   // Acabado de superficies (ruido, relieve, rugosidad y oclusión); ?detalle=0 lo quita.
   if (q.get("detalle") !== "0") {
@@ -1216,6 +1240,7 @@ async function iniciar() {
   document.body.appendChild(botonCoche);
   let persecucion = false;
   const subirAlCoche = () => {
+    cerrarRecorrido();
     const enVR = vr.activo;
     if (!enVR && !aPie) modo(true);
     const c = enVR ? vr.cabeza() : pie, d = enVR ? vr.ojo.getWorldDirection(new THREE.Vector3()) : null;
@@ -1374,10 +1399,10 @@ async function iniciar() {
     }
   };
   renderer.setAnimationLoop((ahora: number) => {
-    if (q.has("captura")) document.getElementById("cargando")?.remove(); // las capturas, sin cargador
+    if (q.has("captura")) { document.getElementById("cargando")?.remove(); avisarVisto(); } // las capturas, sin cargador
     if (!cargado) { // el pueblo se ve a partir del siguiente fotograma
       cargado = true;
-      requestAnimationFrame(() => { clearInterval(progreso); const c = document.getElementById("cargando"); c?.classList.add("listo"); setTimeout(() => c?.remove(), 600); });
+      requestAnimationFrame(() => { clearInterval(progreso); const c = document.getElementById("cargando"); c?.classList.add("listo"); avisarVisto(); setTimeout(() => c?.remove(), 600); });
     }
     const dt = Math.min(reloj.getDelta(), 0.05);
     atenderMando(dt);
@@ -1489,7 +1514,7 @@ async function iniciar() {
     } else if (aPie || libre) minimapa.actualizar(pie.x, pie.z, pie.rumbo, lienzoMapa.classList.contains("grande") ? 320 : libre ? 160 : 70);
     obraCalle?.acercar(vista.position.x, vista.position.z);
     balcones.acercar(vista.position.x, vista.position.z);
-    lotes?.acercar(vista.position.x, vista.position.z, enVR ? vr.alcance : 1e9);
+    if (esQuest) lotes?.acercar(vista.position.x, vista.position.z, enVR ? vr.alcance : 1e9);
     hitos?.vida.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, miHueco());
     trafico?.encender(cielo.material.uniforms.noche.value);
     trafico?.actualizar(q.has("pausa") ? 0 : dt, vista.position, enVR ? [vista.position.x, vista.position.z] : aPie && !libre && volando === null ? [pie.x, pie.z] : null, enVR ? vr.alcance : undefined, miHueco());
@@ -1552,6 +1577,7 @@ async function iniciar() {
   if (vecindario) mundo.add(vecindario.grupo);
   sombras?.moviles([trafico?.grupo, gente?.grupo, hitos?.vida.grupo, miCoche.grupo, alpacas?.grupo, vecindario?.grupo].filter((g): g is THREE.Group => !!g));
   // Acceso para las pruebas automáticas.
+  autoRecorrido();
   Object.assign(window, { replica: { vecindario, mundo, despegar, aterrizar, piso, subida, camara, volar, parar, irA: (t: number) => (volando = t), vuelo, geometria, apoyos, pisable, sonido, calle, arboles, irAAgua, agua, irAVia, bajarCercaDe, ocupado, pie, mover, cotaEn, get paredes() { return paredes; }, ambienteVivo, trigo, escena, renderer, balcones, vr, lotes, trafico, gente } });
 }
 
@@ -1571,5 +1597,5 @@ iniciar().catch((e) => {
 });
 // Aplicación instalable: el trabajador guarda lo descargado (solo con HTTPS o en localhost).
 if ("serviceWorker" in navigator && (import.meta as { env?: { PROD?: boolean } }).env?.PROD) navigator.serviceWorker.register("./sw.js")
-  .then(() => sinConexion(document.getElementById("offline") as HTMLButtonElement))
+  .then(() => sinConexion(document.getElementById("offline") as HTMLButtonElement, /OculusBrowser/.test(navigator.userAgent) ? /modelos\/realistas\// : undefined))
   .catch((e) => console.warn("Sin modo sin conexión:", e.message));
