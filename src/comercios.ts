@@ -53,7 +53,7 @@ export function piezas(F: Frente) {
 
 type Volumen = { edificio: string; niveles: P[][][][]; alturas: number[] };
 /** Edificios cuya fachada se dibuja aquí: sin balcones ni huecos automáticos. */
-export const COMERCIOS = ["1750504QC6515S", "1750505QC6515S", "1551203QC6515S", "1749420QC6514N", "1749708QC6514N"]; // los dos últimos: farmacia y banco
+export const COMERCIOS = ["1750504QC6515S", "1750505QC6515S", "1551203QC6515S", "1749420QC6514N", "1749708QC6514N", "1753301QC6515S", "1547302QC6514N"]; // farmacia, banco, panadería y barbería
 
 export function crearBaresPlaza(volumenes: Volumen[], suelo: Suelo, material: Material) {
   const grupo = new THREE.Group();
@@ -230,6 +230,89 @@ export function crearBaresPlaza(volumenes: Volumen[], suelo: Suelo, material: Ma
     F.caja("#e8e6df", L - 0.5, y + 3.6, 0.2, 0.45, 0.3, 0.16); // alarma
   }
 
+  { // Panadería Masther Benítez, nº 6 del Camino del Cementerio (sep. 2025): nave encalada con zócalo azul y portón corredero.
+    const a: P = [-3485.25, 4057.77], b: P = [-3491.32, 4049.87];
+    const { F, L, reja } = frente(a, b);
+    const y = F.piso(4), blanco = "#f4f2ec", azul = "#2456c4";
+    // Peto escalonado.
+    for (const [u1, u2, alto] of [[0, 2, 4.1], [2, 3.4, 4.45], [3.4, 6.8, 4.9], [6.8, L, 4.55]])
+      F.caja(blanco, (u1 + u2) / 2, -0.6, 0.06, u2 - u1, y + alto + 0.6, 0.12);
+    F.caja(azul, L / 2, -0.6, 0.13, L, y + 1.9, 0.03);
+    // Portón: media hoja de chapa a la izquierda y el hueco abierto a la derecha.
+    F.caja("#e9e2c8", 4, y, 0.15, 3.1, 3.05, 0.02);
+    F.caja("#2a2724", 4, y, 0.17, 2.95, 2.95, 0.02);
+    F.caja("#7a3f38", 3.27, y, 0.2, 1.5, 2.95, 0.03);
+    for (let u = 2.62; u < 3.95; u += 0.13) F.caja("#63302a", u, y, 0.22, 0.035, 2.95, 0.02);
+    F.cartel(rotulo(64, 80, [["6", 42, 62]], blanco, "#23304a"), 0.16, 0.2, 4, y + 3.25, 0.14);
+    F.caja("#d7d8d4", 4, y + 3.65, 0.18, 1.9, 0.11, 0.1); // fluorescente
+    F.caja("#2b2d30", 1.55, y + 3.35, 0.13, 1.05, 0.6, 0.03);
+    reja(1.55, y + 3.35, 1.05, 0.6, 0.18);
+    F.caja("#e8e8e4", 5.85, y + 1.7, 0.14, 0.3, 0.4, 0.02); // aviso junto a la puerta
+    F.caja("#d9d9d4", 7.3, y + 2, 0.28, 1.05, 0.75, 0.32); // aire acondicionado
+    F.caja("#4a4d50", 7.1, y + 2.08, 0.45, 0.6, 0.6, 0.02);
+    F.caja("#8d9094", 9.1, -0.3, 0.18, 0.08, y + 6.2, 0.08); // poste
+  }
+
+  /** Pared de perfil quebrado (hastial); `perfil` son puntos [u, alto] de izquierda a derecha. */
+  const hastial = (F: Frente, perfil: P[], y: number) => {
+    const s = new THREE.Shape(), fin = perfil[perfil.length - 1][0];
+    s.moveTo(0, -y - 0.6);
+    for (const [u, h] of perfil) s.lineTo(u, h);
+    s.lineTo(fin, -y - 0.6);
+    F.poner(new THREE.ExtrudeGeometry(s, { depth: 0.2, bevelEnabled: false }), F.m("#f4f2ec"), 0, y, -0.09);
+    for (let i = 1; i < perfil.length; i++) { // remate de teja
+      const [u1, h1] = perfil[i - 1], [u2, h2] = perfil[i];
+      F.poner(new THREE.BoxGeometry(Math.hypot(u2 - u1, h2 - h1) + 0.08, 0.1, 0.45).rotateZ(Math.atan2(h2 - h1, u2 - u1)), F.m("#a9623f"), (u1 + u2) / 2, y + (h1 + h2) / 2 + 0.04, 0);
+    }
+  };
+  const PIEDRA = "#6f665a";
+  const aire = (F: Frente, u: number, y: number) => {
+    F.caja("#e2e2de", u, y, 0.3, 0.85, 0.6, 0.32);
+    F.caja("#55585c", u - 0.12, y + 0.07, 0.47, 0.46, 0.46, 0.02);
+  };
+
+  { // The Barber II, calle Cartuja 39 (sep. 2025): hastial encalado, zócalo de piedra y el letrero sobre la puerta.
+    const a: P = [-3767.76, 4575.9], b: P = [-3773.11, 4581.18];
+    const { F, reja, hueco, L } = frente(a, b);
+    const y = F.piso(3.2);
+    hastial(F, [[0, 4.6], [5.9, 6.3], [L, 5.95]], y);
+    F.caja(PIEDRA, L / 2, -0.6, 0.13, L, y + 1.95, 0.03);
+    for (let h = 0.12; h < 1.35; h += 0.17) F.caja("#857b6c", L / 2, y + h, 0.15, L, 0.035, 0.01);
+    // Escaparate y puerta de aluminio.
+    F.caja("#d6d0c0", 2.2, y + 1.2, 0.16, 1.25, 1.5, 0.04);
+    F.caja("#6f8690", 2.2, y + 1.28, 0.19, 1.1, 1.34, 0.02);
+    for (const du of [-0.3, 0.25]) {
+      F.caja(du < 0 ? "#3d4a5c" : "#eeeeea", 2.2 + du, y + 1.28, 0.24, 0.32, 0.28, 0.12);
+      F.caja("#3f7a3a", 2.2 + du, y + 1.56, 0.24, 0.42, 0.34, 0.12);
+    }
+    F.caja("#d6d0c0", 3.35, y, 0.17, 0.95, 2.7, 0.04);
+    F.caja("#9aa6a8", 3.35, y + 0.1, 0.2, 0.75, 2.45, 0.02);
+    F.cartel(rotulo(768, 190, [["Peluquería · Barbería", 42, 30], ["The Barber II", 118, 78]], "#e9ddc4", "#2a2320"), 2.4, 0.6, 2.7, y + 3.12, 0.16);
+    for (const u of [1.62, 3.78]) for (let i = 0; i < 5; i++) F.caja(["#b8322c", "#f2f0ea", "#24478f"][i % 3], u, y + 2.86 + i * 0.1, 0.19, 0.16, 0.1, 0.02); // poste de barbero
+    hueco(5.9, y + 1.45, 1.55, 1.15, "#d9d9d4", "#4a555c", 0.16);
+    reja(5.9, y + 1.4, 1.75, 1.3, 0.27);
+    hueco(6.1, y + 4.35, 0.95, 0.95, "#e9e7e1", "#2c3438");
+    F.caja("#dedbd2", 6.1, y + 4.65, 0.22, 0.95, 0.68, 0.02); // persiana
+    aire(F, 0.7, y + 3.9);
+  }
+
+  { // La misma casa, por la calle Pozos (nº 4).
+    const a: P = [-3760.28, 4583.73], b: P = [-3767.76, 4575.9];
+    const { F, reja, hueco, L } = frente(a, b);
+    const y = F.piso(4.5);
+    hastial(F, [[0, 4.3], [L, 4.3]], y);
+    F.caja(PIEDRA, L / 2, -0.6, 0.13, L, y + 1.95, 0.03);
+    for (let h = 0.12; h < 1.35; h += 0.17) F.caja("#857b6c", L / 2, y + h, 0.15, L, 0.035, 0.01);
+    F.caja("#4a3f3a", 4.5, y, 0.17, 0.95, 2.5, 0.05); // puerta
+    F.caja("#2f2a27", 3.75, y + 1.55, 0.16, 0.4, 0.35, 0.06); // buzón
+    for (const [u, w] of [[1.9, 1.3], [7.6, 1.8]]) {
+      hueco(u, y + 1.45, w - 0.2, 1.15, "#d9d9d4", "#4a555c", 0.16);
+      reja(u, y + 1.4, w, 1.3, 0.27);
+    }
+    hueco(4.5, y + 3.2, 0.7, 0.7, "#e9e7e1", "#dedbd2");
+    aire(F, L - 0.55, y + 3.45);
+  }
+
   grupo.traverse((o) => (o.userData.hito = "bares"));
-  return { grupo, ficha: "Bares y comercios: El Casino, el de los pensionistas, Lagartino, la farmacia y Banca Pueyo · Fachadas APROXIMADAS, a ojo" };
+  return { grupo, ficha: "Bares y comercios: El Casino, el de los pensionistas, Lagartino, la farmacia, Banca Pueyo, la panadería y la barbería · Fachadas APROXIMADAS, a ojo" };
 }

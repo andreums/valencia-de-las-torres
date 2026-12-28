@@ -524,6 +524,11 @@ APROXIMADO. Se anotaron mirando Street View (marzo de 2026 en la EX-103, septiem
 ## Farmacia y banco
 `src/comercios.ts`: la farmacia (Sierpes, 15) y la oficina de Banca Pueyo, dibujadas a ojo a partir de Street View (septiembre de 2025), sin teléfonos ni imágenes.
 
+### Panadería y barbería
+
+- **Panadería Dulcería Masther Benítez** (nº 6 del Camino del Cementerio; la ficha de Google la sitúa en la Av. José Campillo): nave encalada con zócalo azul y portón corredero. No se le ha visto rótulo y no se le ha puesto. `?vista=pie&x=-3477&z=4046&rumbo=2.2`
+- **The Barber II** (C. Cartuja, 39): hastial con el letrero, escaparate y puerta; también el frente de la calle Pozos. `?vista=pie&x=-3780&z=4569&rumbo=-2.2`
+
 ## Paradas de autobús
 `src/parada.ts` dibuja las dos paradas reales, a ojo a partir de Street View (septiembre de 2025): la de la esquina de Cartuja con la EX-103 (postes verdes y cubierta curva) y la de la calle de la Fuente, 20 (obra encalada de la Junta de Extremadura, sin el escudo). Posiciones en `PARADAS`. El tráfico no para en ellas.
 
